@@ -34,6 +34,7 @@ const HorizontalApproach = dynamic(() => import("@/components/HorizontalApproach
 const ExpertiseCards = dynamic(() => import("@/components/ExpertiseCards"));
 import { useColorMode } from "@/components/ThemeRegistry";
 import PortfolioDock from "@/components/PortfolioDock";
+import ContactActions from "@/components/ContactActions";
 import { Link } from "@/i18n/navigation";
 
 const services = [
@@ -152,31 +153,41 @@ export default function PortfolioHome({ locale, messages }) {
           >
             {t("description")}
           </Typography>
-          <Stack
-            sx={{
-              display: "flex",
-              flexDirection: { xs: "column", sm: "row" },
-              gap: 2,
-            }}
-          >
-            <Button
-              component={Link}
-              href="/contact"
-              title={t("cta")}
-              variant="contained"
-              endIcon={<ArrowOutwardRounded />}
+          <Stack spacing={2} alignItems={{ xs: "stretch", sm: "flex-start" }}>
+            <Stack
+              sx={{
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                gap: 2,
+              }}
             >
-              {t("cta")}
-            </Button>
-            <Button
-              component={Link}
-              href="/about"
-              title={messages.nav.about}
-              variant="outlined"
-              endIcon={<ArrowOutwardRounded />}
-            >
-              {messages.nav.about}
-            </Button>
+              <Button
+                component={Link}
+                href="/contact"
+                title={t("cta")}
+                variant="contained"
+                endIcon={<ArrowOutwardRounded />}
+              >
+                {t("cta")}
+              </Button>
+              <Button
+                component={Link}
+                href="/about"
+                title={messages.nav.about}
+                variant="outlined"
+                endIcon={<ArrowOutwardRounded />}
+              >
+                {messages.nav.about}
+              </Button>
+            </Stack>
+            <ContactActions
+              phone={messages.profile.phone}
+              callLabel={`${messages.nav.call} ${messages.profile.phone}`}
+              whatsappLabel={messages.nav.whatsapp}
+              whatsappMessage={messages.nav.whatsappMessage}
+              email={messages.profile.email}
+              emailLabel={messages.contact.email}
+            />
           </Stack>
         </Box>
 

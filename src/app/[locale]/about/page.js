@@ -124,18 +124,38 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
         </Stack>
         <Box component="nav" aria-label={t("servicesTitle")} sx={{ mb: 3 }}>
           <Typography variant="overline" color="primary">{t("servicesTitle")}</Typography>
-          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 1 }}>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                sm: "repeat(2, minmax(0, 1fr))",
+                lg: "repeat(4, minmax(0, 1fr))",
+              },
+              gap: 1,
+              mt: 1,
+            }}
+          >
             {serviceLinks.map(([key, path]) => (
               <Button
                 key={path}
                 href={`/${locale}/${path}`}
                 size="small"
                 variant="outlined"
+                sx={{
+                  width: "100%",
+                  minWidth: 0,
+                  minHeight: 44,
+                  justifyContent: "flex-start",
+                  textAlign: "start",
+                  whiteSpace: "normal",
+                  lineHeight: 1.35,
+                }}
               >
                 {messages.home.servicePageLinks[key]}
               </Button>
             ))}
-          </Stack>
+          </Box>
         </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
           <Chip label={profile.role} color="primary" />
