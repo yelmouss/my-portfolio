@@ -1,6 +1,4 @@
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
-import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
@@ -12,6 +10,7 @@ import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 
 import PortfolioDock from "@/components/PortfolioDock";
+import ArrowLinkButton from "@/components/ArrowLinkButton";
 import dynamic from "next/dynamic";
 
 import ExperienceJourney from "@/components/ExperienceJourney";
@@ -110,9 +109,9 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
         <Stack
           sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 2, mb: 3 }}
         >
-          <Button href={`/${locale}/contact`} title={messages.home.cta} variant="contained" endIcon={<ArrowOutwardRounded />}>
+          <ArrowLinkButton href={`/${locale}/contact`} title={messages.home.cta} variant="contained">
             {messages.home.cta}
-          </Button>
+          </ArrowLinkButton>
         </Stack>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
           <Chip label={profile.role} color="primary" />

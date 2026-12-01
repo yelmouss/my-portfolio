@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
+import ArrowLinkButton from "@/components/ArrowLinkButton";
 import PortfolioDock from "@/components/PortfolioDock";
 import AdBanner from "@/components/AdBanner";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
@@ -122,15 +122,14 @@ export default async function ServicePage({ params }) {
         )}
         <AdBanner />
         <GoogleReviewsSection locale={locale} />
-        <Button
+        <ArrowLinkButton
           href={`/${locale}/contact`}
           title={page.ctaLabel || t("email")}
           variant="contained"
-          endIcon={<ArrowOutwardRounded />}
           sx={{ mt: 6 }}
         >
           {page.ctaLabel || t("email")}
-        </Button>
+        </ArrowLinkButton>
       </Container>
     </>
   );

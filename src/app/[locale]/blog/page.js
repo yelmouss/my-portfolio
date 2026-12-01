@@ -1,7 +1,5 @@
 import { getMessages, setRequestLocale } from "next-intl/server";
-import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
@@ -10,6 +8,7 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
 import PortfolioDock from "@/components/PortfolioDock";
+import ArrowLinkButton from "@/components/ArrowLinkButton";
 import { buildPageMetadata } from "@/lib/seo";
 import { articles } from "./articles";
 
@@ -74,10 +73,10 @@ export default async function BlogPage({ params }) {
                     <Chip label={article.category[locale]} color="primary" variant="outlined" />
                     <Typography component="h2" variant="h5" fontWeight={800}>{content.title}</Typography>
                     <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{content.description}</Typography>
-                    <Button href={`/${locale}/blog/${article.slug}`} endIcon={<ArrowOutwardRounded />} sx={{ mt: "auto", px: 0 }}>
+                    <ArrowLinkButton href={`/${locale}/blog/${article.slug}`} sx={{ mt: "auto", px: 0 }}>
                       {text.read}
                       <span className="sr-only"> : {content.title}</span>
-                    </Button>
+                    </ArrowLinkButton>
                   </CardContent>
                 </Card>
               </Grid>

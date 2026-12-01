@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
 import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
+import ArrowLinkButton from "@/components/ArrowLinkButton";
 import PortfolioDock from "@/components/PortfolioDock";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
@@ -54,9 +53,9 @@ export default async function ArticlePage({ params }) {
     <>
       <PortfolioDock locale={locale} messages={messages} />
       <Container component="main" maxWidth="md" sx={{ pt: { xs: 8, md: 12 }, pb: { xs: 10, md: 16 } }}>
-        <Button href={`/${locale}/blog`} startIcon={<ArrowBackRounded />} sx={{ mb: 5, px: 0 }}>
+        <ArrowLinkButton direction="back" href={`/${locale}/blog`} sx={{ mb: 5, px: 0 }}>
           {text.back}
-        </Button>
+        </ArrowLinkButton>
         <Box component="article">
           <Box component="header" sx={{ mb: { xs: 6, md: 8 } }}>
             <Chip label={article.category[locale]} color="primary" variant="outlined" sx={{ mb: 2 }} />
