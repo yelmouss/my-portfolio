@@ -115,48 +115,6 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
         <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 680, lineHeight: 1.7, mb: 4 }}>
           {profile.bio}
         </Typography>
-        <Stack
-          sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 2, mb: 3 }}
-        >
-          <ArrowLinkButton href={`/${locale}/contact`} title={messages.home.cta} variant="contained">
-            {messages.home.cta}
-          </ArrowLinkButton>
-        </Stack>
-        <Box component="nav" aria-label={t("servicesTitle")} sx={{ mb: 3 }}>
-          <Typography variant="overline" color="primary">{t("servicesTitle")}</Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "minmax(0, 1fr)",
-                sm: "repeat(2, minmax(0, 1fr))",
-                lg: "repeat(4, minmax(0, 1fr))",
-              },
-              gap: 1,
-              mt: 1,
-            }}
-          >
-            {serviceLinks.map(([key, path]) => (
-              <Button
-                key={path}
-                href={`/${locale}/${path}`}
-                size="small"
-                variant="outlined"
-                sx={{
-                  width: "100%",
-                  minWidth: 0,
-                  minHeight: 44,
-                  justifyContent: "flex-start",
-                  textAlign: "start",
-                  whiteSpace: "normal",
-                  lineHeight: 1.35,
-                }}
-              >
-                {messages.home.servicePageLinks[key]}
-              </Button>
-            ))}
-          </Box>
-        </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
           <Chip label={profile.role} color="primary" />
           <Chip label={profile.location} variant="outlined" />
@@ -216,12 +174,6 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
                     <Divider sx={{ my: 3 }} />
                     <Typography variant="body2"><strong>{t("emailLabel")}:</strong> {profile.email}</Typography>
                     <Typography variant="body2" sx={{ mt: 1, mb: 1 }}><strong>{t("phoneLabel")}:</strong> {profile.phone}</Typography>
-                    <ContactActions
-                      phone={profile.phone}
-                      callLabel={`${messages.nav.call} ${profile.phone}`}
-                      whatsappLabel={messages.nav.whatsapp}
-                      whatsappMessage={messages.nav.whatsappMessage}
-                    />
                   </CardContent>
                 </Card>
               </RevealTicketSection>
@@ -275,6 +227,64 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
               </Box>
             </Grid>
           </Grid>
+        </Box>
+
+        <Box
+          component="section"
+          sx={{
+            mt: { xs: 8, md: 12 },
+            pt: 5,
+            borderTop: 1,
+            borderColor: "divider",
+          }}
+        >
+          <Typography variant="overline" color="primary">{t("servicesTitle")}</Typography>
+          <Stack spacing={2} sx={{ mt: 1 }}>
+            <ArrowLinkButton href={`/${locale}/contact`} title={messages.home.cta} variant="contained">
+              {messages.home.cta}
+            </ArrowLinkButton>
+            <ContactActions
+              phone={profile.phone}
+              callLabel={`${messages.nav.call} ${profile.phone}`}
+              whatsappLabel={messages.nav.whatsapp}
+              whatsappMessage={messages.nav.whatsappMessage}
+              email={profile.email}
+              emailLabel={messages.contact.email}
+            />
+            <Box
+              component="nav"
+              aria-label={t("servicesTitle")}
+              sx={{
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "minmax(0, 1fr)",
+                  sm: "repeat(2, minmax(0, 1fr))",
+                  lg: "repeat(4, minmax(0, 1fr))",
+                },
+                gap: 1,
+              }}
+            >
+              {serviceLinks.map(([key, path]) => (
+                <Button
+                  key={path}
+                  href={`/${locale}/${path}`}
+                  size="small"
+                  variant="outlined"
+                  sx={{
+                    width: "100%",
+                    minWidth: 0,
+                    minHeight: 44,
+                    justifyContent: "flex-start",
+                    textAlign: "start",
+                    whiteSpace: "normal",
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {messages.home.servicePageLinks[key]}
+                </Button>
+              ))}
+            </Box>
+          </Stack>
         </Box>
     </Container>
   );

@@ -153,41 +153,31 @@ export default function PortfolioHome({ locale, messages }) {
           >
             {t("description")}
           </Typography>
-          <Stack spacing={2} alignItems={{ xs: "stretch", sm: "flex-start" }}>
-            <Stack
-              sx={{
-                display: "flex",
-                flexDirection: { xs: "column", sm: "row" },
-                gap: 2,
-              }}
+          <Stack
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              gap: 2,
+            }}
+          >
+            <Button
+              component={Link}
+              href="/contact"
+              title={t("cta")}
+              variant="contained"
+              endIcon={<ArrowOutwardRounded />}
             >
-              <Button
-                component={Link}
-                href="/contact"
-                title={t("cta")}
-                variant="contained"
-                endIcon={<ArrowOutwardRounded />}
-              >
-                {t("cta")}
-              </Button>
-              <Button
-                component={Link}
-                href="/about"
-                title={messages.nav.about}
-                variant="outlined"
-                endIcon={<ArrowOutwardRounded />}
-              >
-                {messages.nav.about}
-              </Button>
-            </Stack>
-            <ContactActions
-              phone={messages.profile.phone}
-              callLabel={`${messages.nav.call} ${messages.profile.phone}`}
-              whatsappLabel={messages.nav.whatsapp}
-              whatsappMessage={messages.nav.whatsappMessage}
-              email={messages.profile.email}
-              emailLabel={messages.contact.email}
-            />
+              {t("cta")}
+            </Button>
+            <Button
+              component={Link}
+              href="/about"
+              title={messages.nav.about}
+              variant="outlined"
+              endIcon={<ArrowOutwardRounded />}
+            >
+              {messages.nav.about}
+            </Button>
           </Stack>
         </Box>
 
@@ -579,15 +569,25 @@ export default function PortfolioHome({ locale, messages }) {
           <Typography color="text.secondary" sx={{ maxWidth: 680, mb: 3 }}>
             {t("closingDescription")}
           </Typography>
-          <Button
-            component={Link}
-            href="/contact"
-            title={t("cta")}
-            variant="contained"
-            endIcon={<ArrowOutwardRounded />}
-          >
-            {t("cta")}
-          </Button>
+          <Stack spacing={2} alignItems={{ xs: "stretch", sm: "flex-start" }}>
+            <Button
+              component={Link}
+              href="/contact"
+              title={t("cta")}
+              variant="contained"
+              endIcon={<ArrowOutwardRounded />}
+            >
+              {t("cta")}
+            </Button>
+            <ContactActions
+              phone={messages.profile.phone}
+              callLabel={`${messages.nav.call} ${messages.profile.phone}`}
+              whatsappLabel={messages.nav.whatsapp}
+              whatsappMessage={messages.nav.whatsappMessage}
+              email={messages.profile.email}
+              emailLabel={messages.contact.email}
+            />
+          </Stack>
         </Box>
       </Container>
     </Box>
