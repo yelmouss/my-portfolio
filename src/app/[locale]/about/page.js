@@ -1,4 +1,5 @@
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
@@ -11,6 +12,7 @@ import Stack from "@mui/material/Stack";
 
 import PortfolioDock from "@/components/PortfolioDock";
 import ArrowLinkButton from "@/components/ArrowLinkButton";
+import ContactActions from "@/components/ContactActions";
 import dynamic from "next/dynamic";
 
 import ExperienceJourney from "@/components/ExperienceJourney";
@@ -30,6 +32,13 @@ const titleReveal = {
   smoothing: 0.45,
   containerClassName: "section-title-reveal",
 };
+
+const serviceLinks = [
+  ["webApps", "applications-sur-mesure"],
+  ["webPlatforms", "plateformes-web"],
+  ["mobile", "application-mobile"],
+  ["desktop", "application-desktop"],
+];
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -113,6 +122,21 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
             {messages.home.cta}
           </ArrowLinkButton>
         </Stack>
+        <Box component="nav" aria-label={t("servicesTitle")} sx={{ mb: 3 }}>
+          <Typography variant="overline" color="primary">{t("servicesTitle")}</Typography>
+          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 1 }}>
+            {serviceLinks.map(([key, path]) => (
+              <Button
+                key={path}
+                href={`/${locale}/${path}`}
+                size="small"
+                variant="outlined"
+              >
+                {messages.home.servicePageLinks[key]}
+              </Button>
+            ))}
+          </Stack>
+        </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
           <Chip label={profile.role} color="primary" />
           <Chip label={profile.location} variant="outlined" />
@@ -171,7 +195,13 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
                     <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>{t("profileDescription")}</Typography>
                     <Divider sx={{ my: 3 }} />
                     <Typography variant="body2"><strong>{t("emailLabel")}:</strong> {profile.email}</Typography>
-                    <Typography variant="body2" sx={{ mt: 1 }}><strong>{t("phoneLabel")}:</strong> {profile.phone}</Typography>
+                    <Typography variant="body2" sx={{ mt: 1, mb: 1 }}><strong>{t("phoneLabel")}:</strong> {profile.phone}</Typography>
+                    <ContactActions
+                      phone={profile.phone}
+                      callLabel={`${messages.nav.call} ${profile.phone}`}
+                      whatsappLabel={messages.nav.whatsapp}
+                      whatsappMessage={messages.nav.whatsappMessage}
+                    />
                   </CardContent>
                 </Card>
               </RevealTicketSection>

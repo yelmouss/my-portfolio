@@ -7,6 +7,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import PortfolioDock from "@/components/PortfolioDock";
 import ContactForm from "@/components/ContactForm";
+import ContactActions from "@/components/ContactActions";
 import { buildPageMetadata } from "@/lib/seo";
 import { contactEmail } from "@/lib/contact";
 
@@ -36,6 +37,12 @@ export default async function ContactPage({ params }) {
           <Typography variant="h1" sx={{ fontSize: { xs: "3rem", md: "5rem" }, my: 2 }}>{t("title")}</Typography>
           <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>{t("description")}</Typography>
           <Button variant="contained" href={`mailto:${contactEmail}`} title={t("email")}>{t("email")}</Button>
+          <ContactActions
+            phone={messages.profile.phone}
+            callLabel={`${messages.nav.call} ${messages.profile.phone}`}
+            whatsappLabel={messages.nav.whatsapp}
+            whatsappMessage={messages.nav.whatsappMessage}
+          />
         </Box>
         <Card
           variant="outlined"

@@ -133,74 +133,16 @@ export default function PortfolioHome({ locale, messages }) {
               textAlign: "left",
             }}
           >
-            {locale === "en" ? (
-              <Box
-                component="span"
-                sx={{
-                  display: "block",
-                  color: "text.primary",
-                  "& .scrambled-text": {
-                    display: "inline-block",
-                    margin: 0,
-                    maxWidth: "none",
-                    fontFamily: "inherit",
-                    fontSize: "inherit",
-                    lineHeight: "inherit",
-                    verticalAlign: "baseline",
-                  },
-                  "& .scrambled-text p": {
-                    display: "inline",
-                    margin: 0,
-                  },
-                }}
-              >
-                <ScrambledText
-                  duration={1.8}
-                  speed={0.35}
-                  scrambleChars=".:/\\*+"
-                  effect="scramble"
-                  intro
-                  className="hero-scrambled-segment"
-                >
-                  I build{" "}
-                </ScrambledText>
-                <ScrambledText
-                  duration={1.8}
-                  speed={0.35}
-                  scrambleChars=".:/\\*+"
-                  effect="scramble"
-                  color={theme.mode === "dark" ? "#A3E635" : "#4D7C0F"}
-                  intro
-                  className="hero-scrambled-segment"
-                >
-                  websites &amp; web applications
-                </ScrambledText>{" "}
-                <ScrambledText
-                  duration={1.8}
-                  speed={0.35}
-                  scrambleChars=".:/\\*+"
-                  effect="scramble"
-                  intro
-                  className="hero-scrambled-segment"
-                >
-                  {" that grow "}
-                </ScrambledText>
-                <ScrambledText
-                  duration={1.8}
-                  speed={0.35}
-                  scrambleChars=".:/\\*+"
-                  effect="scramble"
-                  color={theme.mode === "dark" ? "#A3E635" : "#4D7C0F"}
-                  intro
-                  className="hero-scrambled-segment"
-                >
-                  your business online
-                </ScrambledText>
-                .
-              </Box>
-            ) : (
-              t("title")
-            )}
+            <ScrambledText
+              duration={1.8}
+              speed={0.35}
+              scrambleChars=".:/\\*+"
+              effect="scramble"
+              intro
+              className="hero-scrambled-segment"
+            >
+              {t("title")}
+            </ScrambledText>
           </Typography>
           <Typography
             component="p"
@@ -225,6 +167,15 @@ export default function PortfolioHome({ locale, messages }) {
               endIcon={<ArrowOutwardRounded />}
             >
               {t("cta")}
+            </Button>
+            <Button
+              component={Link}
+              href="/about"
+              title={messages.nav.about}
+              variant="outlined"
+              endIcon={<ArrowOutwardRounded />}
+            >
+              {messages.nav.about}
             </Button>
           </Stack>
         </Box>
