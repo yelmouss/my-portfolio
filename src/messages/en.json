@@ -1,127 +1,128 @@
 {
-  "metadata": { "title": "Yelmouss — Digital experiences", "description": "High-performing websites, custom applications and SEO built around concrete goals." },
+  "metadata": { "title": "Yelmouss — Software Development", "description": "Custom software for web, mobile and desktop, alongside custom web platforms." },
   "home": {
-    "eyebrow": "Digital studio",
-    "title": "I build websites & web applications that grow your business online",
-    "description": "Web developer in Morocco: high-performing websites, custom web applications and SEO that help your business grow online.",
+    "eyebrow": "Software development",
+    "title": "I design and build software for web, mobile and desktop, plus web platforms.",
+    "description": "Software design and development in Morocco: custom web, mobile and desktop applications, plus web platforms.",
     "cta": "Let's talk about your project",
     "workCta": "View my work",
     "languageLabel": "Language",
     "themeToggle": "Change theme",
     "servicesEyebrow": "Expertise",
-    "servicesTitle": "Everything you need for the next step.",
+    "servicesTitle": "Software shaped around the way you work.",
     "services": {
-      "design": { "title": "Design & strategy", "description": "Clear, distinctive interfaces designed to convert." },
-      "development": { "title": "Web development", "description": "Fast, accessible and resilient products from prototype to launch." },
-      "seo": { "title": "Visibility & SEO", "description": "A technical and editorial foundation built to be discovered." }
+      "webApps": { "title": "Web applications", "description": "Robust, adaptable applications shaped around your business." },
+      "webPlatforms": { "title": "Web platforms", "description": "Custom platforms and portals with business-specific features." },
+      "mobile": { "title": "Mobile apps", "description": "Mobile experiences designed around how your users work." },
+      "desktop": { "title": "Desktop apps", "description": "Desktop software tailored to your tools and workflows." }
     },
     "selectedWorkEyebrow": "Selected work",
     "selectedWorkTitle": "Useful projects, not just beautiful ones.",
     "allWork": "All projects",
     "projectLink": "View project",
     "servicePageLinks": {
-      "web": "Web development",
-      "apps": "Custom applications",
-      "seo": "SEO services",
-      "sites": "Website creation"
+      "webApps": "Web applications",
+      "webPlatforms": "Web platforms",
+      "mobile": "Mobile apps",
+      "desktop": "Desktop apps"
     },
     "projects": {
       "atlas": { "title": "Atlas Studio", "description": "Brand identity and showcase site for a creative team." },
       "nova": { "title": "Nova Commerce", "description": "An e-commerce experience designed to simplify buying." }
     },
-    "closingTitle": "Have a digital project in mind?",
-    "introductionEyebrow": "Digital solutions built around your business",
-    "introductionTitle": "The right balance between technology, user experience and visibility",
+    "closingTitle": "Have a software project in mind?",
+    "introductionEyebrow": "Software built around your business",
+    "introductionTitle": "Custom software, from web to desktop",
     "introductionParagraphs": [
-      "A successful digital project is more than a beautiful website or a functional application. It should answer a real need, provide a smooth experience and help users find the information they need.",
-      "I combine web development, application design and SEO to create coherent, scalable solutions built around each project's goals.",
-      "Whether you are launching a business, modernizing your online presence or improving your visibility on Google, the goal is to turn your needs into a useful and sustainable digital solution."
+      "Useful software solves a real problem, fits into existing workflows and stays straightforward to use every day.",
+      "I design and build software for web, mobile and desktop, alongside web platforms shaped around each project's goals.",
+      "Whether you are launching a new tool or evolving existing systems, I turn your requirements into reliable, lasting software."
     ],
     "methodEyebrow": "A structured approach",
-    "methodTitle": "From idea to a concrete digital solution",
+    "methodTitle": "From idea to working software",
     "method": [
       { "title": "Understand", "description": "We define the need, users, goals and constraints." },
       { "title": "Design", "description": "We shape the structure, features, experience and technical choices." },
-      { "title": "Build", "description": "I create a fast, accessible solution with SEO fundamentals in place." },
+      { "title": "Build", "description": "I create a reliable, accessible solution shaped around its intended use." },
       { "title": "Improve", "description": "I test, refine and prepare a foundation that can evolve." }
     ],
     "locationEyebrow": "Yelmouss — Morocco",
-    "locationTitle": "Digital solutions & upgrades for businesses, independents and founders.",
-    "locationDescription": "I work with businesses, independents and founders who want to create or improve their digital tools. Projects can be discussed remotely according to their scope and working arrangements.",
+    "locationTitle": "Custom software for businesses in Morocco and beyond.",
+    "locationDescription": "I help businesses, independents and founders build and evolve software that supports their work. Projects can be discussed remotely according to their scope and working arrangements.",
     "locationExtra": "Based in Rabat, I work with clients in Morocco and abroad. We can communicate in French, English or Arabic by video call, phone, WhatsApp or email, so collaboration stays efficient whatever the distance.",
     "locationCta": "Let's discuss your project",
     "servicesDetailEyebrow": "My services",
-    "servicesDetailTitle": "Web developer in Morocco: websites, applications and SEO",
-    "servicesDetailIntro": "Every project is approached as a whole: a solid technical foundation, a clear user experience and a structure designed to be found by search engines and AI assistants alike.",
+    "servicesDetailTitle": "Software design and development",
+    "servicesDetailIntro": "I design and develop custom software for web, mobile and desktop, alongside custom web platforms, shaped around your users and business requirements.",
     "servicesDetail": [
       {
-        "title": "Custom websites and web applications",
+        "title": "Custom web applications",
         "paragraphs": [
-          "I build showcase websites, platforms and web applications with modern technologies such as Next.js, React, Node.js and Laravel. The goal is to deliver products that are fast, accessible and easy to evolve.",
-          "Every interface is responsive and mobile-first, with particular attention to loading performance and accessibility."
+          "I build web applications around your required features, users and business workflows.",
+          "Each product is designed to be reliable, straightforward to use and ready to evolve with your business."
         ]
       },
       {
-        "title": "Technical and editorial SEO",
+        "title": "Custom web platforms",
         "paragraphs": [
-          "SEO starts at design time: page structure, semantic markup, metadata, canonical URLs, hreflang tags, sitemap and structured data are built into development rather than added afterwards.",
-          "This helps Google and other search engines understand the site more easily. No specific ranking can be guaranteed, but the technical foundations are laid properly."
+          "I build web platforms and portals with business-specific features and integrations.",
+          "Structure and interface are designed to provide a smooth experience across phones, tablets and computers."
         ]
       },
       {
-        "title": "AI search optimization (GEO)",
+        "title": "Mobile applications",
         "paragraphs": [
-          "More and more people ask ChatGPT, Perplexity, Gemini or Claude for answers. GEO (Generative Engine Optimization) makes your site readable and citable by these assistants.",
-          "It relies on clear, factual content, structured questions and answers, Schema.org structured data, an llms.txt file and explicit access for AI crawlers."
+          "I design mobile applications around your users' tasks and everyday habits.",
+          "Features, journeys and technical choices are scoped according to target devices and project requirements."
         ]
       },
       {
-        "title": "Multilingual websites: French, English and Arabic",
+        "title": "Desktop applications",
         "paragraphs": [
-          "I design multilingual websites with clean language handling: dedicated URLs per language, hreflang tags, translated content and right-to-left support for Arabic.",
-          "It is an asset for reaching Moroccan, French-speaking and international audiences with a single website."
+          "I build desktop software tailored to your team, tools and business workflows.",
+          "Installation, target operating systems and integrations are scoped before choosing an implementation."
         ]
       }
     ],
     "faqEyebrow": "FAQ",
-    "faqTitle": "Questions about web development and SEO",
+    "faqTitle": "Questions about web, mobile and desktop applications",
     "faq": [
-      { "question": "What services does Yelmouss offer?", "answer": "Web development, custom applications and SEO, with the scope defined around each project's needs." },
-      { "question": "Can a website be built with SEO in mind from the start?", "answer": "Yes. Structure, metadata, navigation, performance and content can be considered from the beginning, although no specific ranking can be guaranteed." },
+      { "question": "What services does Yelmouss offer?", "answer": "Yelmouss builds web applications, web platforms, mobile apps and desktop applications, scoped to each project." },
+      { "question": "Do you build mobile applications?", "answer": "Yes. Features and user journeys are scoped around your users, their needs and the target devices." },
       { "question": "Do you build custom applications?", "answer": "Applications are designed around expected features, target users and project constraints." },
       { "question": "How do I start a project with Yelmouss?", "answer": "Share your needs, goals and expected features through the contact page to define the scope and next steps." },
       { "question": "Which regions do you serve?", "answer": "Based in Rabat, Yelmouss works remotely with clients across Morocco and internationally." },
-      { "question": "What is GEO and how is it different from SEO?", "answer": "SEO aims to rank a website in search engine results. GEO (Generative Engine Optimization) aims to make a website understandable and citable by AI assistants such as ChatGPT, Perplexity or Gemini. The two approaches are complementary." },
+      { "question": "Do you build desktop applications?", "answer": "Yes. I design desktop software around your team's workflows, tools and operating systems." },
       { "question": "Which technologies do you use?", "answer": "Mainly Next.js, React, Node.js, Express, MongoDB, MySQL, PHP, Laravel, Tailwind CSS and Material UI. The choice depends on the needs and constraints of each project." },
       { "question": "Do you build websites in several languages?", "answer": "Yes. I build websites in French, English and Arabic, with language-specific URLs, hreflang tags and right-to-left support." },
       { "question": "Which languages can we communicate in?", "answer": "We can communicate in French, English or Arabic, depending on your preference." }
     ],
     "closingEyebrow": "Your next project starts here",
-    "closingDescription": "Whether you need a website, a custom application or stronger organic visibility, let's discuss your needs and the right approach."
+    "closingDescription": "Whether you need web, mobile or desktop software, or a web platform, let's discuss your requirements."
   },
   "profile": {
     "name": "Yassine Elmouss",
     "displayName": "Yelmouss",
-    "role": "Full Stack Developer",
+    "role": "Full Stack Software Developer",
     "location": "Rabat, Morocco",
     "phone": "+212 612 865 681",
     "email": "yelmouss.devt@gmail.com",
     "availability": "Available for freelance projects",
     "degree": "Diploma Level 5 RNCP",
-    "bio": "From writing my first line of code in middle school to building complex web applications, my journey in tech has been driven by curiosity and innovation. I thrive on turning challenges into elegant solutions and staying at the forefront of web development technologies."
+    "bio": "From writing my first line of code in middle school to building complex software, my journey has been driven by curiosity and innovation. I enjoy turning challenges into elegant solutions and creating useful, lasting software."
   },
   "stack": {
     "eyebrow": "Technology stack",
-    "title": "Tools I use to build useful digital products.",
+    "title": "Tools I use to build useful software.",
     "languages": [
       { "name": "JavaScript", "image": "/stack/JavaScript.svg", "description": "Interactive interfaces and modern web logic." },
       { "name": "PHP", "image": "/stack/php.png", "description": "Reliable server-side development and web applications." },
-      { "name": "HTML", "image": "/stack/html5.webp", "description": "Semantic structures built for accessibility and SEO." },
+      { "name": "HTML", "image": "/stack/html5.webp", "description": "Semantic structures built for accessibility and clarity." },
       { "name": "CSS", "image": "/stack/css.webp", "description": "Responsive layouts, visual systems and polished interfaces." }
     ],
     "frameworks": [
       { "name": "React", "image": "/stack/react.jpg", "description": "Reusable components for interactive digital products." },
-      { "name": "Next.js", "image": "/stack/next.jpg", "description": "Fast, SEO-ready full stack applications." },
+      { "name": "Next.js", "image": "/stack/next.jpg", "description": "Fast full stack applications built to evolve." },
       { "name": "Tailwind CSS", "image": "/stack/tailwind.webp", "description": "Consistent responsive styling with utility classes." },
       { "name": "Bootstrap", "image": "/stack/bootstrap.jpg", "description": "Practical responsive interfaces and rapid prototypes." },
       { "name": "Expo", "image": "/stack/expo.webp", "description": "Cross-platform mobile experiences with React Native." },
@@ -168,7 +169,6 @@
     "title": "Continuous learning across technology.",
     "items": [
       { "title": "Fundamentals of Programming", "image": "/certificates/fundamentals-of-programming.webp" },
-      { "title": "Complete Practical SEO Training", "image": "/certificates/complete-practical-seo-training.webp" },
       { "title": "DevOps Fundamentals", "image": "/certificates/devops-fundamentals.webp" },
       { "title": "The PHP 8 Learning Guide", "image": "/certificates/php-8-learning-guide.webp" },
       { "title": "Data Science and Machine Learning Developer", "image": "/certificates/data-science-machine-learning.webp" },
@@ -185,20 +185,20 @@
     { "slug": "letstalkjob", "title": "Let'sTalkJob", "description": "The first employment podcast in Morocco with Mehdi Griny.", "type": "Web app", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/letstalkjob.webp", "demo": "https://letstalkjobs.vercel.app/", "source": "https://github.com/yelmouss" },
     { "slug": "hope-maroc", "title": "HOPE Maroc", "description": "Support for job seekers and project founders through training and mentoring.", "type": "Website", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/hope-maroc.webp", "demo": "https://hope-three-xi.vercel.app/" },
     { "slug": "portfolio-v2", "title": "Portfolio v2", "description": "Personal portfolio website built with Next.js and Material UI.", "type": "Website", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/portfolio-v2.webp", "demo": "https://yelmouss.vercel.app", "source": "https://github.com/yelmouss" },
-    { "slug": "paylik", "title": "Paylik", "description": "A platform designed to facilitate payments between employers and employees.", "type": "Web app", "stack": ["Next.js", "React", "Material UI", "Framer Motion", "SEO"], "image": "/projects/paylik.webp", "demo": "https://paylik.ma" },
-    { "slug": "petit-iguane", "title": "Petit Iguane", "description": "Website for a surf and yoga retreat in Morocco.", "type": "Website", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/petit-iguane.webp", "demo": "https://petitiguane.com", "source": "https://github.com/yelmouss" },
-    { "slug": "edukalis", "title": "Edukalis", "description": "Platform for training, orientation and professional development.", "type": "Website", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/edukalis.webp", "demo": "https://edukalis.com", "source": "https://github.com/yelmouss" },
-    { "slug": "touzar", "title": "Touzar.ma", "description": "A showcase of traditional and modern Moroccan dishes.", "type": "Website", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/touzar.webp", "demo": "https://touzar.ma" },
+    { "slug": "paylik", "title": "Paylik", "description": "A platform designed to facilitate payments between employers and employees.", "type": "Web app", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/paylik.webp", "demo": "https://paylik.ma" },
+    { "slug": "petit-iguane", "title": "Petit Iguane", "description": "Website for a surf and yoga retreat in Morocco.", "type": "Website", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/petit-iguane.webp", "demo": "https://petitiguane.com", "source": "https://github.com/yelmouss" },
+    { "slug": "edukalis", "title": "Edukalis", "description": "Platform for training, orientation and professional development.", "type": "Website", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/edukalis.webp", "demo": "https://edukalis.com", "source": "https://github.com/yelmouss" },
+    { "slug": "touzar", "title": "Touzar.ma", "description": "A showcase of traditional and modern Moroccan dishes.", "type": "Website", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/touzar.webp", "demo": "https://touzar.ma" },
     { "slug": "kanap", "title": "Kanap", "description": "OpenClassrooms study project.", "type": "Web app", "stack": ["JavaScript"], "image": "/projects/kanap.webp", "demo": "https://kanapro.vercel.app/html/" },
     { "slug": "p7", "title": "P7", "description": "OpenClassrooms study project.", "type": "Web app", "stack": ["React"], "image": "/projects/p7.webp", "demo": "https://p7-yelmouss.vercel.app/" },
-    { "slug": "agence-la-panthere", "title": "Agence La Panthère", "description": "OpenClassrooms study project focused on web integration and SEO.", "type": "Website", "stack": ["HTML", "CSS", "SEO"], "image": "/projects/agence-la-panthere.webp", "demo": "https://agencelapanthere.vercel.app/" }
+    { "slug": "agence-la-panthere", "title": "Agence La Panthère", "description": "OpenClassrooms study project focused on web integration.", "type": "Website", "stack": ["HTML", "CSS"], "image": "/projects/agence-la-panthere.webp", "demo": "https://agencelapanthere.vercel.app/" }
   ],
   "about": {
     "eyebrow": "About",
-    "title": "A journey across technology, products and continuous improvement.",
+    "title": "A journey focused on software development and useful products.",
     "profileEyebrow": "Profile",
-    "profileTitle": "Creating with curiosity and intent.",
-    "profileDescription": "I turn concrete needs into useful, accessible digital experiences that can evolve with each project.",
+    "profileTitle": "Building software with curiosity and intent.",
+    "profileDescription": "I turn concrete needs into useful, accessible software that can evolve with each project.",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "stackEyebrow": "Technical stack",

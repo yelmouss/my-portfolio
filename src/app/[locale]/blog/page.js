@@ -15,20 +15,20 @@ import { articles } from "./articles";
 
 const copy = {
   fr: {
-    title: "Blog : développement web, IA et SEO",
-    description: "Des guides pratiques pour concevoir, maintenir et améliorer vos projets numériques.",
+    title: "Blog : logiciels, développement et technologie",
+    description: "Des ressources pratiques pour concevoir, maintenir et faire évoluer vos logiciels.",
     eyebrow: "Ressources",
     read: "Lire l'article",
   },
   en: {
-    title: "Blog: web development, AI and SEO",
-    description: "Practical guides to planning, maintaining and improving your digital projects.",
+    title: "Blog: software, development and technology",
+    description: "Practical resources for designing, maintaining and evolving software.",
     eyebrow: "Resources",
     read: "Read article",
   },
   ar: {
-    title: "المدونة: تطوير الويب والذكاء الاصطناعي وSEO",
-    description: "أدلة عملية لتخطيط مشاريعك الرقمية وصيانتها وتحسينها.",
+    title: "المدونة: البرمجيات والتطوير والتقنية",
+    description: "موارد عملية لتصميم البرمجيات وصيانتها وتطويرها.",
     eyebrow: "موارد",
     read: "اقرأ المقال",
   },

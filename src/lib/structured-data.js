@@ -21,7 +21,7 @@ export function buildHomeJsonLd({ locale, messages, description }) {
     email: profile.email,
     telephone: profile.phone,
     address: { "@type": "PostalAddress", addressLocality: "Rabat", addressCountry: "MA" },
-    knowsAbout: ["Web development", "Next.js", "React", "Custom applications", "SEO", "GEO"],
+    knowsAbout: ["Web applications", "Web platforms", "Mobile apps", "Desktop apps", "Next.js", "React"],
     sameAs,
   };
 

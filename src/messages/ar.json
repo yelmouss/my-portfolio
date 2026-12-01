@@ -1,127 +1,128 @@
 {
-  "metadata": { "title": "Yelmouss — تجارب رقمية", "description": "مواقع إلكترونية عالية الأداء وتطبيقات مخصصة وتحسين لمحركات البحث بأهداف واضحة." },
+  "metadata": { "title": "Yelmouss — تطوير البرمجيات", "description": "برمجيات مخصصة للويب والهاتف وسطح المكتب، إلى جانب منصات ويب مخصصة." },
   "home": {
-    "eyebrow": "استوديو رقمي",
-    "title": "أبني مواقع إلكترونية وتطبيقات ويب تنمّي نشاطك التجاري على الإنترنت.",
-    "description": "مطوّر ويب في المغرب: مواقع إلكترونية عالية الأداء وتطبيقات ويب مخصصة وتحسين لمحركات البحث لتنمية نشاطك التجاري على الإنترنت.",
+    "eyebrow": "تطوير البرمجيات",
+    "title": "أصمم وأطور برمجيات للويب والهاتف وسطح المكتب ومنصات ويب.",
+    "description": "تطوير البرمجيات في المغرب: تطبيقات مخصصة للويب والهاتف وسطح المكتب، ومنصات ويب.",
     "cta": "لنتحدث عن مشروعك",
     "workCta": "شاهد أعمالي",
     "languageLabel": "اللغة",
     "themeToggle": "تغيير المظهر",
     "servicesEyebrow": "الخبرة",
-    "servicesTitle": "كل ما تحتاجه للخطوة التالية.",
+    "servicesTitle": "برمجيات مصممة لتناسب طريقة عملك.",
     "services": {
-      "design": { "title": "التصميم والاستراتيجية", "description": "واجهات واضحة ومميزة مصممة لتحقيق النتائج." },
-      "development": { "title": "تطوير الويب", "description": "منتجات سريعة وقوية وسهلة الوصول من النموذج الأولي إلى الإطلاق." },
-      "seo": { "title": "الظهور وتحسين البحث", "description": "أساس تقني ومحتوى مصمم ليكون قابلاً للاكتشاف." }
+      "webApps": { "title": "تطبيقات ويب", "description": "تطبيقات قوية وقابلة للتطور مصممة وفق احتياجات نشاطك." },
+      "webPlatforms": { "title": "منصات ويب", "description": "منصات وبوابات بخصائص مخصصة لاحتياجات الأعمال." },
+      "mobile": { "title": "تطبيقات الهاتف", "description": "تجارب للهاتف مصممة وفق استخدامات عملائك." },
+      "desktop": { "title": "تطبيقات سطح المكتب", "description": "برامج تلائم أدواتك وعمليات فريقك." }
     },
     "selectedWorkEyebrow": "أعمال مختارة",
     "selectedWorkTitle": "مشاريع مفيدة، وليست جميلة فقط.",
     "allWork": "كل المشاريع",
     "projectLink": "عرض المشروع",
     "servicePageLinks": {
-      "web": "تطوير الويب",
-      "apps": "تطبيقات مخصصة",
-      "seo": "تحسين محركات البحث",
-      "sites": "إنشاء موقع إلكتروني"
+      "webApps": "تطبيقات ويب",
+      "webPlatforms": "منصات ويب",
+      "mobile": "تطبيقات الهاتف",
+      "desktop": "تطبيقات سطح المكتب"
     },
     "projects": {
       "atlas": { "title": "Atlas Studio", "description": "هوية وموقع تعريفي لفريق إبداعي." },
       "nova": { "title": "Nova Commerce", "description": "تجربة تجارة إلكترونية تجعل الشراء أبسط." }
     },
-    "closingTitle": "هل لديك مشروع رقمي؟",
-    "introductionEyebrow": "حلول رقمية مصممة لنشاطك",
-    "introductionTitle": "التوازن الصحيح بين التقنية وتجربة المستخدم والظهور",
+    "closingTitle": "هل لديك مشروع برمجي؟",
+    "introductionEyebrow": "برمجيات مصممة لنشاطك",
+    "introductionTitle": "برمجيات مخصصة من الويب إلى سطح المكتب",
     "introductionParagraphs": [
-      "لا يقتصر نجاح المشروع الرقمي على موقع جميل أو تطبيق عملي، بل يجب أن يستجيب لحاجة حقيقية ويقدم تجربة سلسة ويساعد المستخدمين على الوصول إلى المعلومات.",
-      "أجمع بين تطوير الويب وتصميم التطبيقات وتحسين محركات البحث لبناء حلول متناسقة وقابلة للتطور.",
-      "سواء كنت تطلق نشاطًا جديدًا أو تطور حضورك الرقمي أو تحسن ظهورك على Google، فالهدف هو تحويل احتياجاتك إلى حل رقمي مفيد ومستدام."
+      "تحل البرمجيات المفيدة مشكلة حقيقية وتنسجم مع أساليب العمل وتبقى سهلة الاستخدام يوميًا.",
+      "أصمم وأطور برمجيات للويب والهاتف وسطح المكتب، إلى جانب منصات ويب تناسب أهداف كل مشروع.",
+      "سواء كنت تطلق أداة جديدة أو تطور أنظمتك الحالية، أحول احتياجاتك إلى برمجيات موثوقة ومستدامة."
     ],
     "methodEyebrow": "منهجية منظمة",
-    "methodTitle": "من الفكرة إلى حل رقمي ملموس",
+    "methodTitle": "من الفكرة إلى برنامج عملي",
     "method": [
       { "title": "الفهم", "description": "نحدد الحاجة والمستخدمين والأهداف والقيود." },
       { "title": "التصميم", "description": "نحدد الهيكل والوظائف وتجربة المستخدم والاختيارات التقنية." },
-      { "title": "التطوير", "description": "أبني حلاً سريعًا وسهل الاستخدام مع مراعاة أساسيات SEO." },
+      { "title": "التطوير", "description": "أبني حلاً موثوقًا وسهل الاستخدام ومناسبًا للاستخدام المطلوب." },
       { "title": "التطوير المستمر", "description": "أختبر الحل وأحسنه وأجهز قاعدة قابلة للتطور." }
     ],
     "locationEyebrow": "Yelmouss — المغرب",
-    "locationTitle": "حلول رقمية للشركات في المغرب",
-    "locationDescription": "أرافق الشركات والمستقلين وأصحاب المشاريع الذين يرغبون في إنشاء أو تحسين أدواتهم الرقمية. يمكن مناقشة المشاريع عن بُعد حسب طبيعتها وطريقة العمل المتفق عليها.",
+    "locationTitle": "برمجيات مخصصة للشركات في المغرب",
+    "locationDescription": "أساعد الشركات والمستقلين وأصحاب المشاريع على بناء برمجيات تدعم أعمالهم وتطويرها. يمكن مناقشة المشاريع عن بُعد حسب نطاقها وطريقة العمل المتفق عليها.",
     "locationExtra": "أعمل من الرباط مع عملاء داخل المغرب وخارجه. يمكن التواصل بالفرنسية أو الإنجليزية أو العربية عبر مكالمة فيديو أو الهاتف أو واتساب أو البريد الإلكتروني، مما يجعل التعاون فعالًا مهما كانت المسافة.",
     "locationCta": "لنتحدث عن مشروعك",
     "servicesDetailEyebrow": "خدماتي",
-    "servicesDetailTitle": "مطور ويب في المغرب: مواقع وتطبيقات وتحسين محركات البحث",
-    "servicesDetailIntro": "أتعامل مع كل مشروع كوحدة متكاملة: أساس تقني متين وتجربة مستخدم واضحة وبنية مصممة ليسهل العثور عليها عبر محركات البحث ومساعدات الذكاء الاصطناعي.",
+    "servicesDetailTitle": "تصميم البرمجيات وتطويرها",
+    "servicesDetailIntro": "أصمم وأطور برمجيات مخصصة للويب والهاتف وسطح المكتب، إلى جانب منصات ويب تلائم المستخدمين واحتياجات نشاطك.",
     "servicesDetail": [
       {
-        "title": "إنشاء المواقع والتطبيقات حسب الطلب",
+        "title": "تطبيقات ويب مخصصة",
         "paragraphs": [
-          "أطور مواقع تعريفية ومنصات وتطبيقات ويب باستخدام تقنيات حديثة مثل Next.js وReact وNode.js وLaravel. الهدف تقديم منتجات سريعة وسهلة الاستخدام وقابلة للتطور.",
-          "كل واجهة متجاوبة ومصممة للهاتف أولًا، مع اهتمام خاص بسرعة التحميل وسهولة الوصول."
+          "أبني تطبيقات ويب وفق الوظائف المطلوبة والمستخدمين وعمليات نشاطك.",
+          "أصمم كل منتج ليكون موثوقًا وسهل الاستخدام وقابلاً للتطور مع نشاطك."
         ]
       },
       {
-        "title": "تحسين محركات البحث (SEO) تقنيًا ومحتوًى",
+        "title": "منصات ويب مخصصة",
         "paragraphs": [
-          "يبدأ تحسين محركات البحث منذ التصميم: بنية الصفحات والوسوم الدلالية والبيانات الوصفية وروابط canonical ووسوم hreflang وخريطة الموقع والبيانات المنظمة تُدمج في التطوير بدل إضافتها لاحقًا.",
-          "يساعد ذلك Google ومحركات البحث الأخرى على فهم الموقع بسهولة. لا يمكن ضمان ترتيب محدد، لكن الأسس التقنية توضع بالشكل الصحيح."
+          "أطور منصات وبوابات ويب بخصائص أعمال وتكاملات تلائم احتياجات المشروع.",
+          "يُبنى الهيكل والواجهة لتقديم تجربة سلسة على الهاتف والجهاز اللوحي والكمبيوتر."
         ]
       },
       {
-        "title": "التحسين لمحركات الذكاء الاصطناعي (GEO)",
+        "title": "تطبيقات الهاتف",
         "paragraphs": [
-          "يسأل عدد متزايد من المستخدمين ChatGPT وPerplexity وGemini وClaude. يهدف GEO (Generative Engine Optimization) إلى جعل موقعك مقروءًا ويمكن الاستشهاد به من هذه المساعدات.",
-          "ويعتمد ذلك على محتوى واضح ودقيق وأسئلة وأجوبة منظمة وبيانات Schema.org وملف llms.txt وسماح صريح لزواحف الذكاء الاصطناعي."
+          "أصمم تطبيقات الهاتف حول مهام المستخدمين واحتياجاتهم اليومية.",
+          "نحدد الوظائف ومسارات الاستخدام والخيارات التقنية وفق الأجهزة المستهدفة ونطاق المشروع."
         ]
       },
       {
-        "title": "مواقع متعددة اللغات: الفرنسية والإنجليزية والعربية",
+        "title": "تطبيقات سطح المكتب",
         "paragraphs": [
-          "أصمم مواقع متعددة اللغات بإدارة سليمة للغات: روابط مخصصة لكل لغة ووسوم hreflang ومحتوى مترجم ودعم الكتابة من اليمين إلى اليسار للعربية.",
-          "وهذا يساعد على الوصول إلى جمهور مغربي وناطق بالفرنسية ودولي بموقع واحد."
+          "أطور برامج سطح مكتب تلائم فريقك وأدواتك وعمليات نشاطك.",
+          "نحدد متطلبات التثبيت وأنظمة التشغيل والتكاملات قبل اختيار طريقة التطوير."
         ]
       }
     ],
     "faqEyebrow": "الأسئلة الشائعة",
-    "faqTitle": "أسئلتكم حول تطوير الويب وSEO",
+    "faqTitle": "أسئلتكم حول تطبيقات الويب والهاتف وسطح المكتب",
     "faq": [
-      { "question": "ما الخدمات التي تقدمها Yelmouss؟", "answer": "تطوير المواقع والتطبيقات حسب الطلب وتحسين محركات البحث، مع تحديد نطاق العمل حسب احتياجات المشروع." },
-      { "question": "هل يمكن بناء موقع مع مراعاة SEO منذ البداية؟", "answer": "نعم، يمكن مراعاة الهيكل والبيانات الوصفية والتنقل والأداء والمحتوى منذ التصميم، دون ضمان ترتيب محدد." },
+      { "question": "ما الخدمات التي تقدمها Yelmouss؟", "answer": "أطور تطبيقات ويب ومنصات ويب وتطبيقات للهاتف وسطح المكتب وفق نطاق كل مشروع." },
+      { "question": "هل تطورون تطبيقات للهاتف؟", "answer": "نعم. نحدد الوظائف ومسارات الاستخدام وفق احتياجات المستخدمين والأجهزة المستهدفة." },
       { "question": "هل تطورون تطبيقات مخصصة؟", "answer": "نصمم التطبيقات وفق الوظائف المطلوبة والمستخدمين والقيود الخاصة بالمشروع." },
       { "question": "كيف أبدأ مشروعًا مع Yelmouss؟", "answer": "أرسل احتياجاتك وأهدافك والوظائف المطلوبة عبر صفحة التواصل لتحديد نطاق المشروع والخطوات التالية." },
       { "question": "ما المناطق التي تقدمون خدماتكم فيها؟", "answer": "يعمل Yelmouss من الرباط مع العملاء عن بُعد في جميع أنحاء المغرب وعلى المستوى الدولي." },
-      { "question": "ما هو GEO وكيف يختلف عن SEO؟", "answer": "يهدف SEO إلى تحسين ترتيب الموقع في نتائج محركات البحث. أما GEO (Generative Engine Optimization) فيهدف إلى جعل الموقع مفهومًا ويمكن الاستشهاد به من مساعدات الذكاء الاصطناعي مثل ChatGPT وPerplexity وGemini. والمقاربتان متكاملتان." },
+      { "question": "هل تطورون تطبيقات لسطح المكتب؟", "answer": "نعم. أصمم برامج تلائم عمليات فريقك وأدواته وأنظمة التشغيل المستخدمة." },
       { "question": "ما التقنيات التي تستخدمها؟", "answer": "أساسًا Next.js وReact وNode.js وExpress وMongoDB وMySQL وPHP وLaravel وTailwind CSS وMaterial UI. ويعتمد الاختيار على احتياجات كل مشروع وقيوده." },
       { "question": "هل تنجزون مواقع بعدة لغات؟", "answer": "نعم، أطور مواقع بالفرنسية والإنجليزية والعربية، مع روابط خاصة بكل لغة ووسوم hreflang ودعم الكتابة من اليمين إلى اليسار." },
       { "question": "بأي لغات يمكننا التواصل؟", "answer": "يمكن التواصل بالفرنسية أو الإنجليزية أو العربية حسب تفضيلك." }
     ],
     "closingEyebrow": "مشروعك القادم يبدأ هنا",
-    "closingDescription": "إذا كنت ترغب في إنشاء موقع أو تطوير تطبيق أو تحسين ظهورك في نتائج البحث، يمكننا مناقشة احتياجاتك والحل المناسب."
+    "closingDescription": "سواء كنت تحتاج إلى برمجيات للويب أو الهاتف أو سطح المكتب أو منصة ويب، فلنتحدث عن احتياجاتك."
   },
   "profile": {
     "name": "ياسين الموس",
     "displayName": "Yelmouss",
-    "role": "مطور Full Stack",
+    "role": "مطور برمجيات Full Stack",
     "location": "الرباط، المغرب",
     "phone": "+212 612 865 681",
     "email": "yelmouss.devt@gmail.com",
     "availability": "متاح لمشاريع العمل الحر",
     "degree": "دبلوم المستوى الخامس RNCP",
-    "bio": "من كتابة أول سطر برمجي في المرحلة الإعدادية إلى بناء تطبيقات ويب معقدة، كان مساري في التكنولوجيا مدفوعًا بالفضول والابتكار. أستمتع بتحويل التحديات إلى حلول أنيقة ومواكبة أحدث تقنيات الويب."
+    "bio": "من كتابة أول سطر برمجي في المرحلة الإعدادية إلى بناء برمجيات معقدة، كان مساري مدفوعًا بالفضول والابتكار. أستمتع بتحويل التحديات إلى حلول أنيقة وبناء برمجيات مفيدة ومستدامة."
   },
   "stack": {
     "eyebrow": "المجموعة التقنية",
-    "title": "الأدوات التي أستخدمها لبناء منتجات رقمية مفيدة.",
+    "title": "الأدوات التي أستخدمها لبناء برمجيات مفيدة.",
     "languages": [
       { "name": "JavaScript", "image": "/stack/JavaScript.svg", "description": "واجهات تفاعلية ومنطق ويب حديث." },
       { "name": "PHP", "image": "/stack/php.png", "description": "تطوير موثوق للخوادم وتطبيقات الويب." },
-      { "name": "HTML", "image": "/stack/html5.webp", "description": "هياكل دلالية تراعي سهولة الوصول وSEO." },
+      { "name": "HTML", "image": "/stack/html5.webp", "description": "هياكل دلالية تراعي سهولة الوصول والوضوح." },
       { "name": "CSS", "image": "/stack/css.webp", "description": "تصاميم متجاوبة وواجهات مصقولة." }
     ],
     "frameworks": [
       { "name": "React", "image": "/stack/react.jpg", "description": "مكونات قابلة لإعادة الاستخدام لمنتجات تفاعلية." },
-      { "name": "Next.js", "image": "/stack/next.jpg", "description": "تطبيقات Full Stack سريعة ومهيأة لمحركات البحث." },
+      { "name": "Next.js", "image": "/stack/next.jpg", "description": "تطبيقات Full Stack سريعة وقابلة للتطور." },
       { "name": "Tailwind CSS", "image": "/stack/tailwind.webp", "description": "تنسيق متجاوب ومتناسق باستخدام أصناف مساعدة." },
       { "name": "Bootstrap", "image": "/stack/bootstrap.jpg", "description": "واجهات متجاوبة ونماذج أولية سريعة." },
       { "name": "Expo", "image": "/stack/expo.webp", "description": "تجارب محمولة متعددة المنصات باستخدام React Native." },
@@ -168,7 +169,6 @@
     "title": "تعلم مستمر في مجالات التكنولوجيا.",
     "items": [
       { "title": "Fundamentals of Programming", "image": "/certificates/fundamentals-of-programming.webp" },
-      { "title": "Complete Practical SEO Training", "image": "/certificates/complete-practical-seo-training.webp" },
       { "title": "DevOps Fundamentals", "image": "/certificates/devops-fundamentals.webp" },
       { "title": "The PHP 8 Learning Guide", "image": "/certificates/php-8-learning-guide.webp" },
       { "title": "Data Science and Machine Learning Developer", "image": "/certificates/data-science-machine-learning.webp" },
@@ -185,20 +185,20 @@
     { "slug": "letstalkjob", "title": "Let'sTalkJob", "description": "أول بودكاست للتوظيف في المغرب مع مهدي جريني.", "type": "تطبيق ويب", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/letstalkjob.webp", "demo": "https://letstalkjobs.vercel.app/", "source": "https://github.com/yelmouss" },
     { "slug": "hope-maroc", "title": "HOPE Maroc", "description": "مساعدة الباحثين عن عمل وأصحاب المشاريع من خلال التدريب والإرشاد.", "type": "موقع ويب", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/hope-maroc.webp", "demo": "https://hope-three-xi.vercel.app/" },
     { "slug": "portfolio-v2", "title": "Portfolio v2", "description": "موقع شخصي مبني باستخدام Next.js وMaterial UI.", "type": "موقع ويب", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/portfolio-v2.webp", "demo": "https://yelmouss.vercel.app", "source": "https://github.com/yelmouss" },
-    { "slug": "paylik", "title": "Paylik", "description": "حل لتسهيل عمليات الدفع بين أصحاب العمل والموظفين.", "type": "تطبيق ويب", "stack": ["Next.js", "React", "Material UI", "Framer Motion", "SEO"], "image": "/projects/paylik.webp", "demo": "https://paylik.ma" },
-    { "slug": "petit-iguane", "title": "Petit Iguane", "description": "موقع لمنتجع ركوب الأمواج واليوغا في المغرب.", "type": "موقع ويب", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/petit-iguane.webp", "demo": "https://petitiguane.com", "source": "https://github.com/yelmouss" },
-    { "slug": "edukalis", "title": "Edukalis", "description": "منصة للتكوين والتوجيه والتطوير المهني.", "type": "موقع ويب", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/edukalis.webp", "demo": "https://edukalis.com", "source": "https://github.com/yelmouss" },
-    { "slug": "touzar", "title": "Touzar.ma", "description": "موقع للأطباق المغربية التقليدية والعصرية.", "type": "موقع ويب", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/touzar.webp", "demo": "https://touzar.ma" },
+    { "slug": "paylik", "title": "Paylik", "description": "حل لتسهيل عمليات الدفع بين أصحاب العمل والموظفين.", "type": "تطبيق ويب", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/paylik.webp", "demo": "https://paylik.ma" },
+    { "slug": "petit-iguane", "title": "Petit Iguane", "description": "موقع لمنتجع ركوب الأمواج واليوغا في المغرب.", "type": "موقع ويب", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/petit-iguane.webp", "demo": "https://petitiguane.com", "source": "https://github.com/yelmouss" },
+    { "slug": "edukalis", "title": "Edukalis", "description": "منصة للتكوين والتوجيه والتطوير المهني.", "type": "موقع ويب", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/edukalis.webp", "demo": "https://edukalis.com", "source": "https://github.com/yelmouss" },
+    { "slug": "touzar", "title": "Touzar.ma", "description": "موقع للأطباق المغربية التقليدية والعصرية.", "type": "موقع ويب", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/touzar.webp", "demo": "https://touzar.ma" },
     { "slug": "kanap", "title": "Kanap", "description": "مشروع دراسي من OpenClassrooms.", "type": "تطبيق ويب", "stack": ["JavaScript"], "image": "/projects/kanap.webp", "demo": "https://kanapro.vercel.app/html/" },
     { "slug": "p7", "title": "P7", "description": "مشروع دراسي من OpenClassrooms.", "type": "تطبيق ويب", "stack": ["React"], "image": "/projects/p7.webp", "demo": "https://p7-yelmouss.vercel.app/" },
-    { "slug": "agence-la-panthere", "title": "Agence La Panthère", "description": "مشروع دراسي من OpenClassrooms يركز على دمج الويب وتحسين محركات البحث.", "type": "موقع ويب", "stack": ["HTML", "CSS", "SEO"], "image": "/projects/agence-la-panthere.webp", "demo": "https://agencelapanthere.vercel.app/" }
+    { "slug": "agence-la-panthere", "title": "Agence La Panthère", "description": "مشروع دراسي من OpenClassrooms يركز على دمج الويب.", "type": "موقع ويب", "stack": ["HTML", "CSS"], "image": "/projects/agence-la-panthere.webp", "demo": "https://agencelapanthere.vercel.app/" }
   ],
   "about": {
     "eyebrow": "نبذة عني",
-    "title": "مسار يجمع بين التقنية والمنتجات والتحسين المستمر.",
+    "title": "مسار يركز على تطوير البرمجيات والمنتجات المفيدة.",
     "profileEyebrow": "الملف الشخصي",
-    "profileTitle": "أبتكر بفضول وهدف واضح.",
-    "profileDescription": "أحوّل الاحتياجات الواقعية إلى تجارب رقمية مفيدة وسهلة الوصول وقابلة للتطور مع كل مشروع.",
+    "profileTitle": "أبني البرمجيات بفضول وهدف واضح.",
+    "profileDescription": "أحوّل الاحتياجات الواقعية إلى برمجيات مفيدة وسهلة الوصول وقابلة للتطور مع كل مشروع.",
     "emailLabel": "البريد الإلكتروني",
     "phoneLabel": "الهاتف",
     "stackEyebrow": "المجموعة التقنية",
