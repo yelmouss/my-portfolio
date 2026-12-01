@@ -27,6 +27,7 @@ export default function SmoothScrollProvider({ children }) {
     });
     const isAboutPage = pathname.split("?")[0].endsWith("/about");
     const isContactPage = pathname.split("?")[0].endsWith("/contact");
+    const isHomePage = pathname.split("/").filter(Boolean).length === 1;
     const modelPath = isAboutPage
       ? "/3d/realistic_human_skull.glb"
       : isContactPage
@@ -98,7 +99,7 @@ export default function SmoothScrollProvider({ children }) {
       let model = null;
       let modelMaterials = [];
       let modelVisible = 0;
-      let modelTargetVisible = isAboutPage || isContactPage ? 1 : 0;
+      let modelTargetVisible = isHomePage ? 0 : 1;
       const modelLoader = new GLTFLoader();
       modelLoader.load(
         modelPath,
@@ -190,7 +191,7 @@ export default function SmoothScrollProvider({ children }) {
         const elapsed = time * 0.00035;
         const direction = Number(sceneRef.current?.style.getPropertyValue("--scroll-direction")) || 1;
         scroll.value += (scroll.target - scroll.value) * 0.075;
-        if (!isAboutPage && !isContactPage) {
+        if (isHomePage) {
           const expertiseSection = document.querySelector("[data-expertise-section]");
           const expertiseTop = expertiseSection
             ? expertiseSection.getBoundingClientRect().top + window.scrollY
@@ -246,9 +247,8 @@ export default function SmoothScrollProvider({ children }) {
       setLoadingProgress(100);
       setIsLoading(false);
     }, 400);
-    const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
     const startScene = () => {
-      if (!disposed && !isSmallScreen) setupScene();
+      if (!disposed) setupScene();
     };
     let idleHandle;
     let idleTimer;
