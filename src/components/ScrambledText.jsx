@@ -373,16 +373,16 @@ const ScrambledText = ({
   }, [effect]);
 
   return (
-    <div
+    <span
       ref={rootRef}
       className={`scrambled-text ${className}`}
       style={{ ...style, ...(color ? { color } : null), ...(fontFamily ? { fontFamily } : null) }}
     >
       <span className="scrambled-text-sr">{children}</span>
-      <p key={textKey} ref={textRef} aria-hidden="true">
+      <span key={textKey} ref={textRef} aria-hidden="true">
         {children}
-      </p>
-    </div>
+      </span>
+    </span>
   );
 };
 

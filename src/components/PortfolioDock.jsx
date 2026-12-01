@@ -17,6 +17,7 @@ import { useColorMode } from "@/components/ThemeRegistry";
 import { FloatingDock } from "@/components/ui/floating-dock";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { trackContactClick } from "@/lib/analytics";
 
 const flags = { fr: FR, en: GB, ar: SA };
 
@@ -27,6 +28,9 @@ export default function PortfolioDock({ locale, messages }) {
   const currentPath = pathname?.replace(/\/$/, "") || `/${locale}`;
   const blogPath = currentPath.replace(/^\/(fr|en|ar)(?=\/|$)/, "");
   const languagePath = blogPath === "/blog" || blogPath.startsWith("/blog/") ? blogPath : "";
+  const phone = messages.profile.phone;
+  const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const whatsappNumber = phone.replace(/\D/g, "");
   const isCurrent = (path) => {
     const normalizedPath = path.replace(/\/$/, "");
     return normalizedPath === `/${locale}`
@@ -71,7 +75,8 @@ export default function PortfolioDock({ locale, messages }) {
     {
       title: messages.nav.call,
       icon: <Phone aria-hidden="true" size={20} />,
-      href: "tel:+212612865681",
+      href: phoneHref,
+      onClick: () => trackContactClick("phone"),
     },
     {
       title: messages.nav.theme,
@@ -84,8 +89,8 @@ export default function PortfolioDock({ locale, messages }) {
     },
   ];
 
-  const whatsappHref = `https://wa.me/212612865681?text=${encodeURIComponent(
-    messages.nav.whatsapp,
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    messages.nav.whatsappMessage,
   )}`;
 
   return (
@@ -147,6 +152,7 @@ export default function PortfolioDock({ locale, messages }) {
         href={whatsappHref}
         target="_blank"
         rel="noreferrer noopener"
+        onClick={() => trackContactClick("whatsapp")}
         aria-label={messages.nav.whatsapp}
         title={messages.nav.whatsapp}
         className="fixed bottom-4 left-4 z-50 flex h-14 w-14 items-center justify-center transition-transform hover:scale-110 md:bottom-6 md:left-auto md:right-6"
