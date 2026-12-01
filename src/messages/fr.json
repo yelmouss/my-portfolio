@@ -1,130 +1,131 @@
 {
   "metadata": {
-    "title": "Yelmouss — Expériences digitales",
-    "description": "Sites web performants, applications sur mesure et référencement naturel."
+    "title": "Yelmouss — Développement logiciel",
+    "description": "Conception et développement de logiciels web, mobiles et desktop, ainsi que de plateformes web sur mesure."
   },
   "home": {
-    "eyebrow": "Studio digital",
-    "title": "Je crée des sites web et des applications web qui développent votre activité en ligne.",
-    "description": "Développeur web au Maroc : sites web performants, applications web sur mesure et référencement naturel pour développer votre activité en ligne.",
+    "eyebrow": "Développement logiciel",
+    "title": "Je conçois des logiciels web, mobiles et desktop, ainsi que des plateformes web.",
+    "description": "Développement logiciel au Maroc : applications web, mobiles et desktop, et plateformes web sur mesure.",
     "cta": "Parlons de votre projet",
     "workCta": "Voir mes projets",
     "languageLabel": "Langue",
     "themeToggle": "Changer de thème",
     "servicesEyebrow": "Expertise",
-    "servicesTitle": "Tout ce qu'il faut pour passer à l'étape suivante.",
+    "servicesTitle": "Du logiciel conçu autour de vos usages.",
     "services": {
-      "design": { "title": "Design & stratégie", "description": "Des interfaces claires, distinctives et pensées pour convertir." },
-      "development": { "title": "Développement web", "description": "Des produits rapides, accessibles et solides, du prototype à la mise en ligne." },
-      "seo": { "title": "Visibilité & SEO", "description": "Une base technique et éditoriale conçue pour être trouvée." }
+      "webApps": { "title": "Applications web", "description": "Des applications métier sur mesure, robustes et évolutives." },
+      "webPlatforms": { "title": "Plateformes web", "description": "Des plateformes et portails avec des fonctionnalités métier sur mesure." },
+      "mobile": { "title": "Applications mobiles", "description": "Des expériences mobiles conçues autour des usages de vos utilisateurs." },
+      "desktop": { "title": "Applications desktop", "description": "Des logiciels de bureau adaptés à vos outils et processus métier." }
     },
     "selectedWorkEyebrow": "Sélection",
     "selectedWorkTitle": "Des projets utiles, pas juste beaux.",
     "allWork": "Tous les projets",
     "projectLink": "Voir le projet",
     "servicePageLinks": {
-      "web": "Développement web",
-      "apps": "Applications sur mesure",
-      "seo": "Référencement SEO",
-      "sites": "Création de site internet"
+      "webApps": "Applications web",
+      "webPlatforms": "Plateformes web",
+      "mobile": "Applications mobiles",
+      "desktop": "Applications desktop"
     },
     "projects": {
       "atlas": { "title": "Atlas Studio", "description": "Identité et site vitrine pour une équipe créative." },
       "nova": { "title": "Nova Commerce", "description": "Expérience e-commerce pensée pour simplifier l'achat." }
     },
-    "closingTitle": "Vous avez un projet digital en tête ?",
-    "introductionEyebrow": "Des solutions digitales pensées pour votre activité",
-    "introductionTitle": "Le bon équilibre entre technique, expérience utilisateur et visibilité",
+    "closingTitle": "Vous avez un projet logiciel en tête ?",
+    "introductionEyebrow": "Des logiciels pensés pour votre activité",
+    "introductionTitle": "Des logiciels adaptés à vos usages, du web au desktop",
     "introductionParagraphs": [
-      "Un projet digital réussi ne se limite pas à un site esthétique ou à une application fonctionnelle. Il doit répondre à un besoin réel, offrir une expérience fluide et permettre à ses utilisateurs de trouver facilement l'information recherchée.",
-      "J'associe développement web, conception d'applications et référencement naturel pour créer des solutions cohérentes, évolutives et adaptées aux objectifs de chaque projet.",
-      "Que vous souhaitiez lancer une activité, moderniser votre présence en ligne ou améliorer la visibilité de votre site sur Google, l'objectif reste le même : transformer vos besoins en une solution digitale utile et durable."
+      "Un logiciel utile répond à un besoin réel, s'intègre aux méthodes de travail et reste simple à utiliser au quotidien.",
+      "Je conçois et développe des logiciels web, mobiles et desktop, ainsi que des plateformes web adaptées aux objectifs de chaque projet.",
+      "Que vous lanciez un nouvel outil ou souhaitiez faire évoluer vos systèmes, je transforme vos besoins en logiciel fiable et durable."
     ],
     "methodEyebrow": "Une approche structurée",
-    "methodTitle": "De l'idée à une solution digitale concrète",
+    "methodTitle": "De l'idée à un logiciel concret",
     "method": [
       { "title": "Comprendre", "description": "Nous définissons le besoin, les utilisateurs, les objectifs et les contraintes." },
       { "title": "Concevoir", "description": "Nous déterminons la structure, les fonctionnalités, l'expérience et les choix techniques." },
-      { "title": "Développer", "description": "Je construis une solution performante, accessible et pensée pour le référencement." },
+      { "title": "Développer", "description": "Je construis une solution performante, accessible et adaptée aux usages prévus." },
       { "title": "Faire évoluer", "description": "Je teste, corrige et prépare une base capable d'accompagner la suite du projet." }
     ],
     "locationEyebrow": "Yelmouss — Maroc",
-    "locationTitle": "Des solutions digitales pour les entreprises au Maroc",
-    "locationDescription": "J'accompagne les entreprises, les indépendants et les porteurs de projets qui souhaitent créer ou améliorer leurs outils numériques. Les projets peuvent être étudiés à distance, selon leur nature et les modalités d'intervention convenues.",
+    "locationTitle": "Des logiciels sur mesure pour les entreprises au Maroc",
+    "locationDescription": "J'accompagne les entreprises, les indépendants et les porteurs de projets dans la création et l'évolution de leurs logiciels. Les projets peuvent être étudiés à distance, selon leur nature et les modalités convenues.",
     "locationExtra": "Basé à Rabat, je travaille avec des clients au Maroc comme à l'international. Les échanges se font en français, en anglais ou en arabe, par visioconférence, téléphone, WhatsApp ou email, ce qui permet de collaborer efficacement sans contrainte de distance.",
     "locationCta": "Discutons de votre projet",
     "servicesDetailEyebrow": "Mes services",
-    "servicesDetailTitle": "Développeur web au Maroc : sites, applications et référencement",
-    "servicesDetailIntro": "Chaque projet est abordé comme un tout : une base technique solide, une expérience utilisateur claire et une structure pensée pour être trouvée, aussi bien par les moteurs de recherche que par les assistants IA.",
+    "servicesDetailTitle": "Conception et développement logiciel",
+    "servicesDetailIntro": "Je conçois des logiciels sur mesure pour le web, le mobile et le desktop, ainsi que des plateformes web, en tenant compte des utilisateurs et de vos contraintes métier.",
     "servicesDetail": [
       {
-        "title": "Création de sites web et applications sur mesure",
+        "title": "Applications web sur mesure",
         "paragraphs": [
-          "Je développe des sites vitrines, des plateformes et des applications web avec des technologies modernes comme Next.js, React, Node.js et Laravel. L'objectif est de livrer des produits rapides, accessibles et faciles à faire évoluer.",
-          "Chaque interface est responsive et pensée pour le mobile en priorité, avec une attention particulière portée aux performances de chargement et à l'accessibilité."
+          "Je développe des applications web autour de vos fonctionnalités, de vos utilisateurs et de vos processus métier.",
+          "Chaque produit est conçu pour rester fiable, facile à utiliser et capable d'évoluer avec votre activité."
         ]
       },
       {
-        "title": "Référencement naturel (SEO) technique et éditorial",
+        "title": "Plateformes web sur mesure",
         "paragraphs": [
-          "Le SEO commence dès la conception : structure des pages, balisage sémantique, métadonnées, URL canoniques, balises hreflang, sitemap et données structurées sont intégrés au développement plutôt qu'ajoutés après coup.",
-          "Un site peut ainsi être compris plus facilement par Google et par les autres moteurs. Aucun positionnement précis n'est garanti, mais les fondations techniques sont posées correctement."
+          "Je développe des plateformes et portails web avec des fonctionnalités métier et des intégrations adaptées aux besoins du projet.",
+          "La structure et l'interface sont pensées pour offrir une expérience fluide sur mobile, tablette et ordinateur."
         ]
       },
       {
-        "title": "Optimisation pour les moteurs IA (GEO)",
+        "title": "Applications mobiles",
         "paragraphs": [
-          "De plus en plus d'utilisateurs posent leurs questions à ChatGPT, Perplexity, Gemini ou Claude. Le GEO (Generative Engine Optimization) consiste à rendre votre site lisible et citable par ces assistants.",
-          "Cela passe par des contenus clairs et factuels, des questions-réponses structurées, des données structurées Schema.org, un fichier llms.txt et une autorisation explicite des robots d'indexation IA."
+          "Je conçois des applications mobiles autour des tâches et des habitudes de vos utilisateurs.",
+          "Les fonctionnalités, les parcours et les choix techniques sont définis selon les appareils visés et le périmètre du projet."
         ]
       },
       {
-        "title": "Sites multilingues : français, anglais et arabe",
+        "title": "Applications desktop",
         "paragraphs": [
-          "Je conçois des sites multilingues avec une gestion propre des langues : URL dédiées par langue, balises hreflang, contenus traduits et prise en charge de l'écriture de droite à gauche pour l'arabe.",
-          "C'est un atout pour toucher une clientèle marocaine, francophone et internationale avec un seul site."
+          "Je développe des logiciels de bureau adaptés à vos équipes, à vos outils et à vos processus.",
+          "Les besoins d'installation, les systèmes visés et les intégrations sont cadrés avant de choisir l'approche de développement."
         ]
       }
     ],
     "faqEyebrow": "FAQ",
-    "faqTitle": "Vos questions sur le développement web et le SEO",
+    "faqTitle": "Vos questions sur les applications web, mobiles et desktop",
     "faq": [
-      { "question": "Quels services propose Yelmouss ?", "answer": "Yelmouss propose du développement web, des applications sur mesure et du référencement naturel SEO. Le périmètre est défini selon les besoins du projet." },
-      { "question": "Peut-on créer un site optimisé pour le SEO dès le départ ?", "answer": "Oui. La structure, les métadonnées, la navigation, les performances et les contenus peuvent être pensés dès la conception. Aucun positionnement précis ne peut toutefois être garanti." },
+      { "question": "Quels services propose Yelmouss ?", "answer": "Yelmouss conçoit des applications web, des plateformes web et des applications mobiles et desktop, selon le périmètre de chaque projet." },
+      { "question": "Développez-vous des applications mobiles ?", "answer": "Oui. Les fonctionnalités et les parcours sont définis selon les usages, les utilisateurs et les appareils visés." },
       { "question": "Développez-vous des applications sur mesure ?", "answer": "Les applications sont conçues selon les fonctionnalités attendues, les utilisateurs visés et les contraintes du projet." },
       { "question": "Comment démarrer un projet avec Yelmouss ?", "answer": "Présentez votre besoin, vos objectifs et les fonctionnalités envisagées via la page de contact pour préciser le périmètre et les prochaines étapes." },
       { "question": "Dans quelle région intervenez-vous ?", "answer": "Basé à Rabat, Yelmouss accompagne à distance des clients partout au Maroc et à l'international." },
-      { "question": "Qu'est-ce que le GEO et en quoi diffère-t-il du SEO ?", "answer": "Le SEO vise à bien positionner un site dans les résultats des moteurs de recherche. Le GEO (Generative Engine Optimization) vise à rendre un site compréhensible et citable par les assistants IA comme ChatGPT, Perplexity ou Gemini. Les deux démarches sont complémentaires." },
+      { "question": "Développez-vous des applications desktop ?", "answer": "Oui. Je conçois des logiciels de bureau adaptés aux processus, aux outils et aux systèmes utilisés par votre équipe." },
       { "question": "Quelles technologies utilisez-vous ?", "answer": "Principalement Next.js, React, Node.js, Express, MongoDB, MySQL, PHP, Laravel, Tailwind CSS et Material UI. Le choix dépend des besoins et des contraintes de chaque projet." },
       { "question": "Réalisez-vous des sites en plusieurs langues ?", "answer": "Oui. Je développe des sites en français, anglais et arabe, avec des URL par langue, les balises hreflang et la prise en charge de l'écriture de droite à gauche." },
       { "question": "Dans quelles langues puis-je échanger avec vous ?", "answer": "Les échanges se font en français, en anglais ou en arabe, selon votre préférence." }
     ],
     "closingEyebrow": "Votre prochain projet commence ici",
-    "closingDescription": "Que vous souhaitiez créer un site web, développer une application ou améliorer votre visibilité sur Google, parlons de vos besoins et des solutions possibles."
+    "closingDescription": "Que vous souhaitiez créer un logiciel web, mobile ou desktop, ou une plateforme web, parlons de vos besoins."
   },
   "profile": {
     "name": "Yassine Elmouss",
     "displayName": "Yelmouss",
-    "role": "Développeur full stack",
+    "role": "Développeur logiciel full stack",
     "location": "Rabat, Maroc",
     "phone": "+212 612 865 681",
     "email": "yelmouss.devt@gmail.com",
     "availability": "Disponible pour des missions freelance",
     "degree": "Diplôme de niveau 5 RNCP",
-    "bio": "De mes premières lignes de code au collège à la création d'applications web complexes, mon parcours est guidé par la curiosité et l'innovation. J'aime transformer les défis en solutions élégantes et rester à la pointe des technologies web."
+    "bio": "De mes premières lignes de code au collège à la création de logiciels complexes, mon parcours est guidé par la curiosité et l'innovation. J'aime transformer les défis en solutions élégantes et concevoir des logiciels utiles et durables."
   },
   "stack": {
     "eyebrow": "Stack technique",
-    "title": "Les outils que j'utilise pour créer des produits digitaux utiles.",
+    "title": "Les outils que j'utilise pour concevoir des logiciels utiles.",
     "languages": [
       { "name": "JavaScript", "image": "/stack/JavaScript.svg", "description": "Interfaces interactives et logique web moderne." },
       { "name": "PHP", "image": "/stack/php.png", "description": "Développement serveur fiable et applications web." },
-      { "name": "HTML", "image": "/stack/html5.webp", "description": "Structures sémantiques pensées pour l'accessibilité et le SEO." },
+      { "name": "HTML", "image": "/stack/html5.webp", "description": "Structures sémantiques pensées pour l'accessibilité et la clarté." },
       { "name": "CSS", "image": "/stack/css.webp", "description": "Mises en page responsives et interfaces soignées." }
     ],
     "frameworks": [
       { "name": "React", "image": "/stack/react.jpg", "description": "Composants réutilisables pour des produits interactifs." },
-      { "name": "Next.js", "image": "/stack/next.jpg", "description": "Applications full stack rapides et optimisées pour le SEO." },
+      { "name": "Next.js", "image": "/stack/next.jpg", "description": "Applications full stack rapides et faciles à faire évoluer." },
       { "name": "Tailwind CSS", "image": "/stack/tailwind.webp", "description": "Styles responsives cohérents avec des classes utilitaires." },
       { "name": "Bootstrap", "image": "/stack/bootstrap.jpg", "description": "Interfaces responsives et prototypes rapides." },
       { "name": "Expo", "image": "/stack/expo.webp", "description": "Expériences mobiles multiplateformes avec React Native." },
@@ -171,7 +172,6 @@
     "title": "Une formation continue dans les technologies.",
     "items": [
       { "title": "Fundamentals of Programming", "image": "/certificates/fundamentals-of-programming.webp" },
-      { "title": "Complete Practical SEO Training", "image": "/certificates/complete-practical-seo-training.webp" },
       { "title": "DevOps Fundamentals", "image": "/certificates/devops-fundamentals.webp" },
       { "title": "The PHP 8 Learning Guide", "image": "/certificates/php-8-learning-guide.webp" },
       { "title": "Data Science and Machine Learning Developer", "image": "/certificates/data-science-machine-learning.webp" },
@@ -188,20 +188,20 @@
     { "slug": "letstalkjob", "title": "Let'sTalkJob", "description": "Le premier podcast emploi au Maroc avec Mehdi Griny.", "type": "Application web", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/letstalkjob.webp", "demo": "https://letstalkjobs.vercel.app/", "source": "https://github.com/yelmouss" },
     { "slug": "hope-maroc", "title": "HOPE Maroc", "description": "Aide aux chercheurs d'emploi et aux porteurs de projets grâce à la formation et au mentorat.", "type": "Site web", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/hope-maroc.webp", "demo": "https://hope-three-xi.vercel.app/" },
     { "slug": "portfolio-v2", "title": "Portfolio v2", "description": "Portfolio personnel développé avec Next.js et Material UI.", "type": "Site web", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/portfolio-v2.webp", "demo": "https://yelmouss.vercel.app", "source": "https://github.com/yelmouss" },
-    { "slug": "paylik", "title": "Paylik", "description": "Solution destinée à faciliter les paiements entre employeurs et employés.", "type": "Application web", "stack": ["Next.js", "React", "Material UI", "Framer Motion", "SEO"], "image": "/projects/paylik.webp", "demo": "https://paylik.ma" },
-    { "slug": "petit-iguane", "title": "Petit Iguane", "description": "Site pour une retraite de surf et yoga au Maroc.", "type": "Site web", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/petit-iguane.webp", "demo": "https://petitiguane.com", "source": "https://github.com/yelmouss" },
-    { "slug": "edukalis", "title": "Edukalis", "description": "Plateforme de formation, d'orientation et de développement professionnel.", "type": "Site web", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/edukalis.webp", "demo": "https://edukalis.com", "source": "https://github.com/yelmouss" },
-    { "slug": "touzar", "title": "Touzar.ma", "description": "Site consacré aux plats marocains traditionnels et modernes.", "type": "Site web", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion", "SEO"], "image": "/projects/touzar.webp", "demo": "https://touzar.ma" },
+    { "slug": "paylik", "title": "Paylik", "description": "Solution destinée à faciliter les paiements entre employeurs et employés.", "type": "Application web", "stack": ["Next.js", "React", "Material UI", "Framer Motion"], "image": "/projects/paylik.webp", "demo": "https://paylik.ma" },
+    { "slug": "petit-iguane", "title": "Petit Iguane", "description": "Site pour une retraite de surf et yoga au Maroc.", "type": "Site web", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/petit-iguane.webp", "demo": "https://petitiguane.com", "source": "https://github.com/yelmouss" },
+    { "slug": "edukalis", "title": "Edukalis", "description": "Plateforme de formation, d'orientation et de développement professionnel.", "type": "Site web", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/edukalis.webp", "demo": "https://edukalis.com", "source": "https://github.com/yelmouss" },
+    { "slug": "touzar", "title": "Touzar.ma", "description": "Site consacré aux plats marocains traditionnels et modernes.", "type": "Site web", "stack": ["Next.js", "Google Analytics", "Material UI", "Framer Motion"], "image": "/projects/touzar.webp", "demo": "https://touzar.ma" },
     { "slug": "kanap", "title": "Kanap", "description": "Projet d'étude OpenClassrooms.", "type": "Application web", "stack": ["JavaScript"], "image": "/projects/kanap.webp", "demo": "https://kanapro.vercel.app/html/" },
     { "slug": "p7", "title": "P7", "description": "Projet d'étude OpenClassrooms.", "type": "Application web", "stack": ["React"], "image": "/projects/p7.webp", "demo": "https://p7-yelmouss.vercel.app/" },
-    { "slug": "agence-la-panthere", "title": "Agence La Panthère", "description": "Projet d'étude OpenClassrooms orienté intégration web et SEO.", "type": "Site web", "stack": ["HTML", "CSS", "SEO"], "image": "/projects/agence-la-panthere.webp", "demo": "https://agencelapanthere.vercel.app/" }
+    { "slug": "agence-la-panthere", "title": "Agence La Panthère", "description": "Projet d'étude OpenClassrooms consacré à l'intégration web.", "type": "Site web", "stack": ["HTML", "CSS"], "image": "/projects/agence-la-panthere.webp", "demo": "https://agencelapanthere.vercel.app/" }
   ],
   "about": {
     "eyebrow": "À propos",
-    "title": "Un parcours entre technologie, produit et amélioration continue.",
+    "title": "Un parcours consacré au développement logiciel et aux produits utiles.",
     "profileEyebrow": "Profil",
-    "profileTitle": "Créer avec curiosité et intention.",
-    "profileDescription": "Je transforme des besoins concrets en expériences digitales utiles, accessibles et capables d'évoluer avec les projets.",
+    "profileTitle": "Concevoir des logiciels avec curiosité et intention.",
+    "profileDescription": "Je transforme des besoins concrets en logiciels utiles, accessibles et capables d'évoluer avec les projets.",
     "emailLabel": "Email",
     "phoneLabel": "Téléphone",
     "stackEyebrow": "Stack technique",

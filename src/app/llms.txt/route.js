@@ -12,7 +12,7 @@ export function GET() {
 
   const body = `# Yelmouss
 
-> ${profile.name} (${profile.displayName}) is a ${profile.role} based in ${profile.location}. He builds high-performing websites, custom web applications and SEO / GEO strategies for businesses, independents and founders in Morocco and abroad. Content is available in French, English and Arabic.
+> ${profile.name} (${profile.displayName}) is a ${profile.role} based in ${profile.location}. He designs and builds custom software for web, mobile and desktop, alongside web platforms, for clients in Morocco and abroad. Content is available in French, English and Arabic.
 
 ## Pages
 - [Home (French)](${siteUrl}/fr): Services, approach, projects, stack and FAQ
@@ -20,10 +20,10 @@ export function GET() {
 - [Home (Arabic)](${siteUrl}/ar): Services, approach, projects, stack and FAQ
 - [About](${siteUrl}/en/about): Experience, certifications and technology stack
 - [Contact](${siteUrl}/en/contact): Project inquiries
-- [Web development](${siteUrl}/fr/developpement-web)
 - [Custom applications](${siteUrl}/fr/applications-sur-mesure)
-- [SEO and AI search visibility](${siteUrl}/fr/referencement-seo)
-- [Website creation](${siteUrl}/fr/creation-site-internet)
+- [Web platforms](${siteUrl}/fr/plateformes-web)
+- [Mobile applications](${siteUrl}/fr/application-mobile)
+- [Desktop applications](${siteUrl}/fr/application-desktop)
 
 ## Services
 ${services}

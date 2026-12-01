@@ -2,8 +2,9 @@
 
 import ArrowOutwardRounded from "@mui/icons-material/ArrowOutwardRounded";
 import CodeRounded from "@mui/icons-material/CodeRounded";
-import DesignServicesRounded from "@mui/icons-material/DesignServicesRounded";
-import SearchRounded from "@mui/icons-material/SearchRounded";
+import DesktopWindowsRounded from "@mui/icons-material/DesktopWindowsRounded";
+import PhoneAndroidRounded from "@mui/icons-material/PhoneAndroidRounded";
+import WebRounded from "@mui/icons-material/WebRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -36,15 +37,17 @@ import PortfolioDock from "@/components/PortfolioDock";
 import { Link } from "@/i18n/navigation";
 
 const services = [
-  { icon: DesignServicesRounded, key: "design" },
-  { icon: CodeRounded, key: "development" },
-  { icon: SearchRounded, key: "seo" },
+  { icon: CodeRounded, key: "webApps" },
+  { icon: WebRounded, key: "webPlatforms" },
+  { icon: PhoneAndroidRounded, key: "mobile" },
+  { icon: DesktopWindowsRounded, key: "desktop" },
 ];
 
 const servicePaths = {
-  design: "creation-site-internet",
-  development: "developpement-web",
-  seo: "referencement-seo",
+  webApps: "applications-sur-mesure",
+  webPlatforms: "plateformes-web",
+  mobile: "application-mobile",
+  desktop: "application-desktop",
 };
 
 export default function PortfolioHome({ locale, messages }) {
@@ -520,10 +523,10 @@ export default function PortfolioHome({ locale, messages }) {
           <Typography color="text.secondary" sx={{ lineHeight: 1.8, mb: 5 }}>{t("servicesDetailIntro")}</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, auto)" }, justifyContent: { md: "start" }, gap: 1.5, mb: 5 }}>
             {[
-              ["web", "developpement-web"],
-              ["apps", "applications-sur-mesure"],
-              ["seo", "referencement-seo"],
-              ["sites", "creation-site-internet"],
+              ["webApps", "applications-sur-mesure"],
+              ["webPlatforms", "plateformes-web"],
+              ["mobile", "application-mobile"],
+              ["desktop", "application-desktop"],
             ].map(([key, path]) => (
               <Button key={path} component={Link} href={`/${path}`} title={content.servicePageLinks[key]} variant="outlined" sx={{ textAlign: "center", lineHeight: 1.4, py: 1.25, minWidth: 0 }}>
                 {content.servicePageLinks[key]}

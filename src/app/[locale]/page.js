@@ -6,19 +6,19 @@ import { buildHomeJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 const homeSeo = {
   fr: {
-    title: "Développeur Web, Applications & SEO au Maroc | Yelmouss",
+    title: "Développement logiciel au Maroc | Yelmouss",
     description:
-      "Développeur web au Maroc : création de sites web, applications sur mesure et référencement naturel SEO pour développer votre présence en ligne.",
+      "Conception de logiciels web, mobiles et desktop sur mesure, ainsi que de plateformes web adaptées à votre activité.",
   },
   en: {
-    title: "Web Developer, Applications & SEO in Morocco | Yelmouss",
+    title: "Custom Software Development | Yelmouss",
     description:
-      "Web development, custom applications and SEO services in Morocco to help businesses strengthen their online presence.",
+      "Custom software for web, mobile and desktop, alongside web platforms built around your business needs.",
   },
   ar: {
-    title: "تطوير المواقع والتطبيقات وتحسين محركات البحث في المغرب | Yelmouss",
+    title: "تطوير البرمجيات المخصصة | Yelmouss",
     description:
-      "تطوير مواقع الويب والتطبيقات حسب الطلب وتحسين محركات البحث لتعزيز الحضور الرقمي للشركات في المغرب.",
+      "برمجيات مخصصة للويب والهاتف وسطح المكتب، إلى جانب منصات ويب تلائم احتياجات نشاطك.",
   },
 };
 
