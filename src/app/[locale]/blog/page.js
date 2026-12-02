@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 
 import PortfolioDock from "@/components/PortfolioDock";
 import ArrowLinkButton from "@/components/ArrowLinkButton";
+import NewsSections from "@/components/NewsSections";
 import { buildPageMetadata } from "@/lib/seo";
 import { articles } from "./articles";
 import { getPublishedArticles } from "@/lib/blog-posts";
@@ -21,18 +22,21 @@ const copy = {
     description: "Des ressources pratiques pour concevoir, maintenir et faire évoluer vos logiciels.",
     eyebrow: "Ressources",
     read: "Lire l'article",
+    ownNews: "Actualités Yelmouss",
   },
   en: {
     title: "Blog: software, development and technology",
     description: "Practical resources for designing, maintaining and evolving software.",
     eyebrow: "Resources",
     read: "Read article",
+    ownNews: "Yelmouss news",
   },
   ar: {
     title: "المدونة: البرمجيات والتطوير والتقنية",
     description: "موارد عملية لتصميم البرمجيات وصيانتها وتطويرها.",
     eyebrow: "موارد",
     read: "اقرأ المقال",
+    ownNews: "أخبار Yelmouss",
   },
 };
 
@@ -78,25 +82,31 @@ export default async function BlogPage({ params }) {
             {text.description}
           </Typography>
         </Box>
-        <Grid container spacing={3}>
-          {visibleArticles.map((article) => {
-            return (
-              <Grid key={article.slug} size={{ xs: 12, md: 6 }}>
-                <Card component="article" variant="outlined" sx={{ height: "100%" }}>
-                  <CardContent sx={{ p: { xs: 3, md: 4 }, height: "100%", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2 }}>
-                    <Chip label={article.category} color="primary" variant="outlined" />
-                    <Typography component="h2" variant="h5" fontWeight={800}>{article.title}</Typography>
-                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{article.description}</Typography>
-                    <ArrowLinkButton href={`/${locale}/blog/${article.slug}`} sx={{ mt: "auto", px: 0 }}>
-                      {text.read}
-                      <span className="sr-only"> : {article.title}</span>
-                    </ArrowLinkButton>
-                  </CardContent>
-                </Card>
-              </Grid>
-            );
-          })}
-        </Grid>
+        <NewsSections locale={locale} />
+        <Box component="section" aria-labelledby="yelmouss-news-heading">
+          <Typography id="yelmouss-news-heading" component="h2" variant="h3" fontWeight={800} sx={{ mb: 3 }}>
+            {text.ownNews}
+          </Typography>
+          <Grid container spacing={3}>
+            {visibleArticles.map((article) => {
+              return (
+                <Grid key={article.slug} size={{ xs: 12, md: 6 }}>
+                  <Card component="article" variant="outlined" sx={{ height: "100%" }}>
+                    <CardContent sx={{ p: { xs: 3, md: 4 }, height: "100%", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2 }}>
+                      <Chip label={article.category} color="primary" variant="outlined" />
+                      <Typography component="h3" variant="h5" fontWeight={800}>{article.title}</Typography>
+                      <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{article.description}</Typography>
+                      <ArrowLinkButton href={`/${locale}/blog/${article.slug}`} sx={{ mt: "auto", px: 0 }}>
+                        {text.read}
+                        <span className="sr-only"> : {article.title}</span>
+                      </ArrowLinkButton>
+                    </CardContent>
+                  </Card>
+                </Grid>
+              );
+            })}
+          </Grid>
+        </Box>
       </Container>
     </>
   );
