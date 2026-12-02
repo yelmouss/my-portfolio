@@ -106,12 +106,6 @@ a.chroma-card:focus-visible {
   background: var(--chroma-well);
 }
 
-.chroma-media-placeholder {
-  background:
-    radial-gradient(ellipse at 75% 25%, color-mix(in srgb, var(--chroma-accent) 48%, transparent), transparent 55%),
-    linear-gradient(135deg, var(--chroma-well), transparent 70%);
-}
-
 .chroma-media img {
   position: absolute;
   inset: 0;

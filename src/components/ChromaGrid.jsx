@@ -243,18 +243,13 @@ export const ChromaGrid = ({
           const body = (
             <>
               <span className="chroma-wash" aria-hidden="true" />
-              <div
-                className={`chroma-media${item.image ? '' : ' chroma-media-placeholder'}`}
-                data-chroma-area=""
-              >
-                {item.image && (
-                  <>
-                    <img className="chroma-mono" src={item.image} alt={item.alt ?? item.title ?? ''} loading="lazy" />
-                    <img className="chroma-color" src={item.image} alt="" aria-hidden="true" loading="lazy" />
-                  </>
-                )}
-                <span className="chroma-media-rim" aria-hidden="true" />
-              </div>
+              {item.image && (
+                <div className="chroma-media" data-chroma-area="">
+                  <img className="chroma-mono" src={item.image} alt={item.alt ?? item.title ?? ''} loading="lazy" />
+                  <img className="chroma-color" src={item.image} alt="" aria-hidden="true" loading="lazy" />
+                  <span className="chroma-media-rim" aria-hidden="true" />
+                </div>
+              )}
               {showInfo && (item.title || item.subtitle) && (
                 <div className="chroma-info">
                   {item.title && <span className="chroma-title">{item.title}</span>}
