@@ -15,11 +15,22 @@ export function localizedPath(locale, path = "") {
   return `/${locale}${path}`;
 }
 
-export function buildPageMetadata({ locale, path = "", title, description, index = true }) {
+export function buildPageMetadata({
+  locale,
+  path = "",
+  title,
+  description,
+  index = true,
+  alternateLocales = routing.locales,
+}) {
+  const locales = [...new Set(alternateLocales)];
   const languages = Object.fromEntries(
-    routing.locales.map((l) => [l, localizedPath(l, path)]),
+    locales.map((language) => [language, localizedPath(language, path)]),
   );
-  languages["x-default"] = localizedPath(routing.defaultLocale, path);
+  languages["x-default"] = localizedPath(
+    locales.includes(routing.defaultLocale) ? routing.defaultLocale : locale,
+    path,
+  );
 
   return {
     metadataBase: new URL(siteUrl),

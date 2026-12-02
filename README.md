@@ -93,3 +93,34 @@ then copy its UUID from **Embed > API**. The Google Place ID is optional and is
 only used as a fallback for the public Google Maps link. Keep
 `FEATURABLE_API_KEY` server-only: never add a `NEXT_PUBLIC_` prefix. The reviews
 endpoint uses the Featurable Node SDK and does not cache review responses.
+
+## Admin and blog
+
+The admin editor is available at `/fr/admin`. It uses Google OAuth and only accepts
+verified Google accounts listed in the comma-separated `AUTHORIZED_ADMINS`
+environment variable. For this site, set it to `yelmouss.devt@gmail.com`.
+
+Configure these server-only variables locally and in the deployment provider:
+Use `NEXTAUTH_URL=http://localhost:3000` locally and
+`NEXTAUTH_URL=https://www.yelmouss.ma` in production.
+
+```env
+NEXTAUTH_URL=https://www.yelmouss.ma
+AUTH_SECRET=your-random-auth-secret
+GOOGLE_CLIENT_ID=your-google-oauth-client-id
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+AUTHORIZED_ADMINS=yelmouss.devt@gmail.com
+MONGODB_URI=your-mongodb-atlas-connection-string
+CLOUDFLARE_ACCOUNT_ID=your-cloudflare-account-id
+CLOUDFLARE_IMAGES_API_TOKEN=your-cloudflare-images-token
+```
+
+In Google Cloud, add `https://www.yelmouss.ma/api/auth/callback/google` as an
+authorized redirect URI; use `http://localhost:3000/api/auth/callback/google`
+for local development. The Cloudflare API token needs permission to upload
+Cloudflare Images. Keep every value above server-side and out of `NEXT_PUBLIC_*`.
+
+Blog articles are stored in MongoDB Atlas and support French, English and Arabic
+drafts, headings, paragraphs and multiple Cloudflare Images. The editor at
+`/fr/admin` can reorder blocks by dragging them. Articles can be published at
+any length; the editor displays a word count without imposing a minimum.

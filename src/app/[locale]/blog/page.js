@@ -11,6 +11,9 @@ import PortfolioDock from "@/components/PortfolioDock";
 import ArrowLinkButton from "@/components/ArrowLinkButton";
 import { buildPageMetadata } from "@/lib/seo";
 import { articles } from "./articles";
+import { getPublishedArticles } from "@/lib/blog-posts";
+
+export const dynamic = "force-dynamic";
 
 const copy = {
   fr: {
@@ -49,6 +52,18 @@ export default async function BlogPage({ params }) {
   setRequestLocale(locale);
   const messages = await getMessages();
   const text = copy[locale];
+  const publishedArticles = await getPublishedArticles(locale);
+  const staticArticles = articles.map((article) => ({
+    slug: article.slug,
+    category: article.category[locale],
+    title: article.content[locale].title,
+    description: article.content[locale].description,
+  }));
+  const staticSlugs = new Set(staticArticles.map((article) => article.slug));
+  const visibleArticles = [
+    ...publishedArticles.filter((article) => !staticSlugs.has(article.slug)),
+    ...staticArticles,
+  ];
 
   return (
     <>
@@ -64,18 +79,17 @@ export default async function BlogPage({ params }) {
           </Typography>
         </Box>
         <Grid container spacing={3}>
-          {articles.map((article) => {
-            const content = article.content[locale];
+          {visibleArticles.map((article) => {
             return (
               <Grid key={article.slug} size={{ xs: 12, md: 6 }}>
                 <Card component="article" variant="outlined" sx={{ height: "100%" }}>
                   <CardContent sx={{ p: { xs: 3, md: 4 }, height: "100%", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2 }}>
-                    <Chip label={article.category[locale]} color="primary" variant="outlined" />
-                    <Typography component="h2" variant="h5" fontWeight={800}>{content.title}</Typography>
-                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{content.description}</Typography>
+                    <Chip label={article.category} color="primary" variant="outlined" />
+                    <Typography component="h2" variant="h5" fontWeight={800}>{article.title}</Typography>
+                    <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{article.description}</Typography>
                     <ArrowLinkButton href={`/${locale}/blog/${article.slug}`} sx={{ mt: "auto", px: 0 }}>
                       {text.read}
-                      <span className="sr-only"> : {content.title}</span>
+                      <span className="sr-only"> : {article.title}</span>
                     </ArrowLinkButton>
                   </CardContent>
                 </Card>
