@@ -11,10 +11,10 @@
     "servicesEyebrow": "Expertise",
     "servicesTitle": "Software shaped around the way you work.",
     "services": {
-      "webApps": { "title": "Web applications", "description": "Robust, adaptable applications shaped around your business." },
-      "webPlatforms": { "title": "Web platforms", "description": "Custom platforms and portals with business-specific features." },
-      "mobile": { "title": "Mobile apps", "description": "Mobile experiences designed around how your users work." },
-      "desktop": { "title": "Desktop apps", "description": "Desktop software tailored to your tools and workflows." }
+      "webApps": { "title": "Web applications", "description": "Robust, adaptable business applications built to make day-to-day operations simpler. I turn your workflows into clear features—such as management, tracking or automation—with an interface that is easy to learn and use." },
+      "webPlatforms": { "title": "Web platforms", "description": "Platforms and portals that bring your services, content and users together in one place. Each feature is tailored to your goals to simplify interactions, centralize information and support your organization's growth." },
+      "mobile": { "title": "Mobile apps", "description": "Mobile apps designed around the real needs of your customers and teams. Clear journeys, smooth navigation and useful features make your services accessible anywhere, with a consistent experience." },
+      "desktop": { "title": "Desktop apps", "description": "Desktop software tailored to your tools and business processes. It can simplify daily tasks, organize information and connect with your work environment through a reliable, focused interface." }
     },
     "selectedWorkEyebrow": "Selected work",
     "selectedWorkTitle": "Useful projects, not just beautiful ones.",

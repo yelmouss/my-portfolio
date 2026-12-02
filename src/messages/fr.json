@@ -14,10 +14,10 @@
     "servicesEyebrow": "Expertise",
     "servicesTitle": "Du logiciel conçu autour de vos usages.",
     "services": {
-      "webApps": { "title": "Applications web", "description": "Des applications métier sur mesure, robustes et évolutives." },
-      "webPlatforms": { "title": "Plateformes web", "description": "Des plateformes et portails avec des fonctionnalités métier sur mesure." },
-      "mobile": { "title": "Applications mobiles", "description": "Des expériences mobiles conçues autour des usages de vos utilisateurs." },
-      "desktop": { "title": "Applications desktop", "description": "Des logiciels de bureau adaptés à vos outils et processus métier." }
+      "webApps": { "title": "Applications web", "description": "Des applications métier robustes et évolutives, conçues pour simplifier vos opérations quotidiennes. Je transforme vos processus en fonctionnalités claires — gestion, suivi ou automatisation — avec une interface facile à prendre en main." },
+      "webPlatforms": { "title": "Plateformes web", "description": "Des plateformes et portails qui réunissent vos services, contenus et utilisateurs dans un même espace. Chaque fonctionnalité est adaptée à vos objectifs pour faciliter les échanges, centraliser l’information et faire évoluer votre activité." },
+      "mobile": { "title": "Applications mobiles", "description": "Des applications mobiles pensées pour les usages réels de vos clients et équipes. Des parcours simples, une navigation fluide et des fonctionnalités utiles pour accéder à vos services partout, avec une expérience cohérente." },
+      "desktop": { "title": "Applications desktop", "description": "Des logiciels de bureau adaptés à vos outils et processus métier. Ils facilitent les tâches quotidiennes, organisent les informations et peuvent s’intégrer à votre environnement de travail, avec une interface fiable et maîtrisée." }
     },
     "selectedWorkEyebrow": "Sélection",
     "selectedWorkTitle": "Des projets utiles, pas juste beaux.",

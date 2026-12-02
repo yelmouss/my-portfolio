@@ -624,7 +624,7 @@ export default function PortfolioHome({ locale, messages, techNews, children }) 
           ))}
         </Box>
 
-        <Box component="section" aria-label={t("techNewsTitle")} sx={{ mb: { xs: 10, md: 16 } }}>
+        <Box component="section" aria-label={t("techNewsTitle")}>
           <Typography variant="overline" color="primary">{t("techNewsEyebrow")}</Typography>
           <ScrollReveal
             as="h2"
@@ -638,7 +638,7 @@ export default function PortfolioHome({ locale, messages, techNews, children }) 
           >
             {t("techNewsTitle")}
           </ScrollReveal>
-          <Typography color="text.secondary" sx={{ lineHeight: 1.8, mb: 4 }}>
+          <Typography color="text.secondary" sx={{ lineHeight: 1.8, mb: 2 }}>
             {t("techNewsDescription")}
           </Typography>
           {techNewsItems.length > 0 ? (
@@ -660,17 +660,17 @@ export default function PortfolioHome({ locale, messages, techNews, children }) 
           ) : (
             <Typography role="status" color="text.secondary">{t("techNewsEmpty")}</Typography>
           )}
-          <Button component={Link} href="/blog" variant="outlined" sx={{ mt: 3 }}>
+          <Button component={Link} href="/blog" variant="outlined" sx={{ mt: 2 }}>
             {t("techNewsMore")}
           </Button>
         </Box>
 
-        <AdBanner />
+        <AdBanner compact />
 
-        <Divider sx={{ mb: 6 }} />
+        <Divider sx={{ mb: 1 }} />
         <Box
           component="section"
-          sx={{ borderTop: 1, borderColor: "divider", pt: 5, pb: 3 }}
+          sx={{ borderTop: 1, borderColor: "divider", pt: 1, pb: 3 }}
         >
           <Typography variant="overline" color="primary">{t("closingEyebrow")}</Typography>
           <ScrollReveal

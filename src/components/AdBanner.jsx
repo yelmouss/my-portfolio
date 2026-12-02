@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 const client = "ca-pub-8676346410264412";
 const slot = "9257660371";
 
-export default function AdBanner() {
+export default function AdBanner({ compact = false }) {
   const [allowed, setAllowed] = useState(false);
   const pushed = useRef(false);
 
@@ -33,7 +33,7 @@ export default function AdBanner() {
   if (!allowed) return null;
 
   return (
-    <Box sx={{ my: 4, overflow: "hidden" }}>
+    <Box sx={{ my: compact ? 1 : 4, overflow: "hidden" }}>
       <ins
         className="adsbygoogle"
         style={{ display: "block" }}
