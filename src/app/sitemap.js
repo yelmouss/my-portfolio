@@ -10,8 +10,6 @@ const pages = [
   "",
   "/about",
   "/contact",
-  "/legal",
-  "/privacy",
   "/blog",
   ...articles.map((article) => `/blog/${article.slug}`),
   ...serviceSlugs.map((slug) => `/${slug}`),
