@@ -1,6 +1,12 @@
 import { routing } from "@/i18n/routing";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.yelmouss.ma").replace(/\/$/, "");
+const productionSiteUrl = "https://www.yelmouss.ma";
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+
+export const siteUrl =
+  process.env.NODE_ENV === "production"
+    ? productionSiteUrl
+    : configuredSiteUrl || productionSiteUrl;
 export const siteName = "Yelmouss";
 
 const ogLocales = { fr: "fr_MA", en: "en_US", ar: "ar_MA" };
