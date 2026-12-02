@@ -32,6 +32,7 @@ const CircularCarousel = dynamic(() => import("@/components/CircularCarousel"), 
 const FlexCarousel = dynamic(() => import("@/components/FlexCarousel"), { ssr: false });
 const HorizontalApproach = dynamic(() => import("@/components/HorizontalApproach"));
 const ExpertiseCards = dynamic(() => import("@/components/ExpertiseCards"));
+const GridScan = dynamic(() => import("@/components/GridScan"), { ssr: false });
 import { useColorMode } from "@/components/ThemeRegistry";
 import PortfolioDock from "@/components/PortfolioDock";
 import ContactActions from "@/components/ContactActions";
@@ -89,96 +90,155 @@ export default function PortfolioHome({ locale, messages }) {
           </Typography>
         </Stack> */}
 
-        <Box component="section" sx={{ mb: { xs: 10, md: 16 }, maxWidth: 900 }}>
+        <Box
+          component="section"
+          sx={{
+            mb: { xs: 10, md: 16 },
+            width: "100vw",
+            maxWidth: "100vw",
+            marginLeft: "calc((100% - 100vw) / 2)",
+            minHeight: "100vh",
+            display: "flex",
+            alignItems: "center",
+            position: "relative",
+            isolation: "isolate",
+            overflow: "hidden",
+          }}
+        >
           <Box
+            aria-hidden="true"
             sx={{
-              width: '100%',
-              height: { xs: 82, md: 108 },
-              mb: 1,
-              color: theme.mode === "dark" ? "#FFFFFF" : "text.primary",
-              textAlign: "left",
+              position: "absolute",
+              zIndex: 0,
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              opacity: theme.mode === "dark" ? 0.46 : 0.38,
+              pointerEvents: "none",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, #000 12%, #000 78%, transparent 100%)",
             }}
           >
-            <TechText
-              text="Yelmouss"
-              align="left"
-              fontWeight={900}
-              fontSize={150}
-              reveal="letter"
-              specks={15}
-              intro="none"
-              clickKick
-              guides={false}
-              accentColor="currentColor"
-              color={theme.mode === "dark" ? "#FFFFFF" : "text.primary"}
-              selection
-              labels
-              draggable
-              sweep
+            <GridScan
+              linesColor={theme.mode === "dark" ? "#3f4a32" : "#a8b598"}
+              scanColor={theme.mode === "dark" ? "#a3e635" : "#4d7c0f"}
+              cells={8}
+              depth={3}
+              scanDuration={3}
+              scanDelay={1.8}
+              lineThickness={1}
+              depthFade={0.72}
+              shading={0.45}
+              reflection={0.15}
+              points
+              scanDirection="pingpong"
+              scanWidth={0.8}
+              trail={0.45}
+              glow={0.35}
+              parallax={0.8}
+              autoScan
+              interactive
+              clickEffect="ping"
+              enableWebcam={false}
+              intro
+              lightMode={theme.mode === "light"}
+              dpr={1.35}
+              style={{ width: "100%", height: "100%" }}
             />
           </Box>
-
-            <Chip
-            label={t("eyebrow")}
-            color="primary"
-            variant="contained"
-            sx={{ mb: 1 }}
-          />
-          <Typography
-            component="h1"
-            variant="h1"
-            sx={{
-              fontSize: { xs: "2.9rem", md: "4.5rem" },
-              lineHeight: 1.05,
-              mb: 2,
-              textAlign: "left",
-            }}
-          >
-            <ScrambledText
-              duration={1.8}
-              speed={0.35}
-              scrambleChars=".:/\\*+"
-              effect="scramble"
-              intro
-              className="hero-scrambled-segment"
-            >
-              {t("title")}
-            </ScrambledText>
-          </Typography>
-          <Typography
-            component="p"
-            variant="h6"
-            color="text.secondary"
-            sx={{ maxWidth: 680, lineHeight: 1.7, mb: 4 }}
-          >
-            {t("description")}
-          </Typography>
-          <Stack
-            sx={{
-              display: "flex",
-              flexDirection: { xs: "column", sm: "row" },
-              gap: 2,
-            }}
-          >
-            <Button
-              component={Link}
-              href="/contact"
-              title={t("cta")}
-              variant="contained"
-              endIcon={<ArrowOutwardRounded />}
-            >
-              {t("cta")}
-            </Button>
-            <Button
-              component={Link}
-              href="/about"
-              title={messages.nav.about}
-              variant="outlined"
-              endIcon={<ArrowOutwardRounded />}
-            >
-              {messages.nav.about}
-            </Button>
-          </Stack>
+          <Box sx={{ width: "100%", maxWidth: 1200, mx: "auto", px: { xs: 2, sm: 3 } }}>
+            <Box sx={{ position: "relative", zIndex: 1, maxWidth: 900 }}>
+              <Box
+                sx={{
+                  width: "100%",
+                  height: { xs: 82, md: 108 },
+                  mb: 1,
+                  color: theme.mode === "dark" ? "#FFFFFF" : "text.primary",
+                  textAlign: "left",
+                }}
+              >
+                <TechText
+                  text="Yelmouss"
+                  align="left"
+                  fontWeight={900}
+                  fontSize={150}
+                  reveal="letter"
+                  specks={15}
+                  intro="none"
+                  clickKick
+                  guides={false}
+                  accentColor="currentColor"
+                  color={theme.mode === "dark" ? "#FFFFFF" : "text.primary"}
+                  selection
+                  labels
+                  draggable
+                  sweep
+                />
+              </Box>
+              <Chip
+                label={t("eyebrow")}
+                color="primary"
+                variant="contained"
+                sx={{ mb: 1 }}
+              />
+              <Typography
+                component="h1"
+                variant="h1"
+                sx={{
+                  fontSize: { xs: "2.9rem", md: "4.5rem" },
+                  lineHeight: 1.05,
+                  mb: 2,
+                  textAlign: "left",
+                }}
+              >
+                <ScrambledText
+                  duration={1.8}
+                  speed={0.35}
+                  scrambleChars=".:/\\*+"
+                  effect="scramble"
+                  intro
+                  className="hero-scrambled-segment"
+                >
+                  {t("title")}
+                </ScrambledText>
+              </Typography>
+              <Typography
+                component="p"
+                variant="h6"
+                color="text.secondary"
+                sx={{ maxWidth: 680, lineHeight: 1.7, mb: 4 }}
+              >
+                {t("description")}
+              </Typography>
+              <Stack
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "column", sm: "row" },
+                  gap: 2,
+                }}
+              >
+                <Button
+                  component={Link}
+                  href="/contact"
+                  title={t("cta")}
+                  variant="contained"
+                  endIcon={<ArrowOutwardRounded />}
+                >
+                  {t("cta")}
+                </Button>
+                <Button
+                  component={Link}
+                  href="/about"
+                  title={messages.nav.about}
+                  variant="outlined"
+                  endIcon={<ArrowOutwardRounded />}
+                >
+                  {messages.nav.about}
+                </Button>
+              </Stack>
+            </Box>
+          </Box>
         </Box>
 
         <Box component="section" sx={{ mb: { xs: 10, md: 16 }, maxWidth: 820 }}>
