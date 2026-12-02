@@ -5,6 +5,7 @@ import EditorialSections from "@/components/EditorialSections";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildHomeJsonLd, serializeJsonLd } from "@/lib/structured-data";
 import { editorialCopy } from "@/lib/editorial-copy";
+import { getTechnologyNews } from "@/lib/freenews";
 
 const homeSeo = {
   fr: {
@@ -36,6 +37,7 @@ export default async function Home({ params }) {
 
   const messages = await getMessages();
   const jsonLd = buildHomeJsonLd({ locale, messages, description: homeSeo[locale].description });
+  const techNews = await getTechnologyNews(locale);
 
   return (
     <>
@@ -43,7 +45,7 @@ export default async function Home({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <PortfolioHome locale={locale} messages={messages}>
+      <PortfolioHome locale={locale} messages={messages} techNews={techNews}>
         <EditorialSections {...editorialCopy[locale].home} />
       </PortfolioHome>
     </>

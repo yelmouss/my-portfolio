@@ -100,6 +100,11 @@
       { "question": "Réalisez-vous des sites en plusieurs langues ?", "answer": "Oui. Je développe des sites en français, anglais et arabe, avec des URL par langue, les balises hreflang et la prise en charge de l'écriture de droite à gauche." },
       { "question": "Dans quelles langues puis-je échanger avec vous ?", "answer": "Les échanges se font en français, en anglais ou en arabe, selon votre préférence." }
     ],
+    "techNewsEyebrow": "À la une",
+    "techNewsTitle": "Actualités tech",
+    "techNewsDescription": "Une sélection des dernières actualités technologiques, avec des images issues des articles.",
+    "techNewsEmpty": "Les photos d’actualité tech ne sont pas disponibles pour le moment.",
+    "techNewsMore": "Toutes les actualités tech",
     "closingEyebrow": "Votre prochain projet commence ici",
     "closingDescription": "Que vous souhaitiez créer un logiciel web, mobile ou desktop, ou une plateforme web, parlons de vos besoins."
   },

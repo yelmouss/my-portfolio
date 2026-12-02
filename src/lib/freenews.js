@@ -154,6 +154,17 @@ export async function getNewsSections(locale) {
   return { technology: technologyWithDetails, morocco: moroccoWithDetails };
 }
 
+export async function getTechnologyNews(locale) {
+  const apiKey = process.env.FREENEWSAPI_API_KEY;
+  if (!apiKey) {
+    console.error("FREENEWSAPI_API_KEY is not configured.");
+    return emptyFeed();
+  }
+
+  const feed = await loadFeed(apiKey, "technology", locale);
+  return addArticleDetails(apiKey, "technology", feed);
+}
+
 export async function getNewsArticleUrl(apiKey, uuid) {
   const details = await getCachedArticleDetails(apiKey, uuid);
   if (!details.url) throw new Error("FreeNewsAPI did not return an article URL.");

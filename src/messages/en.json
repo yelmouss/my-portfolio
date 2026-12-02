@@ -97,6 +97,11 @@
       { "question": "Do you build websites in several languages?", "answer": "Yes. I build websites in French, English and Arabic, with language-specific URLs, hreflang tags and right-to-left support." },
       { "question": "Which languages can we communicate in?", "answer": "We can communicate in French, English or Arabic, depending on your preference." }
     ],
+    "techNewsEyebrow": "Top stories",
+    "techNewsTitle": "Technology news",
+    "techNewsDescription": "A selection of the latest technology headlines, with images from their original articles.",
+    "techNewsEmpty": "Technology news photos are unavailable right now.",
+    "techNewsMore": "All technology news",
     "closingEyebrow": "Your next project starts here",
     "closingDescription": "Whether you need web, mobile or desktop software, or a web platform, let's discuss your requirements."
   },

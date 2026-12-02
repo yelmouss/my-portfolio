@@ -33,6 +33,7 @@ const FlexCarousel = dynamic(() => import("@/components/FlexCarousel"), { ssr: f
 const HorizontalApproach = dynamic(() => import("@/components/HorizontalApproach"));
 const ExpertiseCards = dynamic(() => import("@/components/ExpertiseCards"));
 const GridScan = dynamic(() => import("@/components/GridScan"), { ssr: false });
+const ChromaGrid = dynamic(() => import("@/components/ChromaGrid"), { ssr: false });
 import { useColorMode } from "@/components/ThemeRegistry";
 import PortfolioDock from "@/components/PortfolioDock";
 import ContactActions from "@/components/ContactActions";
@@ -52,13 +53,30 @@ const servicePaths = {
   desktop: "application-desktop",
 };
 
-export default function PortfolioHome({ locale, messages, children }) {
+export default function PortfolioHome({ locale, messages, techNews, children }) {
   const theme = useColorMode();
   const t = (key) =>
     key.split(".").reduce((value, part) => value?.[part], messages.home);
   const content = messages.home;
   const projects = messages.projects;
   const stack = messages.stack;
+  const techNewsItems = (techNews?.articles || [])
+    .filter((article) => article.thumbnail)
+    .map((article) => {
+      const publishedDate = new Date(article.publishedAt);
+      const dateLabel = Number.isNaN(publishedDate.getTime())
+        ? ""
+        : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(publishedDate);
+
+      return {
+        image: article.thumbnail,
+        alt: article.title,
+        title: article.title,
+        subtitle: [article.publisher, dateLabel].filter(Boolean).join(" · "),
+        accent: theme.mode === "dark" ? "#A3E635" : "#4D7C0F",
+        url: article.url || `/api/news/${encodeURIComponent(article.uuid)}`,
+      };
+    });
   return (
     <Box
       component="main"
@@ -604,6 +622,47 @@ export default function PortfolioHome({ locale, messages, children }) {
               </AccordionDetails>
             </Accordion>
           ))}
+        </Box>
+
+        <Box component="section" aria-label={t("techNewsTitle")} sx={{ mb: { xs: 10, md: 16 } }}>
+          <Typography variant="overline" color="primary">{t("techNewsEyebrow")}</Typography>
+          <ScrollReveal
+            as="h2"
+            mode="scrub"
+            effect="rise"
+            baseOpacity={0.12}
+            baseOffset={24}
+            stagger={0.08}
+            smoothing={0.45}
+            containerClassName="section-title-reveal"
+          >
+            {t("techNewsTitle")}
+          </ScrollReveal>
+          <Typography color="text.secondary" sx={{ lineHeight: 1.8, mb: 4 }}>
+            {t("techNewsDescription")}
+          </Typography>
+          {techNewsItems.length > 0 ? (
+            <ChromaGrid
+              items={techNewsItems}
+              columns={3}
+              minCardWidth={220}
+              gap={16}
+              radius={240}
+              softness={0.65}
+              grayscale={0.9}
+              dim={0.1}
+              glow={0.3}
+              borderGlow={0.6}
+              cardRadius={20}
+              aspectRatio="4 / 3"
+              theme={theme.mode}
+            />
+          ) : (
+            <Typography role="status" color="text.secondary">{t("techNewsEmpty")}</Typography>
+          )}
+          <Button component={Link} href="/blog" variant="outlined" sx={{ mt: 3 }}>
+            {t("techNewsMore")}
+          </Button>
         </Box>
 
         <AdBanner />
