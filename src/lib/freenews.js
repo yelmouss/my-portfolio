@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 
 const NEWS_API_URL = "https://api.freenewsapi.io/v1";
 const NEWS_LIMIT = 6;
+const ARTICLE_DETAILS_LIMIT = 2;
 
 async function ensureSuccessfulResponse(response, requestName) {
   if (response.ok) return;
@@ -73,6 +74,10 @@ const getCachedArticleDetails = unstable_cache(
     const response = await fetch(detailsUrl, {
       headers: { "x-api-key": apiKey },
     });
+    if (response.status === 429) {
+      console.warn("FreeNewsAPI article details were rate limited; caching the fallback.");
+      return { rateLimited: true };
+    }
     await ensureSuccessfulResponse(response, "FreeNewsAPI article request");
 
     const result = await response.json();
@@ -81,6 +86,7 @@ const getCachedArticleDetails = unstable_cache(
     }
 
     return {
+      rateLimited: false,
       thumbnail: safeHttpUrl(result.data.thumbnail),
       summary: result.data.incipit,
       url: safeHttpUrl(result.data.original_url),
@@ -113,11 +119,16 @@ async function addArticleDetails(apiKey, feedName, feed) {
 
   const articles = [];
   let imagesUnavailable = false;
+  const detailCount = Math.min(feed.articles.length, ARTICLE_DETAILS_LIMIT);
 
-  for (let index = 0; index < feed.articles.length; index += 1) {
+  for (let index = 0; index < detailCount; index += 1) {
     const article = feed.articles[index];
     try {
       const details = await getCachedArticleDetails(apiKey, article.uuid);
+      if (details.rateLimited) {
+        articles.push(article, ...feed.articles.slice(index + 1));
+        return { ...feed, articles, imagesUnavailable: true, rateLimited: true };
+      }
       articles.push({ ...article, ...details });
     } catch (error) {
       imagesUnavailable = true;
@@ -126,11 +137,13 @@ async function addArticleDetails(apiKey, feedName, feed) {
 
       if (error?.status === 429) {
         articles.push(...feed.articles.slice(index + 1));
-        return { ...feed, articles, imagesUnavailable, rateLimited: true };
+        return { ...feed, articles, imagesUnavailable: true, rateLimited: true };
       }
     }
   }
 
+  articles.push(...feed.articles.slice(detailCount));
+  imagesUnavailable ||= articles.some((article) => !article.thumbnail);
   return { ...feed, articles, imagesUnavailable, rateLimited: false };
 }
 

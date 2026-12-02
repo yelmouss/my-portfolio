@@ -122,10 +122,10 @@ API key and API secret for signed image uploads. Keep it server-side and out
 of `NEXT_PUBLIC_*`. `FREENEWSAPI_API_KEY` powers the blog's technology and
 Morocco news sections and must also remain server-side. Those sections show up
 to six recent headlines each and refresh their cached data every 30 minutes.
-Article details, including available thumbnails, are fetched sequentially and
-cached for six hours to reduce bursts against the API quota. If the quota is
-temporarily exceeded, headlines remain visible while unavailable images are
-omitted.
+Article details, including available thumbnails, are fetched sequentially for
+at most two headlines per feed and cached for six hours. A rate-limited detail
+response is cached for the same period to prevent repeated requests; headlines
+remain visible while unavailable images are omitted.
 
 Blog articles are stored in MongoDB Atlas and support French, English and Arabic
 drafts, headings, paragraphs and multiple Cloudinary Images. The editor at
