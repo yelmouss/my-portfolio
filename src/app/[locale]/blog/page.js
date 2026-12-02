@@ -1,15 +1,11 @@
 import { getMessages, setRequestLocale } from "next-intl/server";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
 import PortfolioDock from "@/components/PortfolioDock";
-import ArrowLinkButton from "@/components/ArrowLinkButton";
 import NewsSections from "@/components/NewsSections";
+import ThemedChromaGrid from "@/components/ThemedChromaGrid";
 import { buildPageMetadata } from "@/lib/seo";
 import { articles } from "./articles";
 import { getPublishedArticles } from "@/lib/blog-posts";
@@ -21,21 +17,18 @@ const copy = {
     title: "Blog : logiciels, développement et technologie",
     description: "Des ressources pratiques pour concevoir, maintenir et faire évoluer vos logiciels.",
     eyebrow: "Ressources",
-    read: "Lire l'article",
     ownNews: "Actualités Yelmouss",
   },
   en: {
     title: "Blog: software, development and technology",
     description: "Practical resources for designing, maintaining and evolving software.",
     eyebrow: "Resources",
-    read: "Read article",
     ownNews: "Yelmouss news",
   },
   ar: {
     title: "المدونة: البرمجيات والتطوير والتقنية",
     description: "موارد عملية لتصميم البرمجيات وصيانتها وتطويرها.",
     eyebrow: "موارد",
-    read: "اقرأ المقال",
     ownNews: "أخبار Yelmouss",
   },
 };
@@ -62,6 +55,7 @@ export default async function BlogPage({ params }) {
     category: article.category[locale],
     title: article.content[locale].title,
     description: article.content[locale].description,
+    coverImage: "",
   }));
   const staticSlugs = new Set(staticArticles.map((article) => article.slug));
   const visibleArticles = [
@@ -87,25 +81,28 @@ export default async function BlogPage({ params }) {
           <Typography id="yelmouss-news-heading" component="h2" variant="h3" fontWeight={800} sx={{ mb: 3 }}>
             {text.ownNews}
           </Typography>
-          <Grid container spacing={3}>
-            {visibleArticles.map((article) => {
-              return (
-                <Grid key={article.slug} size={{ xs: 12, md: 6 }}>
-                  <Card component="article" variant="outlined" sx={{ height: "100%" }}>
-                    <CardContent sx={{ p: { xs: 3, md: 4 }, height: "100%", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2 }}>
-                      <Chip label={article.category} color="primary" variant="outlined" />
-                      <Typography component="h3" variant="h5" fontWeight={800}>{article.title}</Typography>
-                      <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{article.description}</Typography>
-                      <ArrowLinkButton href={`/${locale}/blog/${article.slug}`} sx={{ mt: "auto", px: 0 }}>
-                        {text.read}
-                        <span className="sr-only"> : {article.title}</span>
-                      </ArrowLinkButton>
-                    </CardContent>
-                  </Card>
-                </Grid>
-              );
-            })}
-          </Grid>
+          <ThemedChromaGrid
+            items={visibleArticles.map((article) => ({
+              image: article.coverImage || null,
+              title: article.title,
+              subtitle: article.category,
+              description: article.description,
+              accent: "#A3E635",
+              url: `/${locale}/blog/${article.slug}`,
+              target: "_self",
+            }))}
+            columns={3}
+            minCardWidth={240}
+            gap={20}
+            radius={240}
+            softness={0.65}
+            grayscale={0.9}
+            dim={0.1}
+            glow={0.3}
+            borderGlow={0.6}
+            cardRadius={20}
+            aspectRatio="16 / 9"
+          />
         </Box>
       </Container>
     </>

@@ -168,6 +168,16 @@ a.chroma-card:focus-visible {
   white-space: nowrap;
 }
 
+.chroma-description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--chroma-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 .chroma-card-rim,
 .chroma-card-glow {
   position: absolute;

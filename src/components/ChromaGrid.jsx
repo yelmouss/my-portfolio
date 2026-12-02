@@ -115,7 +115,7 @@ export const ChromaGrid = ({
   const rootRef = useRef(null);
   const settingsRef = useRef({ damping, fadeOut, spotlight: reveal !== 'card' });
   const placeRef = useRef(null);
-  const data = items?.length ? items : DEFAULT_ITEMS;
+  const data = items === undefined ? DEFAULT_ITEMS : items ?? [];
 
   useEffect(() => {
     settingsRef.current = { damping, fadeOut, spotlight: reveal !== 'card' };
@@ -259,6 +259,7 @@ export const ChromaGrid = ({
                 <div className="chroma-info">
                   {item.title && <span className="chroma-title">{item.title}</span>}
                   {item.subtitle && <span className="chroma-subtitle">{item.subtitle}</span>}
+                  {item.description && <span className="chroma-description">{item.description}</span>}
                 </div>
               )}
               <span className="chroma-card-rim" aria-hidden="true" />
@@ -272,8 +273,8 @@ export const ChromaGrid = ({
               data-chroma-area=""
               style={cardStyle}
               href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={item.target ?? "_blank"}
+              rel={item.target === "_self" ? undefined : "noopener noreferrer"}
             >
               {body}
             </a>

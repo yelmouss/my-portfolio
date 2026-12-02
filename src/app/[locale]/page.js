@@ -7,6 +7,8 @@ import { buildHomeJsonLd, serializeJsonLd } from "@/lib/structured-data";
 import { editorialCopy } from "@/lib/editorial-copy";
 import { getTechnologyNews } from "@/lib/freenews";
 
+export const dynamic = "force-dynamic";
+
 const homeSeo = {
   fr: {
     title: "Développement logiciel au Maroc | Yelmouss",
