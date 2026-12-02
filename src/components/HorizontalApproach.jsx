@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
+import { scheduleScrollTriggerRefresh } from "@/lib/schedule-scroll-trigger-refresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,7 +87,7 @@ export default function HorizontalApproach({ items }) {
       });
     }, section);
 
-    const refresh = () => ScrollTrigger.refresh();
+    const refresh = () => scheduleScrollTriggerRefresh(ScrollTrigger);
     window.addEventListener("resize", refresh);
     window.addEventListener("page-transition-complete", refresh);
 

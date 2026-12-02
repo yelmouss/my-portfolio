@@ -4,6 +4,7 @@ import { Children, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { scheduleScrollTriggerRefresh } from '@/lib/schedule-scroll-trigger-refresh';
 import './ScrollReveal.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -132,8 +133,6 @@ const ScrollReveal = ({
       highlightColor
     };
     const mm = gsap.matchMedia();
-    let refreshFrame;
-    let secondRefreshFrame;
     let cancelled = false;
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -245,15 +244,11 @@ const ScrollReveal = ({
       }
 
       const refresh = () => {
-        if (!cancelled) ScrollTrigger.refresh();
+        if (!cancelled) scheduleScrollTriggerRefresh(ScrollTrigger);
       };
       window.addEventListener("page-transition-complete", refresh);
-      refreshFrame = requestAnimationFrame(refresh);
-      secondRefreshFrame = requestAnimationFrame(() => {
-        secondRefreshFrame = requestAnimationFrame(refresh);
-      });
-      const fontsReady = document.fonts?.ready;
-      fontsReady?.then(refresh);
+      refresh();
+      document.fonts?.ready.then(refresh);
       window.addEventListener("resize", refresh);
 
       const resizeObserver =
@@ -268,8 +263,6 @@ const ScrollReveal = ({
 
       return () => {
         cancelled = true;
-        cancelAnimationFrame(refreshFrame);
-        cancelAnimationFrame(secondRefreshFrame);
         window.removeEventListener("page-transition-complete", refresh);
         window.removeEventListener("resize", refresh);
         resizeObserver?.disconnect();

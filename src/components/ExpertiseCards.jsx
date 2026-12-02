@@ -9,6 +9,7 @@ import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import { Link } from "@/i18n/navigation";
+import { scheduleScrollTriggerRefresh } from "@/lib/schedule-scroll-trigger-refresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,7 +68,7 @@ export default function ExpertiseCards({ items }) {
       });
     }, section);
 
-    const refresh = () => ScrollTrigger.refresh();
+    const refresh = () => scheduleScrollTriggerRefresh(ScrollTrigger);
     window.addEventListener("resize", refresh);
     window.addEventListener("page-transition-complete", refresh);
 

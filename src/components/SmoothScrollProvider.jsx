@@ -83,7 +83,7 @@ export default function SmoothScrollProvider({ children }) {
         hideLoaderTimer = window.setTimeout(() => setIsLoading(false), 350);
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
       renderer.setClearColor(0x000000, 0);
 
       const scene = new THREE.Scene();
@@ -100,61 +100,68 @@ export default function SmoothScrollProvider({ children }) {
       let modelMaterials = [];
       let modelVisible = 0;
       let modelTargetVisible = isHomePage ? 0 : 1;
+      let modelLoadStarted = false;
+      let expertiseTrigger = null;
       const modelLoader = new GLTFLoader();
-      modelLoader.load(
-        modelPath,
-        (gltf) => {
-          if (disposed) return;
-          model = gltf.scene;
-          const bounds = new THREE.Box3().setFromObject(model);
-          const size = bounds.getSize(new THREE.Vector3());
-          const center = bounds.getCenter(new THREE.Vector3());
-          const largestAxis = Math.max(size.x, size.y, size.z) || 1;
-          const scale = 3.2 / largestAxis;
+      const loadModel = () => {
+        if (modelLoadStarted || disposed) return;
+        modelLoadStarted = true;
+        modelLoader.load(
+          modelPath,
+          (gltf) => {
+            if (disposed) return;
+            model = gltf.scene;
+            const bounds = new THREE.Box3().setFromObject(model);
+            const size = bounds.getSize(new THREE.Vector3());
+            const center = bounds.getCenter(new THREE.Vector3());
+            const largestAxis = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 3.2 / largestAxis;
 
-          model.scale.setScalar(scale);
-          model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
-          model.rotation.set(
-            isAboutPage ? 0.05 : isContactPage ? -0.12 : 0.08,
-            isAboutPage ? 0.2 : isContactPage ? -0.3 : -0.35,
-            -0.12,
-          );
+            model.scale.setScalar(scale);
+            model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+            model.rotation.set(
+              isAboutPage ? 0.05 : isContactPage ? -0.12 : 0.08,
+              isAboutPage ? 0.2 : isContactPage ? -0.3 : -0.35,
+              -0.12,
+            );
 
-          model.traverse((object) => {
-            if (!object.isMesh) return;
-            object.castShadow = false;
-            object.receiveShadow = false;
-            const materials = Array.isArray(object.material) ? object.material : [object.material];
-            materials.forEach((material) => {
-              if (!material || !material.color) return;
-              const tintedMaterial = material.clone();
-              tintedMaterial.color.set("#A3E635");
-              tintedMaterial.emissive?.set("#365314");
-              if (tintedMaterial.emissiveIntensity !== undefined) tintedMaterial.emissiveIntensity = 0.65;
-              tintedMaterial.transparent = true;
-              tintedMaterial.opacity = 0;
-              object.material = Array.isArray(object.material)
-                ? materials.map((item) => (item === material ? tintedMaterial : item))
-                : tintedMaterial;
-              modelMaterials.push(tintedMaterial);
+            model.traverse((object) => {
+              if (!object.isMesh) return;
+              object.castShadow = false;
+              object.receiveShadow = false;
+              const materials = Array.isArray(object.material) ? object.material : [object.material];
+              materials.forEach((material) => {
+                if (!material || !material.color) return;
+                const tintedMaterial = material.clone();
+                tintedMaterial.color.set("#A3E635");
+                tintedMaterial.emissive?.set("#365314");
+                if (tintedMaterial.emissiveIntensity !== undefined) tintedMaterial.emissiveIntensity = 0.65;
+                tintedMaterial.transparent = true;
+                tintedMaterial.opacity = 0;
+                object.material = Array.isArray(object.material)
+                  ? materials.map((item) => (item === material ? tintedMaterial : item))
+                  : tintedMaterial;
+                modelMaterials.push(tintedMaterial);
+              });
             });
-          });
 
-          modelRoot.add(model);
-          modelRoot.visible = true;
-          setLoadingProgress(100);
-          hideLoaderTimer = window.setTimeout(() => setIsLoading(false), 350);
-        },
-        (progressEvent) => {
-          if (!progressEvent.total) return;
-          setLoadingProgress(Math.min(96, 42 + (progressEvent.loaded / progressEvent.total) * 54));
-        },
-        (error) => {
-          console.error(`Unable to load the ${modelLabel} model.`, error);
-          setLoadingProgress(100);
-          hideLoaderTimer = window.setTimeout(() => setIsLoading(false), 350);
-        },
-      );
+            modelRoot.add(model);
+            modelRoot.visible = true;
+            setLoadingProgress(100);
+            hideLoaderTimer = window.setTimeout(() => setIsLoading(false), 350);
+          },
+          (progressEvent) => {
+            if (!progressEvent.total) return;
+            setLoadingProgress(Math.min(96, 42 + (progressEvent.loaded / progressEvent.total) * 54));
+          },
+          (error) => {
+            console.error(`Unable to load the ${modelLabel} model.`, error);
+            setLoadingProgress(100);
+            hideLoaderTimer = window.setTimeout(() => setIsLoading(false), 350);
+          },
+        );
+      };
+      if (!isHomePage) loadModel();
 
       const particleCount = window.innerWidth < 700 ? 240 : 520;
       const positions = new Float32Array(particleCount * 3);
@@ -186,19 +193,41 @@ export default function SmoothScrollProvider({ children }) {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
       };
+      const expertiseSection = isHomePage
+        ? document.querySelector("[data-expertise-section]")
+        : null;
+      if (expertiseSection) {
+        expertiseTrigger = ScrollTrigger.create({
+          trigger: expertiseSection,
+          start: "top 70%",
+          onEnter: () => {
+            modelTargetVisible = 1;
+            loadModel();
+          },
+          onEnterBack: () => {
+            modelTargetVisible = 1;
+            loadModel();
+          },
+          onLeaveBack: () => {
+            modelTargetVisible = 0;
+          },
+          onRefresh: (trigger) => {
+            modelTargetVisible = trigger.progress > 0 ? 1 : 0;
+            if (modelTargetVisible) loadModel();
+          },
+        });
+      }
+      let lastFrameTime = 0;
       const animate = (time) => {
         if (disposed) return;
+        if (time - lastFrameTime < 1000 / 30) {
+          animationFrame = window.requestAnimationFrame(animate);
+          return;
+        }
+        lastFrameTime = time;
         const elapsed = time * 0.00035;
         const direction = Number(sceneRef.current?.style.getPropertyValue("--scroll-direction")) || 1;
         scroll.value += (scroll.target - scroll.value) * 0.075;
-        if (isHomePage) {
-          const expertiseSection = document.querySelector("[data-expertise-section]");
-          const expertiseTop = expertiseSection
-            ? expertiseSection.getBoundingClientRect().top + window.scrollY
-            : Number.POSITIVE_INFINITY;
-          const expertiseStart = expertiseTop - window.innerHeight * 0.7;
-          modelTargetVisible = scroll.value >= expertiseStart ? 1 : 0;
-        }
         modelVisible += (modelTargetVisible - modelVisible) * 0.055;
         particles.rotation.y = elapsed * 0.08 + scroll.value * 0.00006 * direction;
         particles.rotation.z = scroll.value * 0.000025;
@@ -229,6 +258,7 @@ export default function SmoothScrollProvider({ children }) {
 
       cleanupScene = () => {
         window.removeEventListener("resize", resize);
+        expertiseTrigger?.kill();
         window.cancelAnimationFrame(animationFrame);
         particleGeometry.dispose();
         particles.material.dispose();
@@ -253,7 +283,7 @@ export default function SmoothScrollProvider({ children }) {
     let idleHandle;
     let idleTimer;
     if ("requestIdleCallback" in window) {
-      idleHandle = window.requestIdleCallback(startScene, { timeout: 2500 });
+      idleHandle = window.requestIdleCallback(startScene, { timeout: 5000 });
     } else {
       idleTimer = window.setTimeout(startScene, 1200);
     }

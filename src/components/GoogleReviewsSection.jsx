@@ -7,6 +7,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 
 import GoogleReviewsCarousel from "@/components/GoogleReviewsCarousel";
+import { scheduleScrollTriggerRefresh } from "@/lib/schedule-scroll-trigger-refresh";
 
 const copy = {
   fr: {
@@ -72,7 +73,9 @@ export default function GoogleReviewsSection({ locale }) {
     if (status === "loading") return undefined;
     const timer = window.setTimeout(() => {
       window.__portfolioLenis?.resize();
-      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => ScrollTrigger.refresh());
+      import("gsap/ScrollTrigger").then(({ ScrollTrigger }) =>
+        scheduleScrollTriggerRefresh(ScrollTrigger),
+      );
     }, 150);
     return () => window.clearTimeout(timer);
   }, [status]);
