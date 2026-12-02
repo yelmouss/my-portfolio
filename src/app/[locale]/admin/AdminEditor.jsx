@@ -15,6 +15,7 @@ import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
 import FormControl from "@mui/material/FormControl";
+import IconButton from "@mui/material/IconButton";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
@@ -149,6 +150,26 @@ export default function AdminEditor() {
     }
   };
 
+  const deleteArticle = async (item) => {
+    if (!window.confirm(`Supprimer « ${item.title} » ? Cette action est définitive.`)) return;
+
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`/api/admin/articles/${item._id}`, { method: "DELETE" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Impossible de supprimer l’article.");
+      if (article?._id === item._id) setArticle(null);
+      setNotice("Article supprimé.");
+      await loadArticles();
+    } catch (deleteError) {
+      setError(deleteError.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const startNewArticle = () => {
     setArticle(blankArticle());
     setError("");
@@ -171,6 +192,9 @@ export default function AdminEditor() {
         </Button>
       </Stack>
 
+      {error && <Typography role="alert" color="error" sx={{ mb: 2 }}>{error}</Typography>}
+      {notice && <Typography role="status" color="success.main" sx={{ mb: 2 }}>{notice}</Typography>}
+
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "280px minmax(0, 1fr)" }, gap: 3 }}>
         <Card variant="outlined" sx={{ alignSelf: "start" }}>
           <CardContent>
@@ -180,30 +204,40 @@ export default function AdminEditor() {
             )}
             <Stack spacing={1}>
               {articles.map((item) => (
-                <Button
-                  key={item._id}
-                  variant={article?._id === item._id ? "contained" : "outlined"}
-                  onClick={async () => {
-                    setError("");
-                    try {
-                      const response = await fetch(`/api/admin/articles/${item._id}`, { cache: "no-store" });
-                      const result = await response.json();
-                      if (!response.ok) throw new Error(result.error || "Impossible de charger l’article.");
-                      setArticle(result.article);
-                    } catch (loadError) {
-                      setError(loadError.message);
-                    }
-                  }}
-                  sx={{ justifyContent: "space-between", textAlign: "left", textTransform: "none" }}
-                >
-                  <Box sx={{ minWidth: 0 }}>
-                    <Typography noWrap variant="body2">{item.title}</Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      {localeNames[item.locale]} · {item.status === "published" ? "Publié" : "Brouillon"}
-                    </Typography>
-                  </Box>
-                  <Chip size="small" label={item.locale.toUpperCase()} />
-                </Button>
+                <Stack key={item._id} direction="row" alignItems="center" spacing={0.5}>
+                  <Button
+                    variant={article?._id === item._id ? "contained" : "outlined"}
+                    onClick={async () => {
+                      setError("");
+                      try {
+                        const response = await fetch(`/api/admin/articles/${item._id}`, { cache: "no-store" });
+                        const result = await response.json();
+                        if (!response.ok) throw new Error(result.error || "Impossible de charger l’article.");
+                        setArticle(result.article);
+                      } catch (loadError) {
+                        setError(loadError.message);
+                      }
+                    }}
+                    sx={{ flex: 1, minWidth: 0, justifyContent: "space-between", textAlign: "left", textTransform: "none" }}
+                  >
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography noWrap variant="body2">{item.title}</Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {localeNames[item.locale]} · {item.status === "published" ? "Publié" : "Brouillon"}
+                      </Typography>
+                    </Box>
+                    <Chip size="small" label={item.locale.toUpperCase()} />
+                  </Button>
+                  <IconButton
+                    aria-label={`Supprimer ${item.title}`}
+                    title="Supprimer l’article"
+                    color="error"
+                    disabled={busy}
+                    onClick={() => deleteArticle(item)}
+                  >
+                    <DeleteOutlineRounded />
+                  </IconButton>
+                </Stack>
               ))}
             </Stack>
           </CardContent>
@@ -345,8 +379,6 @@ export default function AdminEditor() {
             </Stack>
 
             <Divider sx={{ my: 3 }} />
-            {error && <Typography role="alert" color="error" sx={{ mb: 2 }}>{error}</Typography>}
-            {notice && <Typography role="status" color="success.main" sx={{ mb: 2 }}>{notice}</Typography>}
             <Stack direction="row" flexWrap="wrap" gap={1}>
               <Button disabled={busy} startIcon={<SaveRounded />} variant="outlined" onClick={() => saveArticle("draft")}>
                 Enregistrer le brouillon

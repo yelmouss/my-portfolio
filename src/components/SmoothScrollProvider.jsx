@@ -14,10 +14,13 @@ export default function SmoothScrollProvider({ children }) {
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
   const pathname = usePathname();
+  const isAdminPage = pathname.split("/").filter(Boolean).includes("admin");
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (isAdminPage) return;
+
     let disposed = false;
     let cleanupScene = () => {};
     let hideLoaderTimer;
@@ -330,7 +333,7 @@ export default function SmoothScrollProvider({ children }) {
       window.cancelAnimationFrame(resetLoaderFrame);
       cleanupScene();
     };
-  }, [pathname]);
+  }, [pathname, isAdminPage]);
 
   const locale = pathname.split("/")[1];
   const loadingCopy = locale === "fr"
@@ -341,19 +344,23 @@ export default function SmoothScrollProvider({ children }) {
 
   return (
     <div className="smooth-scroll-root">
-      <div className={`scene-loader${isLoading ? "" : " scene-loader--hidden"}`} aria-live="polite">
-        <div className="scene-loader__content">
-          <span className="scene-loader__eyebrow">YELMOUSS</span>
-          <p>{loadingCopy}</p>
-          <div className="scene-loader__track" aria-hidden="true">
-            <span style={{ width: `${loadingProgress}%` }} />
+      {!isAdminPage && (
+        <div className={`scene-loader${isLoading ? "" : " scene-loader--hidden"}`} aria-live="polite">
+          <div className="scene-loader__content">
+            <span className="scene-loader__eyebrow">YELMOUSS</span>
+            <p>{loadingCopy}</p>
+            <div className="scene-loader__track" aria-hidden="true">
+              <span style={{ width: `${loadingProgress}%` }} />
+            </div>
+            <span className="scene-loader__percent">{Math.round(loadingProgress)}%</span>
           </div>
-          <span className="scene-loader__percent">{Math.round(loadingProgress)}%</span>
         </div>
-      </div>
-      <div ref={sceneRef} className="scroll-scene" aria-hidden="true">
-        <canvas ref={canvasRef} className="scroll-scene__canvas" />
-      </div>
+      )}
+      {!isAdminPage && (
+        <div ref={sceneRef} className="scroll-scene" aria-hidden="true">
+          <canvas ref={canvasRef} className="scroll-scene__canvas" />
+        </div>
+      )}
       <div className="smooth-scroll-content">{children}</div>
     </div>
   );

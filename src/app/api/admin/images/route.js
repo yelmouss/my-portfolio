@@ -1,4 +1,7 @@
+import { createHash } from "node:crypto";
+
 import { getAdminSession } from "@/lib/require-admin";
+import { getCloudinaryConfig } from "@/lib/cloudinary";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +15,8 @@ function json(data, status = 200) {
 export async function POST(request) {
   if (!(await getAdminSession())) return json({ error: "Unauthorized." }, 401);
 
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const apiToken = process.env.CLOUDFLARE_IMAGES_API_TOKEN;
-  if (!accountId || !apiToken) {
-    return json({ error: "Cloudflare Images is not configured." }, 503);
-  }
+  const cloudinary = getCloudinaryConfig();
+  if (!cloudinary) return json({ error: "Cloudinary is not configured." }, 503);
 
   const form = await request.formData();
   const file = form.get("file");
@@ -28,25 +28,31 @@ export async function POST(request) {
     return json({ error: "Image size must be between 1 byte and 10 MB." }, 400);
   }
 
+  const timestamp = Math.floor(Date.now() / 1000).toString();
+  const signature = createHash("sha1")
+    .update(`timestamp=${timestamp}${cloudinary.apiSecret}`)
+    .digest("hex");
   const upload = new FormData();
   upload.set("file", file, file.name);
+  upload.set("timestamp", timestamp);
+  upload.set("api_key", cloudinary.apiKey);
+  upload.set("signature", signature);
   const response = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/images/v1`,
+    `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudinary.cloudName)}/image/upload`,
     {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiToken}` },
       body: upload,
       signal: AbortSignal.timeout(20000),
     },
   );
   const result = await response.json();
-  if (!response.ok || !result.success || !result.result?.variants?.length) {
-    console.error("Cloudflare Images upload failed.", {
+  if (!response.ok || !result.public_id || !result.secure_url) {
+    console.error("Cloudinary image upload failed.", {
       status: response.status,
-      errors: result.errors,
+      message: result.error?.message,
     });
-    return json({ error: "Cloudflare could not upload this image." }, 502);
+    return json({ error: "Cloudinary could not upload this image." }, 502);
   }
 
-  return json({ id: result.result.id, url: result.result.variants[0] }, 201);
+  return json({ id: result.public_id, url: result.secure_url }, 201);
 }

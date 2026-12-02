@@ -1,14 +1,6 @@
-const locales = new Set(["fr", "en", "ar"]);
-const imageHost = "imagedelivery.net";
+import { isAllowedArticleImage } from "@/lib/cloudinary";
 
-function isCloudflareImage(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === imageHost;
-  } catch {
-    return false;
-  }
-}
+const locales = new Set(["fr", "en", "ar"]);
 
 export function validateArticleInput(input) {
   if (!input || typeof input !== "object") return { error: "Article data is required." };
@@ -35,8 +27,8 @@ export function validateArticleInput(input) {
   if (!article.category || article.category.length > 80) {
     return { error: "Category is required (80 characters max)." };
   }
-  if (article.coverImage && !isCloudflareImage(article.coverImage)) {
-    return { error: "Cover image must be hosted by Cloudflare Images." };
+  if (article.coverImage && !isAllowedArticleImage(article.coverImage)) {
+    return { error: "Cover image must be hosted by Cloudinary." };
   }
   if (!["draft", "published"].includes(article.status)) return { error: "Invalid article status." };
   if (!Array.isArray(article.blocks) || article.blocks.length === 0 || article.blocks.length > 80) {
@@ -56,8 +48,8 @@ export function validateArticleInput(input) {
         alt: typeof block.alt === "string" ? block.alt.trim() : "",
         caption: typeof block.caption === "string" ? block.caption.trim() : "",
       };
-      if (!isCloudflareImage(image.src) || !image.alt || image.alt.length > 200 || image.caption.length > 300) {
-        return { error: "Each image needs a Cloudflare URL and alt text." };
+      if (!isAllowedArticleImage(image.src) || !image.alt || image.alt.length > 200 || image.caption.length > 300) {
+        return { error: "Each image needs a Cloudinary URL and alt text." };
       }
       article.blocks.push(image);
       continue;

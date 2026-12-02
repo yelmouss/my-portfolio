@@ -50,3 +50,16 @@ export async function PATCH(request, { params }) {
     return json({ error: "Unable to save the article." }, 500);
   }
 }
+
+export async function DELETE(_request, { params }) {
+  if (!(await getAdminSession())) return json({ error: "Unauthorized." }, 401);
+  if (!process.env.MONGODB_URI) return json({ error: "MONGODB_URI is not configured." }, 503);
+
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) return json({ error: "Invalid article id." }, 400);
+
+  await connectToDatabase();
+  const article = await Article.findByIdAndDelete(id);
+  if (!article) return json({ error: "Article not found." }, 404);
+  return json({ deleted: true });
+}

@@ -111,16 +111,16 @@ GOOGLE_CLIENT_ID=your-google-oauth-client-id
 GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
 AUTHORIZED_ADMINS=yelmouss.devt@gmail.com
 MONGODB_URI=your-mongodb-atlas-connection-string
-CLOUDFLARE_ACCOUNT_ID=your-cloudflare-account-id
-CLOUDFLARE_IMAGES_API_TOKEN=your-cloudflare-images-token
+CLOUDINARY_URL=cloudinary://your_api_key:your_api_secret@di5nzb8rp
 ```
 
 In Google Cloud, add `https://www.yelmouss.ma/api/auth/callback/google` as an
 authorized redirect URI; use `http://localhost:3000/api/auth/callback/google`
-for local development. The Cloudflare API token needs permission to upload
-Cloudflare Images. Keep every value above server-side and out of `NEXT_PUBLIC_*`.
+for local development. `CLOUDINARY_URL` supplies the Cloudinary cloud name,
+API key and API secret for signed image uploads. Keep it server-side and out
+of `NEXT_PUBLIC_*`.
 
 Blog articles are stored in MongoDB Atlas and support French, English and Arabic
-drafts, headings, paragraphs and multiple Cloudflare Images. The editor at
+drafts, headings, paragraphs and multiple Cloudinary Images. The editor at
 `/fr/admin` can reorder blocks by dragging them. Articles can be published at
 any length; the editor displays a word count without imposing a minimum.
