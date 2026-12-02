@@ -11,6 +11,7 @@ import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 
 import PortfolioDock from "@/components/PortfolioDock";
+import EditorialSections from "@/components/EditorialSections";
 import ArrowLinkButton from "@/components/ArrowLinkButton";
 import ContactActions from "@/components/ContactActions";
 import dynamic from "next/dynamic";
@@ -22,6 +23,7 @@ import TechText from "@/components/TechText";
 
 const RevealTicketSection = dynamic(() => import("@/components/RevealTicketSection"));
 import { buildPageMetadata } from "@/lib/seo";
+import { editorialCopy } from "@/lib/editorial-copy";
 
 const titleReveal = {
   mode: "scrub",
@@ -76,12 +78,13 @@ export default async function AboutPage({ params }) {
         certifications={certifications}
         stack={stack}
         technologies={technologies}
+        editorial={editorialCopy[locale].about}
       />
     </>
   );
 }
 
-function AboutPageContent({ locale, messages, t, profile, experience, certifications, stack, technologies }) {
+function AboutPageContent({ locale, messages, t, profile, experience, certifications, stack, technologies, editorial }) {
   return (
     <Container maxWidth="lg" sx={{ pt: { xs: 8, md: 10 }, pb: { xs: 8, md: 16 } }}>
       <Box component="header" sx={{ maxWidth: 900, mb: { xs: 10, md: 16 } }}>
@@ -228,6 +231,8 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
             </Grid>
           </Grid>
         </Box>
+
+        <EditorialSections {...editorial} sx={{ px: 0 }} />
 
         <Box
           component="section"

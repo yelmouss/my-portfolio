@@ -1,8 +1,10 @@
 import { getMessages, setRequestLocale } from "next-intl/server";
 
 import PortfolioHome from "@/components/PortfolioHome";
+import EditorialSections from "@/components/EditorialSections";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildHomeJsonLd, serializeJsonLd } from "@/lib/structured-data";
+import { editorialCopy } from "@/lib/editorial-copy";
 
 const homeSeo = {
   fr: {
@@ -41,7 +43,9 @@ export default async function Home({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <PortfolioHome locale={locale} messages={messages} />
+      <PortfolioHome locale={locale} messages={messages}>
+        <EditorialSections {...editorialCopy[locale].home} />
+      </PortfolioHome>
     </>
   );
 }

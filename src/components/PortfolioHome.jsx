@@ -52,7 +52,7 @@ const servicePaths = {
   desktop: "application-desktop",
 };
 
-export default function PortfolioHome({ locale, messages }) {
+export default function PortfolioHome({ locale, messages, children }) {
   const theme = useColorMode();
   const t = (key) =>
     key.split(".").reduce((value, part) => value?.[part], messages.home);
@@ -647,6 +647,7 @@ export default function PortfolioHome({ locale, messages }) {
             />
           </Stack>
         </Box>
+        {children}
       </Container>
     </Box>
   );
