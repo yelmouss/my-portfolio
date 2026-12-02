@@ -16,6 +16,7 @@
     "@mui/material": "^9.5.0",
     "@next/third-parties": "^16.4.3",
     "@tabler/icons-react": "^3.49.0",
+    "@tailwindcss/turbopack": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.0",
     "country-flag-icons": "^1.6.20",
@@ -39,9 +40,9 @@
     "vanilla-cookieconsent": "^3.2.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "typescript": "^5.9.3"
   }
 }

@@ -12,6 +12,7 @@ import AdBanner from "@/components/AdBanner";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import { routing } from "@/i18n/routing";
 import { servicePages, serviceSlugs } from "@/lib/service-pages";
+import { getServicePageContent } from "@/lib/service-page-copy";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -50,6 +51,7 @@ export default async function ServicePage({ params }) {
   const sections = [
     ...page.sections.map((index) => details[index]),
     ...(page.contentSections || []),
+    ...getServicePageContent(slug, locale),
   ];
   const relatedHeading = {
     fr: "Pages utiles",

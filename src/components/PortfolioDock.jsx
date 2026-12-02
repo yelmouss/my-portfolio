@@ -89,7 +89,7 @@ export default function PortfolioDock({ locale, messages }) {
     },
   ];
 
-  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  const whatsappHref = `https://wa.me/yelmouss?text=${encodeURIComponent(
     messages.nav.whatsappMessage,
   )}`;
 
@@ -153,19 +153,16 @@ export default function PortfolioDock({ locale, messages }) {
         target="_blank"
         rel="noreferrer noopener"
         onClick={() => trackContactClick("whatsapp")}
-        aria-label={messages.nav.whatsapp}
         title={messages.nav.whatsapp}
         className="fixed bottom-4 left-4 z-50 flex h-14 w-14 items-center justify-center transition-transform hover:scale-110 md:bottom-6 md:left-auto md:right-6"
       >
         <Image
           src="/whatsapp.svg"
-          alt=""
-          aria-hidden="true"
+          alt={messages.nav.whatsapp}
           width={40}
           height={40}
           className="h-10 w-10 object-contain"
         />
-        <span className="sr-only">{messages.nav.whatsapp}</span>
       </a>
     </>
   );
