@@ -143,7 +143,7 @@ export default function PortfolioHome({ locale, messages }) {
               enableWebcam={false}
               intro
               lightMode={theme.mode === "light"}
-              dpr={1.35}
+              dpr={0.85}
               style={{ width: "100%", height: "100%" }}
             />
           </Box>

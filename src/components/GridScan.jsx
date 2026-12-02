@@ -7,6 +7,7 @@ const MAX_PINGS = 4;
 const PING_LIFE = 2.4;
 const INTRO_SECONDS = 2.2;
 const EYE_DISTANCE = 1.25;
+const FRAME_INTERVAL = 1000 / 30;
 const FACE_API_URL = 'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js';
 const MODELS_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
 const STYLES = { solid: 0, dashed: 1, dotted: 2 };
@@ -488,7 +489,6 @@ export const GridScan = ({
     dpr
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -749,6 +749,10 @@ export const GridScan = ({
     const frame = now => {
       raf = 0;
       if (!visible || document.hidden) return;
+      if (last && now - last < FRAME_INTERVAL) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
@@ -933,6 +937,7 @@ export const GridScan = ({
   }, []);
 
   useEffect(() => {
+    settingsRef.current = settings;
     wakeRef.current?.();
   });
 
