@@ -3,6 +3,7 @@ export const legalContent = {
     "footer": {
       "legal": "Mentions légales",
       "privacy": "Politique de confidentialité",
+      "siteMap": "Plan du site",
       "rights": "Tous droits réservés.",
       "cookies": "Gérer les cookies",
       "nav": "Liens légaux"
@@ -131,6 +132,7 @@ export const legalContent = {
     "footer": {
       "legal": "Legal notice",
       "privacy": "Privacy policy",
+      "siteMap": "Site map",
       "rights": "All rights reserved.",
       "cookies": "Manage cookies",
       "nav": "Legal links"
@@ -259,6 +261,7 @@ export const legalContent = {
     "footer": {
       "legal": "الإشعار القانوني",
       "privacy": "سياسة الخصوصية",
+      "siteMap": "خريطة الموقع",
       "rights": "جميع الحقوق محفوظة.",
       "cookies": "إدارة ملفات تعريف الارتباط",
       "nav": "روابط قانونية"

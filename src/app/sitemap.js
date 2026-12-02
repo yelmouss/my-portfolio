@@ -3,6 +3,7 @@ import { serviceSlugs } from "@/lib/service-pages";
 import { siteUrl } from "@/lib/seo";
 import { articles } from "@/app/[locale]/blog/articles";
 import { getPublishedArticles } from "@/lib/blog-posts";
+import { localCities, nationalKeywordPages } from "@/lib/local-seo-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ const pages = [
   "/about",
   "/contact",
   "/blog",
+  "/plan-du-site",
   ...articles.map((article) => `/blog/${article.slug}`),
   ...serviceSlugs.map((slug) => `/${slug}`),
 ];
@@ -74,5 +76,28 @@ export default async function sitemap() {
       }),
   );
 
-  return [...staticEntries, ...postEntries];
+  const nationalEntries = nationalKeywordPages.map((page) => ({
+    url: `${siteUrl}/fr/services-maroc/${page.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    alternates: {
+      languages: {
+        fr: `${siteUrl}/fr/services-maroc/${page.slug}`,
+        "x-default": `${siteUrl}/fr/services-maroc/${page.slug}`,
+      },
+    },
+  }));
+  const localEntries = localCities.map((city) => ({
+    url: `${siteUrl}/fr/developpeur-web/${city.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.65,
+    alternates: {
+      languages: {
+        fr: `${siteUrl}/fr/developpeur-web/${city.slug}`,
+        "x-default": `${siteUrl}/fr/developpeur-web/${city.slug}`,
+      },
+    },
+  }));
+
+  return [...staticEntries, ...postEntries, ...nationalEntries, ...localEntries];
 }

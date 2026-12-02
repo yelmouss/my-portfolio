@@ -38,6 +38,9 @@ export default function SiteFooter({ labels }) {
           <Link component={IntlLink} href="/privacy" color="text.secondary" underline="hover" variant="body2">
             {labels.privacy}
           </Link>
+          <Link component={IntlLink} href="/plan-du-site" color="text.secondary" underline="hover" variant="body2">
+            {labels.siteMap}
+          </Link>
           <Link
             component="button"
             type="button"
