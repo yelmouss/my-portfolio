@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
@@ -46,7 +46,6 @@ export default async function ServicePage({ params }) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const t = await getTranslations("contact");
   const details = messages.home.servicesDetail;
   const sections = [
     ...page.sections.map((index) => details[index]),
@@ -124,11 +123,11 @@ export default async function ServicePage({ params }) {
         <GoogleReviewsSection locale={locale} />
         <ArrowLinkButton
           href={`/${locale}/contact`}
-          title={page.ctaLabel || t("email")}
+          title={page.ctaLabel || messages.home.cta}
           variant="contained"
           sx={{ mt: 6 }}
         >
-          {page.ctaLabel || t("email")}
+          {page.ctaLabel || messages.home.cta}
         </ArrowLinkButton>
       </Container>
     </>

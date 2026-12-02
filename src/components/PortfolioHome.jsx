@@ -644,8 +644,6 @@ export default function PortfolioHome({ locale, messages }) {
               callLabel={`${messages.nav.call} ${messages.profile.phone}`}
               whatsappLabel={messages.nav.whatsapp}
               whatsappMessage={messages.nav.whatsappMessage}
-              email={messages.profile.email}
-              emailLabel={messages.contact.email}
             />
           </Stack>
         </Box>

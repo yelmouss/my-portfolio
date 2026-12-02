@@ -2,14 +2,12 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import PortfolioDock from "@/components/PortfolioDock";
 import ContactForm from "@/components/ContactForm";
 import ContactActions from "@/components/ContactActions";
 import { buildPageMetadata } from "@/lib/seo";
-import { contactEmail } from "@/lib/contact";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -36,7 +34,6 @@ export default async function ContactPage({ params }) {
           <Typography variant="overline" color="primary">{t("eyebrow")}</Typography>
           <Typography variant="h1" sx={{ fontSize: { xs: "3rem", md: "5rem" }, my: 2 }}>{t("title")}</Typography>
           <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>{t("description")}</Typography>
-          <Button variant="contained" href={`mailto:${contactEmail}`} title={t("email")}>{t("email")}</Button>
           <ContactActions
             phone={messages.profile.phone}
             callLabel={`${messages.nav.call} ${messages.profile.phone}`}

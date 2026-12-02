@@ -86,13 +86,6 @@ export default async function RootLayout({ children, params }) {
               {children}
               <SiteFooter
                 labels={legalContent[locale].footer}
-                contactLabel={messages.nav.contact}
-                contactActions={{
-                  phone: messages.profile.phone,
-                  callLabel: messages.nav.call,
-                  whatsappLabel: messages.nav.whatsapp,
-                  whatsappMessage: messages.nav.whatsappMessage,
-                }}
               />
             </NextIntlClientProvider>
           </SmoothScrollProvider>

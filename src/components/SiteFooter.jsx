@@ -2,16 +2,14 @@
 
 import * as CookieConsent from "vanilla-cookieconsent";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import { Link as IntlLink } from "@/i18n/navigation";
-import ContactActions from "@/components/ContactActions";
 
-export default function SiteFooter({ labels, contactLabel, contactActions }) {
+export default function SiteFooter({ labels }) {
   return (
     <Box
       component="footer"
@@ -51,10 +49,6 @@ export default function SiteFooter({ labels, contactLabel, contactActions }) {
             {labels.cookies}
           </Link>
         </Stack>
-        <Button component={IntlLink} href="/contact" size="small" variant="outlined">
-          {contactLabel}
-        </Button>
-        <ContactActions {...contactActions} />
         <Typography variant="caption" color="text.secondary">
           © {new Date().getFullYear()} Yelmouss. {labels.rights}
         </Typography>

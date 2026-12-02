@@ -141,7 +141,7 @@ export default function ExpertiseCards({ items }) {
               background: (theme) =>
                 theme.palette.mode === "dark"
                   ? "linear-gradient(145deg, rgba(42,42,45,0.98), rgba(13,13,16,0.96))"
-                  : "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(241,241,238,0.96))",
+                  : theme.palette.background.paper,
               boxShadow: "0 24px 70px rgba(0,0,0,0.22)",
             }}
           >

@@ -248,8 +248,6 @@ function AboutPageContent({ locale, messages, t, profile, experience, certificat
               callLabel={`${messages.nav.call} ${profile.phone}`}
               whatsappLabel={messages.nav.whatsapp}
               whatsappMessage={messages.nav.whatsappMessage}
-              email={profile.email}
-              emailLabel={messages.contact.email}
             />
             <Box
               component="nav"

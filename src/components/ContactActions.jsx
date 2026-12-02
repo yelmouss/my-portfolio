@@ -10,8 +10,6 @@ export default function ContactActions({
   callLabel,
   whatsappLabel,
   whatsappMessage,
-  email,
-  emailLabel,
 }) {
   const telHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
   const whatsappNumber = phone.replace(/\D/g, "");
@@ -49,18 +47,6 @@ export default function ContactActions({
       >
         {whatsappLabel}
       </Button>
-      {email && (
-        <Button
-          component="a"
-          href={`mailto:${email}`}
-          size="small"
-          variant="outlined"
-          sx={{ width: { xs: "100%", sm: "auto" }, maxWidth: "100%" }}
-          onClick={() => trackContactClick("email")}
-        >
-          {emailLabel}
-        </Button>
-      )}
     </Stack>
   );
 }
