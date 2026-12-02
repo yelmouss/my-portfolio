@@ -61,7 +61,6 @@ export default function PortfolioHome({ locale, messages, techNews, children }) 
   const projects = messages.projects;
   const stack = messages.stack;
   const techNewsItems = (techNews?.articles || [])
-    .filter((article) => article.thumbnail)
     .map((article) => {
       const publishedDate = new Date(article.publishedAt);
       const dateLabel = Number.isNaN(publishedDate.getTime())
@@ -69,7 +68,7 @@ export default function PortfolioHome({ locale, messages, techNews, children }) 
         : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(publishedDate);
 
       return {
-        image: article.thumbnail,
+        image: article.thumbnail || null,
         alt: article.title,
         title: article.title,
         subtitle: [article.publisher, dateLabel].filter(Boolean).join(" · "),
