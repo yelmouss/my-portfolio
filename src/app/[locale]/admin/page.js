@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth/next";
 
-import AdminEditor from "./AdminEditor";
+import AdminWorkspace from "./AdminWorkspace";
 import AdminSignIn from "./AdminSignIn";
 import { authOptions, isAuthorizedAdmin } from "@/lib/auth-options";
 
@@ -20,5 +20,5 @@ export default async function AdminPage() {
     );
   }
 
-  return <AdminEditor />;
+  return <AdminWorkspace />;
 }

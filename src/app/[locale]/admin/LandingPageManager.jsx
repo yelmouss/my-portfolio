@@ -1,0 +1,443 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import AddRounded from "@mui/icons-material/AddRounded";
+import DeleteOutlineRounded from "@mui/icons-material/DeleteOutlineRounded";
+import ImageOutlined from "@mui/icons-material/ImageOutlined";
+import SaveRounded from "@mui/icons-material/SaveRounded";
+import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import Divider from "@mui/material/Divider";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+
+import { landingPageModels } from "@/lib/openrouter-models";
+
+function updateParagraphs(value) {
+  return value.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
+}
+
+export default function LandingPageManager() {
+  const [pages, setPages] = useState([]);
+  const [keyword, setKeyword] = useState("");
+  const [location, setLocation] = useState("");
+  const [page, setPage] = useState(null);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [modelsUsed, setModelsUsed] = useState([]);
+  const [busy, setBusy] = useState(false);
+
+  async function loadPages() {
+    const response = await fetch("/api/admin/landing-pages", { cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Impossible de charger les LP.");
+    setPages(result.pages);
+  }
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/landing-pages", { cache: "no-store" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Impossible de charger les LP.");
+        if (active) setPages(result.pages);
+      })
+      .catch((loadError) => {
+        if (active) setError(loadError.message);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const updatePage = (patch) => {
+    setPage((current) => ({ ...current, ...patch }));
+    setNotice("");
+  };
+
+  const generatePage = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    setNotice("");
+    setModelsUsed([]);
+    try {
+      const response = await fetch("/api/admin/landing-pages/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keyword, location }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Impossible de générer la LP.");
+      setPage(result.page);
+      setModelsUsed(result.usedModels || []);
+      setNotice("Brouillon généré : relisez et modifiez le contenu avant publication.");
+      await loadPages();
+    } catch (generateError) {
+      setError(generateError.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const savePage = async (status) => {
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(
+        page._id ? `/api/admin/landing-pages/${page._id}` : "/api/admin/landing-pages",
+        {
+          method: page._id ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...page, status }),
+        },
+      );
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Impossible d’enregistrer la LP.");
+      setPage(result.page);
+      setNotice(status === "published" ? "LP publiée et ajoutée aux plans du site." : "Brouillon enregistré.");
+      await loadPages();
+    } catch (saveError) {
+      setError(saveError.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const deletePage = async (item) => {
+    if (!window.confirm(`Supprimer « ${item.title} » ? Cette action est définitive.`)) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`/api/admin/landing-pages/${item._id}`, { method: "DELETE" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Impossible de supprimer la LP.");
+      if (page?._id === item._id) setPage(null);
+      setNotice("LP supprimée.");
+      await loadPages();
+    } catch (deleteError) {
+      setError(deleteError.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const pageStatus = page?._id ? page.status : "draft";
+
+  return (
+    <Container maxWidth="xl" sx={{ py: { xs: 3, md: 6 } }}>
+      <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" gap={2} sx={{ mb: 4 }}>
+        <Box>
+          <Typography component="h1" variant="h3" fontWeight={800}>
+            Pages locales (LP)
+          </Typography>
+          <Typography color="text.secondary">
+            Générez un brouillon avec OpenRouter, relisez-le, puis publiez-le quand il est prêt.
+          </Typography>
+        </Box>
+        <Button
+          startIcon={<AddRounded />}
+          variant="outlined"
+          onClick={() => {
+            setPage(null);
+            setError("");
+            setNotice("");
+            setModelsUsed([]);
+          }}
+        >
+          Nouvelle LP
+        </Button>
+      </Stack>
+
+      {error && <Typography role="alert" color="error" sx={{ mb: 2 }}>{error}</Typography>}
+      {notice && <Typography role="status" color="success.main" sx={{ mb: 2 }}>{notice}</Typography>}
+      {modelsUsed.length > 0 && (
+        <Typography color="text.secondary" variant="body2" sx={{ mb: 2 }}>
+          Modèles utilisés dans la chaîne : {modelsUsed.join(" → ")}
+          {modelsUsed.length < landingPageModels.length && " (certains modèles n’ont pas répondu ; le brouillon reste modifiable)."}
+        </Typography>
+      )}
+
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "320px minmax(0, 1fr)" }, gap: 3 }}>
+        <Stack spacing={3} sx={{ alignSelf: "start" }}>
+          <Card variant="outlined">
+            <CardContent>
+              <Typography variant="h6" fontWeight={800} sx={{ mb: 1 }}>
+                Générer une page
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Les cinq modèles sont appelés successivement : chacun retravaille le texte du précédent.
+              </Typography>
+              <Box component="form" onSubmit={generatePage}>
+                <Stack spacing={2}>
+                  <TextField
+                    label="Mot-clé ou service"
+                    value={keyword}
+                    onChange={(event) => setKeyword(event.target.value)}
+                    required
+                    inputProps={{ maxLength: 120 }}
+                  />
+                  <TextField
+                    label="Localité"
+                    value={location}
+                    onChange={(event) => setLocation(event.target.value)}
+                    required
+                    inputProps={{ maxLength: 100 }}
+                  />
+                  <Button
+                    type="submit"
+                    disabled={busy}
+                    variant="contained"
+                    startIcon={<AutoAwesomeRounded />}
+                  >
+                    {busy ? "Génération en cours…" : "Générer le brouillon"}
+                  </Button>
+                </Stack>
+              </Box>
+            </CardContent>
+          </Card>
+
+          <Card variant="outlined">
+            <CardContent>
+              <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>LP enregistrées</Typography>
+              {pages.length === 0 && (
+                <Typography variant="body2" color="text.secondary">Aucune LP enregistrée.</Typography>
+              )}
+              <Stack spacing={1}>
+                {pages.map((item) => (
+                  <Stack key={item._id} direction="row" alignItems="center" spacing={0.5}>
+                    <Button
+                      variant={page?._id === item._id ? "contained" : "outlined"}
+                      onClick={() => {
+                        setPage(item);
+                        setError("");
+                        setNotice("");
+                        setModelsUsed([]);
+                      }}
+                      sx={{ flex: 1, minWidth: 0, justifyContent: "space-between", textAlign: "left", textTransform: "none" }}
+                    >
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography noWrap variant="body2">{item.title}</Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {item.location} · {item.status === "published" ? "Publiée" : "Brouillon"}
+                        </Typography>
+                      </Box>
+                      <Chip size="small" label={item.status === "published" ? "En ligne" : "Brouillon"} />
+                    </Button>
+                    <Button
+                      aria-label={`Supprimer ${item.title}`}
+                      title="Supprimer la LP"
+                      color="error"
+                      disabled={busy}
+                      onClick={() => deletePage(item)}
+                      sx={{ minWidth: 40, px: 1 }}
+                    >
+                      <DeleteOutlineRounded />
+                    </Button>
+                  </Stack>
+                ))}
+              </Stack>
+            </CardContent>
+          </Card>
+        </Stack>
+
+        {!page ? (
+          <Card variant="outlined">
+            <CardContent sx={{ p: { xs: 3, md: 5 } }}>
+              <Typography color="text.secondary">
+                Renseignez un mot-clé et une localité pour générer une LP, ou sélectionnez une page enregistrée.
+              </Typography>
+            </CardContent>
+          </Card>
+        ) : (
+          <Box component="form" onSubmit={(event) => event.preventDefault()}>
+            <Card variant="outlined" sx={{ mb: 3 }}>
+              <CardContent>
+                <Stack spacing={2}>
+                  <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" gap={2}>
+                    <Box>
+                      <Typography variant="h6" fontWeight={800}>Contenu et référencement</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        URL : /fr/lp/{page.slug}
+                      </Typography>
+                    </Box>
+                    <Chip label={pageStatus === "published" ? "Publiée" : "Brouillon"} color={pageStatus === "published" ? "success" : "default"} />
+                  </Stack>
+                  <TextField label="Titre SEO" value={page.title} onChange={(event) => updatePage({ title: event.target.value })} required inputProps={{ maxLength: 180 }} />
+                  <TextField label="Description SEO" value={page.description} onChange={(event) => updatePage({ description: event.target.value })} required multiline minRows={2} inputProps={{ maxLength: 320 }} />
+                  <TextField label="Titre principal (H1)" value={page.heading} onChange={(event) => updatePage({ heading: event.target.value })} required inputProps={{ maxLength: 180 }} />
+                  <TextField label="Introduction" value={page.intro} onChange={(event) => updatePage({ intro: event.target.value })} required multiline minRows={3} inputProps={{ maxLength: 1200 }} />
+                </Stack>
+              </CardContent>
+            </Card>
+
+            <Stack spacing={2}>
+              {page.sections.map((section, index) => (
+                <Card key={`section-${index}`} variant="outlined">
+                  <CardContent>
+                    <Stack spacing={2}>
+                      <TextField
+                        label={`Titre de la section ${index + 1}`}
+                        value={section.title}
+                        onChange={(event) => {
+                          const sections = [...page.sections];
+                          sections[index] = { ...section, title: event.target.value };
+                          updatePage({ sections });
+                        }}
+                        required
+                      />
+                      <TextField
+                        label="Paragraphes (séparez-les par une ligne vide)"
+                        value={section.paragraphs.join("\n\n")}
+                        onChange={(event) => {
+                          const sections = [...page.sections];
+                          sections[index] = { ...section, paragraphs: updateParagraphs(event.target.value) };
+                          updatePage({ sections });
+                        }}
+                        multiline
+                        minRows={5}
+                        required
+                      />
+                      <Button
+                        color="error"
+                        disabled={page.sections.length <= 2}
+                        onClick={() => updatePage({ sections: page.sections.filter((_, itemIndex) => itemIndex !== index) })}
+                        sx={{ alignSelf: "flex-start" }}
+                      >
+                        Supprimer la section
+                      </Button>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))}
+              <Button
+                startIcon={<AddRounded />}
+                variant="outlined"
+                disabled={page.sections.length >= 6}
+                onClick={() => updatePage({ sections: [...page.sections, { title: "", paragraphs: [""] }] })}
+              >
+                Ajouter une section
+              </Button>
+            </Stack>
+
+            <Card variant="outlined" sx={{ mt: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>Questions fréquentes</Typography>
+                <Stack spacing={2}>
+                  {page.faqs.map((faq, index) => (
+                    <Box key={`faq-${index}`}>
+                      {index > 0 && <Divider sx={{ mb: 2 }} />}
+                      <Stack spacing={2}>
+                        <TextField
+                          label={`Question ${index + 1}`}
+                          value={faq.question}
+                          onChange={(event) => {
+                            const faqs = [...page.faqs];
+                            faqs[index] = { ...faq, question: event.target.value };
+                            updatePage({ faqs });
+                          }}
+                          required
+                        />
+                        <TextField
+                          label="Réponse"
+                          value={faq.answer}
+                          onChange={(event) => {
+                            const faqs = [...page.faqs];
+                            faqs[index] = { ...faq, answer: event.target.value };
+                            updatePage({ faqs });
+                          }}
+                          multiline
+                          minRows={2}
+                          required
+                        />
+                        <Button
+                          color="error"
+                          disabled={page.faqs.length <= 3}
+                          onClick={() => updatePage({ faqs: page.faqs.filter((_, itemIndex) => itemIndex !== index) })}
+                          sx={{ alignSelf: "flex-start" }}
+                        >
+                          Supprimer la question
+                        </Button>
+                      </Stack>
+                    </Box>
+                  ))}
+                </Stack>
+                <Button
+                  startIcon={<AddRounded />}
+                  variant="outlined"
+                  disabled={page.faqs.length >= 8}
+                  onClick={() => updatePage({ faqs: [...page.faqs, { question: "", answer: "" }] })}
+                  sx={{ mt: 2 }}
+                >
+                  Ajouter une question
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card variant="outlined" sx={{ mt: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>Photos du portfolio</Typography>
+                <Stack spacing={2}>
+                  {page.photos.map((photo, index) => (
+                    <Stack key={photo.src} direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
+                      <Box
+                        component="img"
+                        src={photo.src}
+                        alt={photo.alt}
+                        sx={{ width: { xs: "100%", sm: 160 }, height: 100, objectFit: "cover", borderRadius: 1 }}
+                      />
+                      <TextField
+                        fullWidth
+                        label={`Texte alternatif de la photo ${index + 1}`}
+                        value={photo.alt}
+                        onChange={(event) => {
+                          const photos = [...page.photos];
+                          photos[index] = { ...photo, alt: event.target.value };
+                          updatePage({ photos });
+                        }}
+                        required
+                        InputProps={{ startAdornment: <ImageOutlined sx={{ mr: 1, color: "text.secondary" }} /> }}
+                      />
+                    </Stack>
+                  ))}
+                </Stack>
+              </CardContent>
+            </Card>
+
+            <Divider sx={{ my: 3 }} />
+            <Stack direction="row" flexWrap="wrap" gap={1}>
+              <Button
+                disabled={busy}
+                startIcon={<SaveRounded />}
+                variant="outlined"
+                onClick={() => savePage("draft")}
+              >
+                {pageStatus === "published" ? "Dépublier et enregistrer en brouillon" : "Enregistrer le brouillon"}
+              </Button>
+              <Button
+                disabled={busy}
+                variant="contained"
+                onClick={() => savePage("published")}
+              >
+                {pageStatus === "published" ? "Enregistrer et mettre à jour" : "Valider et publier"}
+              </Button>
+              {pageStatus === "published" && (
+                <Button component="a" href={`/fr/lp/${page.slug}`} target="_blank" rel="noreferrer">
+                  Voir la page publiée
+                </Button>
+              )}
+            </Stack>
+          </Box>
+        )}
+      </Box>
+    </Container>
+  );
+}

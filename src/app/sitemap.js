@@ -4,6 +4,7 @@ import { siteUrl } from "@/lib/seo";
 import { articles } from "@/app/[locale]/blog/articles";
 import { getPublishedArticles } from "@/lib/blog-posts";
 import { localCities, nationalKeywordPages } from "@/lib/local-seo-pages";
+import { getPublishedLandingPages } from "@/lib/generated-landing-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export default async function sitemap() {
       articles: await getPublishedArticles(locale),
     })),
   );
+  const publishedLandingPages = await getPublishedLandingPages();
   const translatedPosts = new Map();
   for (const { locale, articles: localizedArticles } of publishedByLocale) {
     for (const article of localizedArticles) {
@@ -98,6 +100,19 @@ export default async function sitemap() {
       },
     },
   }));
+  const landingPageEntries = publishedLandingPages.map((page) => ({
+    url: `${siteUrl}/fr/lp/${page.slug}`,
+    lastModified: page.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    images: page.photos.map((photo) => `${siteUrl}${photo.src}`),
+    alternates: {
+      languages: {
+        fr: `${siteUrl}/fr/lp/${page.slug}`,
+        "x-default": `${siteUrl}/fr/lp/${page.slug}`,
+      },
+    },
+  }));
 
-  return [...staticEntries, ...postEntries, ...nationalEntries, ...localEntries];
+  return [...staticEntries, ...postEntries, ...nationalEntries, ...localEntries, ...landingPageEntries];
 }

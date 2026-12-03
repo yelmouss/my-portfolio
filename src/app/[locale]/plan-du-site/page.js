@@ -8,6 +8,7 @@ import { Link as IntlLink } from "@/i18n/navigation";
 import { articles } from "@/app/[locale]/blog/articles";
 import { getPublishedArticles } from "@/lib/blog-posts";
 import { localCities, nationalKeywordPages } from "@/lib/local-seo-pages";
+import { getPublishedLandingPages } from "@/lib/generated-landing-pages";
 import { servicePages, serviceSlugs } from "@/lib/service-pages";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -21,6 +22,7 @@ const copy = {
     articles: "Articles",
     local: "Développement web par ville",
     national: "Services au Maroc",
+    landingPages: "Pages locales",
     legal: "Informations légales",
     home: "Accueil",
     about: "À propos",
@@ -39,6 +41,7 @@ const copy = {
     articles: "Articles",
     local: "Web development by city (French)",
     national: "Services in Morocco (French)",
+    landingPages: "Local landing pages (French)",
     legal: "Legal information",
     home: "Home",
     about: "About",
@@ -57,6 +60,7 @@ const copy = {
     articles: "المقالات",
     local: "تطوير الويب حسب المدينة (بالفرنسية)",
     national: "الخدمات في المغرب (بالفرنسية)",
+    landingPages: "الصفحات المحلية (بالفرنسية)",
     legal: "معلومات قانونية",
     home: "الرئيسية",
     about: "من نحن",
@@ -97,6 +101,7 @@ export default async function SiteMapPage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const publishedArticles = await getPublishedArticles(locale);
+  const publishedLandingPages = locale === "fr" ? await getPublishedLandingPages() : [];
   const text = copy[locale] || copy.fr;
   const staticArticleSlugs = new Set(articles.map(({ slug }) => slug));
   const articleLinks = [
@@ -161,6 +166,15 @@ export default async function SiteMapPage({ params }) {
                 label: page.keyword,
               }))} />
             </Box>
+            {publishedLandingPages.length > 0 && (
+              <Box component="section">
+                <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.landingPages}</Typography>
+                <PageLinks items={publishedLandingPages.map((page) => ({
+                  href: `/lp/${page.slug}`,
+                  label: page.title,
+                }))} />
+              </Box>
+            )}
           </>
         )}
         <Box component="section">
