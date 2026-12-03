@@ -7,6 +7,7 @@ import DeleteOutlineRounded from "@mui/icons-material/DeleteOutlineRounded";
 import ImageOutlined from "@mui/icons-material/ImageOutlined";
 import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 import SaveRounded from "@mui/icons-material/SaveRounded";
+import StopRounded from "@mui/icons-material/StopRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -19,6 +20,8 @@ import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+
+import { landingPageModels } from "@/lib/openrouter-models";
 
 function updateParagraphs(value) {
   return value.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
@@ -35,7 +38,9 @@ export default function LandingPageManager() {
   const [progressPercent, setProgressPercent] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const editorRef = useRef(null);
+  const abortControllerRef = useRef(null);
 
   const scrollToEditorOnMobile = () => {
     if (typeof window === "undefined" || window.innerWidth >= 1200) return;
@@ -64,6 +69,7 @@ export default function LandingPageManager() {
       });
     return () => {
       active = false;
+      abortControllerRef.current?.abort();
     };
   }, []);
 
@@ -72,79 +78,175 @@ export default function LandingPageManager() {
     setNotice("");
   };
 
+  const readSingleModelAttempt = async ({ model, index, total, signal }) => {
+    const basePercent = Math.round((index / total) * 90);
+    setProgressPercent(Math.max(2, basePercent));
+    setProgressMessage(`Modèle ${index + 1}/${total} : ${model}…`);
+
+    const response = await fetch("/api/admin/landing-pages/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ keyword, location, model }),
+      signal,
+    });
+    if (!response.ok) {
+      const result = await response.json().catch(() => ({}));
+      const error = new Error(
+        response.status === 504
+          ? `Temps dépassé sur ${model} (504).`
+          : result.error || `Erreur serveur (${response.status}) sur ${model}.`,
+      );
+      error.retryable = response.status >= 500 && response.status !== 503;
+      error.status = response.status;
+      throw error;
+    }
+
+    if (!response.headers.get("content-type")?.includes("application/x-ndjson")) {
+      const error = new Error("Le serveur n’a pas démarré le flux de progression.");
+      error.retryable = true;
+      throw error;
+    }
+    const reader = response.body?.getReader();
+    if (!reader) {
+      const error = new Error("Le navigateur ne peut pas lire la progression de la génération.");
+      error.retryable = false;
+      throw error;
+    }
+
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let result = null;
+    let streamError = null;
+    const handleLine = (line) => {
+      if (!line.trim()) return;
+      let event;
+      try {
+        event = JSON.parse(line);
+      } catch {
+        streamError = new Error("Le serveur a envoyé une progression invalide.");
+        streamError.retryable = true;
+        return;
+      }
+      if (event.type === "progress") {
+        const stepSpan = 90 / total;
+        const pct = Math.min(98, Math.round(basePercent + (event.percent / 100) * stepSpan));
+        setProgressPercent(Math.max(2, pct));
+        setProgressMessage(`Modèle ${index + 1}/${total} (${model}) · ${event.message}`);
+      } else if (event.type === "error") {
+        streamError = new Error(event.error || `Échec sur ${model}.`);
+        streamError.retryable = event.retryable !== false;
+        streamError.status = event.errorStatus;
+      } else if (event.type === "result") {
+        result = event;
+        setProgressPercent(100);
+        setProgressMessage(event.message);
+      }
+    };
+
+    while (true) {
+      const { value, done } = await reader.read();
+      buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+      const lines = buffer.split("\n");
+      buffer = lines.pop() || "";
+      lines.forEach(handleLine);
+      if (done) break;
+    }
+    handleLine(buffer);
+    if (streamError) throw streamError;
+    if (!result) {
+      const error = new Error(`Flux terminé sans brouillon sur ${model}.`);
+      error.retryable = true;
+      throw error;
+    }
+    return result;
+  };
+
   const generatePage = async (event) => {
     event.preventDefault();
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setBusy(true);
+    setGenerating(true);
     setError("");
     setNotice("");
     setModelsUsed([]);
     setProgressPercent(1);
-    setProgressMessage("Démarrage de la génération…");
+    setProgressMessage("Récupération des modèles OpenRouter disponibles…");
     try {
-      const response = await fetch("/api/admin/landing-pages/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ keyword, location }),
+      let candidateModels = landingPageModels;
+      const modelsResponse = await fetch("/api/admin/landing-pages/models", {
+        cache: "no-store",
+        signal: controller.signal,
       });
-      if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
-        const message = response.status === 504
-          ? "La génération a dépassé la limite de temps Vercel (504). Relancez-la."
-          : result.error || "Impossible de générer la LP.";
-        throw new Error(message);
+      if (modelsResponse.ok) {
+        const modelsData = await modelsResponse.json().catch(() => null);
+        if (Array.isArray(modelsData?.models) && modelsData.models.length > 0) {
+          candidateModels = modelsData.models;
+        }
+      } else if (modelsResponse.status === 401 || modelsResponse.status === 503) {
+        const result = await modelsResponse.json().catch(() => ({}));
+        throw new Error(result.error || "Impossible de lister les modèles OpenRouter.");
       }
 
-      if (!response.headers.get("content-type")?.includes("application/x-ndjson")) {
-        throw new Error("Le serveur n’a pas démarré le flux de progression.");
-      }
-      const reader = response.body?.getReader();
-      if (!reader) throw new Error("Le navigateur ne peut pas lire la progression de la génération.");
+      let lastError = null;
+      let skipPaid = false;
+      let attempts = 0;
 
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let result = null;
-      let streamError = null;
-      const handleLine = (line) => {
-        if (!line.trim()) return;
-        let event;
+      for (let index = 0; index < candidateModels.length; index += 1) {
+        if (controller.signal.aborted) break;
+        const model = candidateModels[index];
+        const isFree = model === "openrouter/free" || model.endsWith(":free");
+        if (skipPaid && !isFree) continue;
+
+        attempts += 1;
         try {
-          event = JSON.parse(line);
-        } catch {
-          streamError = new Error("Le serveur a envoyé une progression invalide.");
+          const result = await readSingleModelAttempt({
+            model,
+            index,
+            total: candidateModels.length,
+            signal: controller.signal,
+          });
+          setPage(result.page);
+          setModelsUsed(result.usedModels || [model]);
+          setNotice(
+            `Brouillon généré (${attempts} modèle${attempts > 1 ? "s" : ""} testé${attempts > 1 ? "s" : ""}) : relisez et modifiez le contenu avant publication.`,
+          );
+          scrollToEditorOnMobile();
           return;
+        } catch (attemptError) {
+          if (controller.signal.aborted || attemptError.name === "AbortError") break;
+          lastError = attemptError;
+          if (attemptError.retryable === false) {
+            throw attemptError;
+          }
+          if (attemptError.status === 402 && !isFree) {
+            skipPaid = true;
+          }
         }
-        if (event.type === "progress") {
-          setProgressPercent(event.percent);
-          setProgressMessage(event.message);
-        } else if (event.type === "error") {
-          streamError = new Error(event.error || "Impossible de générer la LP.");
-        } else if (event.type === "result") {
-          result = event;
-          setProgressPercent(event.percent);
-          setProgressMessage(event.message);
-        }
-      };
-
-      while (true) {
-        const { value, done } = await reader.read();
-        buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() || "";
-        lines.forEach(handleLine);
-        if (done) break;
       }
-      handleLine(buffer);
-      if (streamError) throw streamError;
-      if (!result) throw new Error("Le flux s’est terminé sans retourner de brouillon.");
 
-      setPage(result.page);
-      setModelsUsed(result.usedModels || []);
-      setNotice("Brouillon généré : relisez et modifiez le contenu avant publication.");
-      scrollToEditorOnMobile();
+      if (controller.signal.aborted) {
+        setProgressMessage("Génération arrêtée.");
+        return;
+      }
+
+      throw new Error(
+        `Aucun modèle OpenRouter n’a pu générer un brouillon valide (${attempts} modèle${attempts > 1 ? "s" : ""} testé${attempts > 1 ? "s" : ""}).${lastError?.message ? ` Dernière erreur : ${lastError.message}` : ""}`,
+      );
     } catch (generateError) {
-      setError(generateError.message);
-      setProgressMessage("Génération interrompue.");
+      if (generateError.name === "AbortError" || controller.signal.aborted) {
+        setProgressMessage("Génération arrêtée.");
+      } else {
+        setError(generateError.message);
+        setProgressMessage("Génération interrompue.");
+      }
     } finally {
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
+      setGenerating(false);
       setBusy(false);
     }
   };
@@ -257,7 +359,7 @@ export default function LandingPageManager() {
                 Générer une page
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Les cinq modèles sont appelés successivement : chacun retravaille le texte du précédent.
+                Les modèles OpenRouter gratuits actifs puis de secours sont testés un par un jusqu’à obtenir un brouillon valide, sans blocage de durée sur Vercel.
               </Typography>
               <Box component="form" onSubmit={generatePage}>
                 <Stack spacing={2}>
@@ -277,15 +379,29 @@ export default function LandingPageManager() {
                     required
                     inputProps={{ maxLength: 100 }}
                   />
-                  <Button
-                    type="submit"
-                    fullWidth
-                    disabled={busy}
-                    variant="contained"
-                    startIcon={<AutoAwesomeRounded />}
-                  >
-                    {busy ? "Génération en cours…" : "Générer le brouillon"}
-                  </Button>
+                  <Stack direction="row" spacing={1}>
+                    <Button
+                      type="submit"
+                      fullWidth
+                      disabled={busy}
+                      variant="contained"
+                      startIcon={<AutoAwesomeRounded />}
+                    >
+                      {busy ? "Génération en cours…" : "Générer le brouillon"}
+                    </Button>
+                    {generating && (
+                      <Button
+                        type="button"
+                        color="error"
+                        variant="outlined"
+                        startIcon={<StopRounded />}
+                        onClick={() => abortControllerRef.current?.abort()}
+                        sx={{ flexShrink: 0 }}
+                      >
+                        Arrêter
+                      </Button>
+                    )}
+                  </Stack>
                   {(busy || progressPercent > 0) && (
                     <Stack spacing={0.75} role="status" aria-live="polite">
                       <Typography variant="caption" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>

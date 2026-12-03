@@ -88,13 +88,21 @@ export async function POST(request) {
   }
   const keyword = typeof input?.keyword === "string" ? input.keyword.trim() : "";
   const location = typeof input?.location === "string" ? input.location.trim() : "";
+  const requestedModel = typeof input?.model === "string" ? input.model.trim() : "";
   if (keyword.length < 2 || keyword.length > 120 || location.length < 2 || location.length > 100) {
     return json({ error: "Renseignez un mot-clé et une localité valides." }, 400);
   }
+  if (requestedModel.length > 160) {
+    return json({ error: "Nom de modèle invalide." }, 400);
+  }
 
-  const deadline = Date.now() + 45000;
+  const deadline = Date.now() + 52000;
   return progressResponse(async (send) => {
-    send({ type: "progress", percent: 2, message: "Connexion et préparation des pages…" });
+    send({
+      type: "progress",
+      percent: 2,
+      message: requestedModel ? `Préparation (${requestedModel})…` : "Connexion et préparation des pages…",
+    });
     try {
       await connectToDatabase();
       const existingPages = await GeneratedLandingPage.find({})
@@ -125,16 +133,19 @@ export async function POST(request) {
         location,
         existingTopics,
         deadline,
-        onProgress: ({ index, total, model, status }) => {
-          const completed = status === "running" ? index - 1 : index;
+        model: requestedModel || undefined,
+        onProgress: ({ index, total, model, status, chars }) => {
+          const completed = status === "running" || status === "streaming" ? index - 1 : index;
           const percent = 5 + Math.round((completed / total) * 80);
           const message = status === "running"
             ? `Modèle ${index}/${total} : ${model}`
-            : status === "limited"
-              ? "Temps disponible écoulé ; génération interrompue."
-              : status === "success"
-                ? `Modèle ${index}/${total} terminé.`
-                : `Modèle ${index}/${total} indisponible, passage au suivant.`;
+            : status === "streaming"
+              ? `Rédaction en cours (${chars} car.)…`
+              : status === "limited"
+                ? "Temps disponible écoulé sur cet appel."
+                : status === "success"
+                  ? `Modèle ${index}/${total} terminé.`
+                  : `Modèle ${index}/${total} indisponible, passage au suivant.`;
           send({ type: "progress", percent, message });
         },
       });
@@ -155,7 +166,11 @@ export async function POST(request) {
         slug: "brouillon",
       });
       if (validated.error) {
-        send({ type: "error", error: `Le contenu généré doit être corrigé : ${validated.error}` });
+        send({
+          type: "error",
+          retryable: true,
+          error: `Le contenu généré doit être corrigé : ${validated.error}`,
+        });
         return;
       }
 
@@ -165,7 +180,8 @@ export async function POST(request) {
       if (similarPage) {
         send({
           type: "error",
-          error: "Le contenu ressemble trop à une autre LP. Relancez la génération pour obtenir un texte plus distinct.",
+          retryable: true,
+          error: "Le contenu ressemble trop à une autre LP.",
         });
         return;
       }
@@ -191,14 +207,23 @@ export async function POST(request) {
         failedModels,
       });
     } catch (error) {
-      console.error("Unable to generate a landing page.", { error: error.message });
-      const message = [
-        "Aucun modèle OpenRouter",
-        "Le temps disponible",
-      ].some((prefix) => error.message.startsWith(prefix))
-        ? error.message
-        : "Impossible de préparer la génération de la page.";
-      send({ type: "error", error: message });
+      console.error("Unable to generate a landing page.", { error: error.message, status: error?.status });
+      const rawMessage = error instanceof Error ? error.message : "";
+      const isConfigError = rawMessage.startsWith("OPENROUTER_API_KEY");
+      const message =
+        isConfigError ||
+        rawMessage.startsWith("Aucun modèle OpenRouter") ||
+        rawMessage.startsWith("Le temps disponible") ||
+        rawMessage.startsWith("OpenRouter") ||
+        rawMessage.startsWith("Le modèle")
+          ? rawMessage
+          : "Impossible de préparer la génération de la page.";
+      send({
+        type: "error",
+        retryable: !isConfigError,
+        errorStatus: error?.status || null,
+        error: message,
+      });
     }
   });
 }

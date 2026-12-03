@@ -1,4 +1,4 @@
-import { landingPageModels } from "@/lib/openrouter-models";
+import { getCandidateLandingPageModels, landingPageModels } from "@/lib/openrouter-models";
 import {
   INTERNAL_PILLAR_LINKS,
   VERIFIED_DOC_RESOURCES,
@@ -20,12 +20,24 @@ Règles éditoriales strictes :
 
 Retourne uniquement un objet JSON valide avec : title, description, heading, intro, highlights (tableau de 4 chaînes), sections (tableau de 4 à 5 objets { title, paragraphs }), faqs (tableau de 5 à 6 objets { question, answer }), resources (tableau de 3 à 5 objets { title, url, description }).`;
 
+function clampAtWord(value, maxLength) {
+  const trimmed = typeof value === "string" ? value.trim() : "";
+  if (trimmed.length <= maxLength) return trimmed;
+  const slice = trimmed.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(" ");
+  return (lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice).trim();
+}
+
 function parseJsonContent(value) {
-  const content = typeof value === "string"
+  const raw = typeof value === "string"
     ? value
     : Array.isArray(value)
       ? value.map((part) => part.text || "").join("")
       : "";
+  const content = raw
+    .replace(/```json\s*/gi, "")
+    .replace(/```\s*/g, "")
+    .trim();
   const start = content.indexOf("{");
   const end = content.lastIndexOf("}");
   if (start < 0 || end <= start) throw new Error("Le modèle n’a pas retourné de contenu JSON.");
@@ -48,8 +60,8 @@ function validateGeneratedCopy(value, keyword) {
   const rawHighlights = Array.isArray(value.highlights)
     ? value.highlights
         .filter((item) => typeof item === "string")
-        .map((item) => item.trim())
-        .filter((item) => item.length >= 8 && item.length <= 240)
+        .map((item) => clampAtWord(item, 240))
+        .filter((item) => item.length >= 8)
         .slice(0, 6)
     : [];
 
@@ -57,10 +69,10 @@ function validateGeneratedCopy(value, keyword) {
     ? value.resources
         .filter((item) => item && typeof item.title === "string" && isValidHttpsUrl(item.url))
         .map((item) => ({
-          title: item.title.trim().slice(0, 180),
+          title: clampAtWord(item.title, 180),
           url: item.url.trim(),
           description:
-            typeof item.description === "string" ? item.description.trim().slice(0, 320) : "",
+            typeof item.description === "string" ? clampAtWord(item.description, 320) : "",
         }))
         .filter((item) => item.title.length >= 4)
         .slice(0, 6)
@@ -79,56 +91,107 @@ function validateGeneratedCopy(value, keyword) {
   }
 
   const copy = {
-    title: value.title.trim(),
-    description: value.description.trim(),
-    heading: value.heading.trim(),
-    intro: value.intro.trim(),
+    title: clampAtWord(value.title, 180),
+    description: clampAtWord(value.description, 320),
+    heading: clampAtWord(value.heading, 180),
+    intro: clampAtWord(value.intro, 1200),
     highlights: rawHighlights,
-    sections: value.sections.map(({ title, paragraphs }) => ({
-      title: typeof title === "string" ? title.trim() : "",
-      paragraphs: Array.isArray(paragraphs)
-        ? paragraphs.map((paragraph) => (typeof paragraph === "string" ? paragraph.trim() : ""))
-        : [],
-    })),
-    faqs: value.faqs.map(({ question, answer }) => ({
-      question: typeof question === "string" ? question.trim() : "",
-      answer: typeof answer === "string" ? answer.trim() : "",
-    })),
+    sections: value.sections
+      .slice(0, 6)
+      .map(({ title, paragraphs }) => ({
+        title: clampAtWord(title, 180),
+        paragraphs: Array.isArray(paragraphs)
+          ? paragraphs
+              .filter((paragraph) => typeof paragraph === "string")
+              .map((paragraph) => clampAtWord(paragraph, 2000))
+              .filter((paragraph) => paragraph.length >= 30)
+              .slice(0, 4)
+          : [],
+      }))
+      .filter((section) => section.title.length >= 4 && section.paragraphs.length >= 1),
+    faqs: value.faqs
+      .slice(0, 8)
+      .map(({ question, answer }) => ({
+        question: clampAtWord(question, 240),
+        answer: clampAtWord(answer, 1200),
+      }))
+      .filter((faq) => faq.question.length >= 8 && faq.answer.length >= 20),
     resources,
   };
   if (
     copy.title.length < 10 ||
-    copy.title.length > 180 ||
     copy.description.length < 40 ||
-    copy.description.length > 320 ||
     copy.heading.length < 8 ||
-    copy.heading.length > 180 ||
     copy.intro.length < 60 ||
-    copy.intro.length > 1200 ||
     copy.sections.length < 2 ||
-    copy.sections.length > 6 ||
-    copy.faqs.length < 3 ||
-    copy.faqs.length > 8 ||
-    copy.sections.some((section) =>
-      section.title.length < 4 ||
-      section.title.length > 180 ||
-      section.paragraphs.length < 1 ||
-      section.paragraphs.length > 4 ||
-      section.paragraphs.some((paragraph) => paragraph.length < 30 || paragraph.length > 2000),
-    ) ||
-    copy.faqs.some((faq) =>
-      faq.question.length < 8 ||
-      faq.question.length > 240 ||
-      faq.answer.length < 20 ||
-      faq.answer.length > 1200,
-    )
+    copy.faqs.length < 3
   ) {
     throw new Error("Le modèle a retourné un contenu hors des limites attendues.");
   }
   return copy;
 }
 
-async function requestModel(model, messages, apiKey, timeoutMs, keyword) {
+async function readOpenRouterStream(response, onChunk) {
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("OpenRouter n’a retourné aucun flux de réponse.");
+
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let content = "";
+  let resolvedModel = null;
+  let lastProgressAt = 0;
+
+  const processLine = (line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith(":")) {
+      const now = Date.now();
+      if (now - lastProgressAt >= 1500) {
+        lastProgressAt = now;
+        onChunk?.(content.length);
+      }
+      return;
+    }
+    if (!trimmed.startsWith("data:")) return;
+    const data = trimmed.slice(5).trim();
+    if (!data || data === "[DONE]") return;
+
+    let payload;
+    try {
+      payload = JSON.parse(data);
+    } catch {
+      return;
+    }
+    if (payload.error) {
+      const error = new Error(payload.error.message || "Erreur OpenRouter pendant la génération.");
+      error.status = payload.error.code;
+      throw error;
+    }
+    if (payload.model) resolvedModel = payload.model;
+    const delta = payload.choices?.[0]?.delta;
+    if (typeof delta?.content === "string") {
+      content += delta.content;
+    }
+    const now = Date.now();
+    if (now - lastProgressAt >= 1200) {
+      lastProgressAt = now;
+      onChunk?.(content.length);
+    }
+  };
+
+  while (true) {
+    const { value, done } = await reader.read();
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() || "";
+    lines.forEach(processLine);
+    if (done) break;
+  }
+  if (buffer.trim()) processLine(buffer);
+
+  return { content, resolvedModel };
+}
+
+async function requestModel(model, messages, apiKey, timeoutMs, keyword, onChunk) {
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -142,18 +205,37 @@ async function requestModel(model, messages, apiKey, timeoutMs, keyword) {
       messages,
       temperature: 0.7,
       max_tokens: 3200,
+      stream: true,
     }),
     signal: AbortSignal.timeout(timeoutMs),
   });
-  const result = await response.json().catch(() => null);
+
   if (!response.ok) {
-    throw new Error(`OpenRouter a répondu avec le statut ${response.status}.`);
+    const errorPayload = await response.json().catch(() => null);
+    const detail = errorPayload?.error?.message ? ` (${errorPayload.error.message})` : "";
+    const error = new Error(`OpenRouter a répondu avec le statut ${response.status}${detail}.`);
+    error.status = response.status;
+    throw error;
   }
-  const content = result?.choices?.[0]?.message?.content;
+
+  const contentType = response.headers.get("content-type") || "";
+  let content = "";
+  let resolvedModel = model;
+
+  if (contentType.includes("text/event-stream")) {
+    const streamed = await readOpenRouterStream(response, onChunk);
+    content = streamed.content;
+    if (streamed.resolvedModel) resolvedModel = streamed.resolvedModel;
+  } else {
+    const result = await response.json().catch(() => null);
+    content = result?.choices?.[0]?.message?.content || "";
+    if (result?.model) resolvedModel = result.model;
+  }
+
   if (!content) throw new Error("OpenRouter n’a retourné aucun texte.");
   return {
     copy: validateGeneratedCopy(parseJsonContent(content), keyword),
-    model: result.model || model,
+    model: resolvedModel,
   };
 }
 
@@ -162,13 +244,18 @@ export async function generateLandingPageCopy({
   location,
   existingTopics,
   deadline,
+  model: requestedModel,
   onProgress,
 }) {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY n’est pas configurée.");
 
-  if (landingPageModels.length === 0) {
-    throw new Error("Aucun modèle OpenRouter n’est configuré dans landingPageModels.");
+  const candidateModels = requestedModel
+    ? [requestedModel]
+    : await getCandidateLandingPageModels(apiKey).catch(() => landingPageModels);
+
+  if (candidateModels.length === 0) {
+    throw new Error("Aucun modèle OpenRouter n’est configuré.");
   }
 
   const usedModels = [];
@@ -191,15 +278,16 @@ export async function generateLandingPageCopy({
     `Rédige des conseils concrets, utiles et différenciés pour ce service à ${location}, sans faits inventés.`,
   ].join("\n");
 
-  for (let index = 0; index < landingPageModels.length; index += 1) {
-    const model = landingPageModels[index];
+  let lastError = null;
+  for (let index = 0; index < candidateModels.length; index += 1) {
+    const model = candidateModels[index];
     const modelRemaining = deadline - Date.now();
     if (modelRemaining < 1000) {
-      onProgress?.({ index, total: landingPageModels.length, model: null, status: "limited" });
+      onProgress?.({ index, total: candidateModels.length, model: null, status: "limited" });
       break;
     }
 
-    onProgress?.({ index: index + 1, total: landingPageModels.length, model, status: "running" });
+    onProgress?.({ index: index + 1, total: candidateModels.length, model, status: "running" });
     try {
       const { copy, model: usedModel } = await requestModel(
         model,
@@ -208,21 +296,43 @@ export async function generateLandingPageCopy({
           { role: "user", content: userPrompt },
         ],
         apiKey,
-        Math.min(25000, modelRemaining),
+        Math.min(50000, modelRemaining),
         keyword,
+        (chars) => {
+          onProgress?.({
+            index: index + 1,
+            total: candidateModels.length,
+            model,
+            status: "streaming",
+            chars,
+          });
+        },
       );
       usedModels.push(usedModel);
-      onProgress?.({ index: index + 1, total: landingPageModels.length, model: usedModel, status: "success" });
+      onProgress?.({ index: index + 1, total: candidateModels.length, model: usedModel, status: "success" });
       return { copy, usedModels, failedModels };
     } catch (error) {
+      lastError = error;
       failedModels.push(model);
       console.error("OpenRouter landing page model failed.", {
         model,
+        status: error?.status,
         error: error instanceof Error ? error.message : String(error),
       });
-      onProgress?.({ index: index + 1, total: landingPageModels.length, model, status: "failed" });
+      onProgress?.({
+        index: index + 1,
+        total: candidateModels.length,
+        model,
+        status: "failed",
+        errorStatus: error?.status,
+        errorMessage: error instanceof Error ? error.message : String(error),
+      });
     }
   }
 
-  throw new Error("Aucun modèle OpenRouter n’a pu générer un brouillon valide.");
+  const finalError = new Error(
+    lastError?.message || "Aucun modèle OpenRouter n’a pu générer un brouillon valide.",
+  );
+  finalError.status = lastError?.status;
+  throw finalError;
 }
