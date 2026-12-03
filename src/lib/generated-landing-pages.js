@@ -1,3 +1,6 @@
+import { revalidatePath } from "next/cache";
+
+import { routing } from "@/i18n/routing";
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 
@@ -119,11 +122,21 @@ function serializePage(page) {
   return { ...page, _id: String(page._id) };
 }
 
+export function revalidateLandingPageRoutes(slug) {
+  for (const locale of routing.locales) {
+    revalidatePath(`/${locale}/plan-du-site`);
+  }
+  revalidatePath("/sitemap.xml");
+  if (slug) {
+    revalidatePath(`/fr/lp/${slug}`);
+  }
+}
+
 export async function getPublishedLandingPages() {
   if (!process.env.MONGODB_URI) return [];
   await connectToDatabase();
   const pages = await GeneratedLandingPage.find({ locale: "fr", status: "published" })
-    .sort({ publishedAt: -1 })
+    .sort({ publishedAt: -1, updatedAt: -1 })
     .lean();
   return pages.map(serializePage);
 }

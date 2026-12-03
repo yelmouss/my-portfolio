@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getAdminSession } from "@/lib/require-admin";
-import { validateLandingPageInput } from "@/lib/generated-landing-pages";
+import { revalidateLandingPageRoutes, validateLandingPageInput } from "@/lib/generated-landing-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +46,7 @@ export async function PATCH(request, { params }) {
       { $set: { ...input.page, publishedAt } },
       { new: true, runValidators: true },
     ).lean();
+    revalidateLandingPageRoutes(page.slug);
     return json({ page: { ...page, _id: String(page._id) } });
   } catch (error) {
     console.error("Unable to update landing page.", error);
@@ -62,5 +63,6 @@ export async function DELETE(_request, { params }) {
   await connectToDatabase();
   const page = await GeneratedLandingPage.findByIdAndDelete(id);
   if (!page) return json({ error: "Landing page not found." }, 404);
+  revalidateLandingPageRoutes(page.slug);
   return json({ deleted: true });
 }

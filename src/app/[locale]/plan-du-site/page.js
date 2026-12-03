@@ -12,6 +12,8 @@ import { getPublishedLandingPages } from "@/lib/generated-landing-pages";
 import { servicePages, serviceSlugs } from "@/lib/service-pages";
 import { buildPageMetadata } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 const copy = {
   fr: {
     title: "Plan du site",
@@ -75,9 +77,13 @@ const copy = {
 function PageLinks({ items }) {
   return (
     <Stack component="ul" spacing={1} sx={{ pl: 2.5, m: 0 }}>
-      {items.map(({ href, label }) => (
-        <Box component="li" key={href}>
-          <IntlLink href={href} style={{ color: "inherit", textDecoration: "underline" }}>
+      {items.map(({ href, label, locale }) => (
+        <Box component="li" key={`${locale || "current"}-${href}`}>
+          <IntlLink
+            href={href}
+            locale={locale}
+            style={{ color: "inherit", textDecoration: "underline" }}
+          >
             {label}
           </IntlLink>
         </Box>
@@ -101,7 +107,7 @@ export default async function SiteMapPage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const publishedArticles = await getPublishedArticles(locale);
-  const publishedLandingPages = locale === "fr" ? await getPublishedLandingPages() : [];
+  const publishedLandingPages = await getPublishedLandingPages();
   const text = copy[locale] || copy.fr;
   const staticArticleSlugs = new Set(articles.map(({ slug }) => slug));
   const articleLinks = [
@@ -150,32 +156,31 @@ export default async function SiteMapPage({ params }) {
           <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.articles}</Typography>
           <PageLinks items={[{ href: "/blog", label: text.blog }, ...articleLinks]} />
         </Box>
-        {locale === "fr" && (
-          <>
-            <Box component="section">
-              <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.local}</Typography>
-              <PageLinks items={localCities.map((city) => ({
-                href: `/developpeur-web/${city.slug}`,
-                label: `Développeur web à ${city.name}`,
-              }))} />
-            </Box>
-            <Box component="section">
-              <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.national}</Typography>
-              <PageLinks items={nationalKeywordPages.map((page) => ({
-                href: `/services-maroc/${page.slug}`,
-                label: page.keyword,
-              }))} />
-            </Box>
-            {publishedLandingPages.length > 0 && (
-              <Box component="section">
-                <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.landingPages}</Typography>
-                <PageLinks items={publishedLandingPages.map((page) => ({
-                  href: `/lp/${page.slug}`,
-                  label: page.title,
-                }))} />
-              </Box>
-            )}
-          </>
+        <Box component="section">
+          <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.local}</Typography>
+          <PageLinks items={localCities.map((city) => ({
+            href: `/developpeur-web/${city.slug}`,
+            label: `Développeur web à ${city.name}`,
+            locale: "fr",
+          }))} />
+        </Box>
+        <Box component="section">
+          <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.national}</Typography>
+          <PageLinks items={nationalKeywordPages.map((page) => ({
+            href: `/services-maroc/${page.slug}`,
+            label: page.keyword,
+            locale: "fr",
+          }))} />
+        </Box>
+        {publishedLandingPages.length > 0 && (
+          <Box component="section">
+            <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.landingPages}</Typography>
+            <PageLinks items={publishedLandingPages.map((page) => ({
+              href: `/lp/${page.slug}`,
+              label: page.title,
+              locale: "fr",
+            }))} />
+          </Box>
         )}
         <Box component="section">
           <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.legal}</Typography>

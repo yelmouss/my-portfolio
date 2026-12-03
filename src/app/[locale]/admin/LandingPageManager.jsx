@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AddRounded from "@mui/icons-material/AddRounded";
+import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
 import DeleteOutlineRounded from "@mui/icons-material/DeleteOutlineRounded";
 import ImageOutlined from "@mui/icons-material/ImageOutlined";
+import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 import SaveRounded from "@mui/icons-material/SaveRounded";
-import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -13,6 +14,7 @@ import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -33,6 +35,14 @@ export default function LandingPageManager() {
   const [progressPercent, setProgressPercent] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const editorRef = useRef(null);
+
+  const scrollToEditorOnMobile = () => {
+    if (typeof window === "undefined" || window.innerWidth >= 1200) return;
+    window.requestAnimationFrame(() => {
+      editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   async function loadPages() {
     const response = await fetch("/api/admin/landing-pages", { cache: "no-store" });
@@ -130,6 +140,7 @@ export default function LandingPageManager() {
       setPage(result.page);
       setModelsUsed(result.usedModels || []);
       setNotice("Brouillon généré : relisez et modifiez le contenu avant publication.");
+      scrollToEditorOnMobile();
     } catch (generateError) {
       setError(generateError.message);
       setProgressMessage("Génération interrompue.");
@@ -185,19 +196,31 @@ export default function LandingPageManager() {
   const pageStatus = page?._id ? page.status : "draft";
 
   return (
-    <Container maxWidth="xl" sx={{ py: { xs: 3, md: 6 } }}>
-      <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" gap={2} sx={{ mb: 4 }}>
-        <Box>
-          <Typography component="h1" variant="h3" fontWeight={800}>
+    <Container maxWidth="xl" sx={{ py: { xs: 2.5, md: 6 }, px: { xs: 1.5, sm: 3 } }}>
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        justifyContent="space-between"
+        alignItems={{ xs: "stretch", sm: "flex-start" }}
+        gap={2}
+        sx={{ mb: { xs: 3, md: 4 } }}
+      >
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            component="h1"
+            variant="h3"
+            fontWeight={800}
+            sx={{ fontSize: { xs: "1.75rem", sm: "2.25rem", md: "3rem" }, lineHeight: 1.15 }}
+          >
             Pages locales (LP)
           </Typography>
-          <Typography color="text.secondary">
+          <Typography color="text.secondary" variant="body2" sx={{ mt: 0.5, fontSize: { sm: "1rem" } }}>
             Générez un brouillon avec les modèles configurés OpenRouter, relisez-le, puis publiez-le quand il est prêt.
           </Typography>
         </Box>
         <Button
           startIcon={<AddRounded />}
           variant="outlined"
+          sx={{ alignSelf: { xs: "stretch", sm: "flex-start" }, flexShrink: 0, whiteSpace: "nowrap" }}
           onClick={() => {
             setPage(null);
             setError("");
@@ -211,18 +234,25 @@ export default function LandingPageManager() {
         </Button>
       </Stack>
 
-      {error && <Typography role="alert" color="error" sx={{ mb: 2 }}>{error}</Typography>}
-      {notice && <Typography role="status" color="success.main" sx={{ mb: 2 }}>{notice}</Typography>}
+      {error && <Typography role="alert" color="error" sx={{ mb: 2, overflowWrap: "anywhere" }}>{error}</Typography>}
+      {notice && <Typography role="status" color="success.main" sx={{ mb: 2, overflowWrap: "anywhere" }}>{notice}</Typography>}
       {modelsUsed.length > 0 && (
-        <Typography color="text.secondary" variant="body2" sx={{ mb: 2 }}>
+        <Typography color="text.secondary" variant="body2" sx={{ mb: 2, overflowWrap: "anywhere" }}>
           Modèle utilisé : {modelsUsed.join(", ")}
         </Typography>
       )}
 
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "320px minmax(0, 1fr)" }, gap: 3 }}>
-        <Stack spacing={3} sx={{ alignSelf: "start" }}>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", lg: "340px minmax(0, 1fr)" },
+          gap: { xs: 2.5, md: 3 },
+          alignItems: "start",
+        }}
+      >
+        <Stack spacing={{ xs: 2.5, md: 3 }} sx={{ alignSelf: "start", minWidth: 0 }}>
           <Card variant="outlined">
-            <CardContent>
+            <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
               <Typography variant="h6" fontWeight={800} sx={{ mb: 1 }}>
                 Générer une page
               </Typography>
@@ -232,6 +262,7 @@ export default function LandingPageManager() {
               <Box component="form" onSubmit={generatePage}>
                 <Stack spacing={2}>
                   <TextField
+                    fullWidth
                     label="Mot-clé ou service"
                     value={keyword}
                     onChange={(event) => setKeyword(event.target.value)}
@@ -239,6 +270,7 @@ export default function LandingPageManager() {
                     inputProps={{ maxLength: 120 }}
                   />
                   <TextField
+                    fullWidth
                     label="Localité"
                     value={location}
                     onChange={(event) => setLocation(event.target.value)}
@@ -247,6 +279,7 @@ export default function LandingPageManager() {
                   />
                   <Button
                     type="submit"
+                    fullWidth
                     disabled={busy}
                     variant="contained"
                     startIcon={<AutoAwesomeRounded />}
@@ -255,7 +288,7 @@ export default function LandingPageManager() {
                   </Button>
                   {(busy || progressPercent > 0) && (
                     <Stack spacing={0.75} role="status" aria-live="polite">
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
                         {progressPercent}% · {progressMessage}
                       </Typography>
                       <LinearProgress variant="determinate" value={progressPercent} />
@@ -267,75 +300,122 @@ export default function LandingPageManager() {
           </Card>
 
           <Card variant="outlined">
-            <CardContent>
-              <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>LP enregistrées</Typography>
+            <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+              <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>
+                LP enregistrées ({pages.length})
+              </Typography>
               {pages.length === 0 && (
                 <Typography variant="body2" color="text.secondary">Aucune LP enregistrée.</Typography>
               )}
-              <Stack spacing={1}>
-                {pages.map((item) => (
-                  <Stack key={item._id} direction="row" alignItems="center" spacing={0.5}>
-                    <Button
-                      variant={page?._id === item._id ? "contained" : "outlined"}
-                      onClick={() => {
-                        setPage(item);
-                        setError("");
-                        setNotice("");
-                        setModelsUsed([]);
-                      }}
-                      sx={{ flex: 1, minWidth: 0, justifyContent: "space-between", textAlign: "left", textTransform: "none" }}
-                    >
-                      <Box sx={{ minWidth: 0 }}>
-                        <Typography noWrap variant="body2">{item.title}</Typography>
-                        <Typography variant="caption" color="text.secondary">
-                          {item.location} · {item.status === "published" ? "Publiée" : "Brouillon"}
-                        </Typography>
-                      </Box>
-                      <Chip size="small" label={item.status === "published" ? "En ligne" : "Brouillon"} />
-                    </Button>
-                    <Button
-                      aria-label={`Supprimer ${item.title}`}
-                      title="Supprimer la LP"
-                      color="error"
-                      disabled={busy}
-                      onClick={() => deletePage(item)}
-                      sx={{ minWidth: 40, px: 1 }}
-                    >
-                      <DeleteOutlineRounded />
-                    </Button>
-                  </Stack>
-                ))}
+              <Stack
+                spacing={1}
+                sx={{
+                  maxHeight: { xs: 280, lg: "none" },
+                  overflowY: { xs: "auto", lg: "visible" },
+                  pr: { xs: 0.5, lg: 0 },
+                }}
+              >
+                {pages.map((item) => {
+                  const selected = page?._id === item._id;
+                  return (
+                    <Stack key={item._id} direction="row" alignItems="center" spacing={0.75} sx={{ minWidth: 0 }}>
+                      <Button
+                        variant={selected ? "contained" : "outlined"}
+                        onClick={() => {
+                          setPage(item);
+                          setError("");
+                          setNotice("");
+                          setModelsUsed([]);
+                          scrollToEditorOnMobile();
+                        }}
+                        sx={{
+                          flex: 1,
+                          minWidth: 0,
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 1,
+                          py: 1,
+                          px: 1.5,
+                          textAlign: "left",
+                          textTransform: "none",
+                        }}
+                      >
+                        <Box sx={{ minWidth: 0, flex: 1 }}>
+                          <Typography noWrap variant="body2" fontWeight={600}>{item.title}</Typography>
+                          <Typography
+                            noWrap
+                            variant="caption"
+                            sx={{
+                              display: "block",
+                              color: selected ? "inherit" : "text.secondary",
+                              opacity: selected ? 0.85 : 1,
+                            }}
+                          >
+                            {item.location} · {item.status === "published" ? "Publiée" : "Brouillon"}
+                          </Typography>
+                        </Box>
+                        <Chip
+                          size="small"
+                          label={item.status === "published" ? "En ligne" : "Brouillon"}
+                          color={item.status === "published" ? "success" : "default"}
+                          variant={selected ? "filled" : "outlined"}
+                          sx={{ flexShrink: 0 }}
+                        />
+                      </Button>
+                      <IconButton
+                        aria-label={`Supprimer ${item.title}`}
+                        title="Supprimer la LP"
+                        color="error"
+                        disabled={busy}
+                        onClick={() => deletePage(item)}
+                        sx={{ flexShrink: 0 }}
+                      >
+                        <DeleteOutlineRounded />
+                      </IconButton>
+                    </Stack>
+                  );
+                })}
               </Stack>
             </CardContent>
           </Card>
         </Stack>
 
+        <Box ref={editorRef} sx={{ minWidth: 0, scrollMarginTop: 16 }}>
         {!page ? (
           <Card variant="outlined">
-            <CardContent sx={{ p: { xs: 3, md: 5 } }}>
+            <CardContent sx={{ p: { xs: 2.5, md: 5 } }}>
               <Typography color="text.secondary">
                 Renseignez un mot-clé et une localité pour générer une LP, ou sélectionnez une page enregistrée.
               </Typography>
             </CardContent>
           </Card>
         ) : (
-          <Box component="form" onSubmit={(event) => event.preventDefault()}>
-            <Card variant="outlined" sx={{ mb: 3 }}>
-              <CardContent>
+          <Box component="form" onSubmit={(event) => event.preventDefault()} sx={{ minWidth: 0 }}>
+            <Card variant="outlined" sx={{ mb: { xs: 2.5, md: 3 } }}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Stack spacing={2}>
-                  <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" gap={2}>
-                    <Box>
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    justifyContent="space-between"
+                    alignItems={{ xs: "flex-start", sm: "center" }}
+                    gap={1.5}
+                  >
+                    <Box sx={{ minWidth: 0 }}>
                       <Typography variant="h6" fontWeight={800}>Contenu et référencement</Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>
                         URL : /fr/lp/{page.slug}
                       </Typography>
                     </Box>
-                    <Chip label={pageStatus === "published" ? "Publiée" : "Brouillon"} color={pageStatus === "published" ? "success" : "default"} />
+                    <Chip
+                      label={pageStatus === "published" ? "Publiée" : "Brouillon"}
+                      color={pageStatus === "published" ? "success" : "default"}
+                      sx={{ flexShrink: 0 }}
+                    />
                   </Stack>
-                  <TextField label="Titre SEO" value={page.title} onChange={(event) => updatePage({ title: event.target.value })} required inputProps={{ maxLength: 180 }} />
-                  <TextField label="Description SEO" value={page.description} onChange={(event) => updatePage({ description: event.target.value })} required multiline minRows={2} inputProps={{ maxLength: 320 }} />
-                  <TextField label="Titre principal (H1)" value={page.heading} onChange={(event) => updatePage({ heading: event.target.value })} required inputProps={{ maxLength: 180 }} />
-                  <TextField label="Introduction" value={page.intro} onChange={(event) => updatePage({ intro: event.target.value })} required multiline minRows={3} inputProps={{ maxLength: 1200 }} />
+                  <TextField fullWidth label="Titre SEO" value={page.title} onChange={(event) => updatePage({ title: event.target.value })} required inputProps={{ maxLength: 180 }} />
+                  <TextField fullWidth label="Description SEO" value={page.description} onChange={(event) => updatePage({ description: event.target.value })} required multiline minRows={2} inputProps={{ maxLength: 320 }} />
+                  <TextField fullWidth label="Titre principal (H1)" value={page.heading} onChange={(event) => updatePage({ heading: event.target.value })} required inputProps={{ maxLength: 180 }} />
+                  <TextField fullWidth label="Introduction" value={page.intro} onChange={(event) => updatePage({ intro: event.target.value })} required multiline minRows={3} inputProps={{ maxLength: 1200 }} />
                 </Stack>
               </CardContent>
             </Card>
@@ -343,9 +423,10 @@ export default function LandingPageManager() {
             <Stack spacing={2}>
               {page.sections.map((section, index) => (
                 <Card key={`section-${index}`} variant="outlined">
-                  <CardContent>
+                  <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                     <Stack spacing={2}>
                       <TextField
+                        fullWidth
                         label={`Titre de la section ${index + 1}`}
                         value={section.title}
                         onChange={(event) => {
@@ -356,6 +437,7 @@ export default function LandingPageManager() {
                         required
                       />
                       <TextField
+                        fullWidth
                         label="Paragraphes (séparez-les par une ligne vide)"
                         value={section.paragraphs.join("\n\n")}
                         onChange={(event) => {
@@ -368,6 +450,7 @@ export default function LandingPageManager() {
                         required
                       />
                       <Button
+                        size="small"
                         color="error"
                         disabled={page.sections.length <= 2}
                         onClick={() => updatePage({ sections: page.sections.filter((_, itemIndex) => itemIndex !== index) })}
@@ -384,13 +467,14 @@ export default function LandingPageManager() {
                 variant="outlined"
                 disabled={page.sections.length >= 6}
                 onClick={() => updatePage({ sections: [...page.sections, { title: "", paragraphs: [""] }] })}
+                sx={{ width: { xs: "100%", sm: "auto" }, alignSelf: { sm: "flex-start" } }}
               >
                 Ajouter une section
               </Button>
             </Stack>
 
-            <Card variant="outlined" sx={{ mt: 3 }}>
-              <CardContent>
+            <Card variant="outlined" sx={{ mt: { xs: 2.5, md: 3 } }}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>Questions fréquentes</Typography>
                 <Stack spacing={2}>
                   {page.faqs.map((faq, index) => (
@@ -398,6 +482,7 @@ export default function LandingPageManager() {
                       {index > 0 && <Divider sx={{ mb: 2 }} />}
                       <Stack spacing={2}>
                         <TextField
+                          fullWidth
                           label={`Question ${index + 1}`}
                           value={faq.question}
                           onChange={(event) => {
@@ -408,6 +493,7 @@ export default function LandingPageManager() {
                           required
                         />
                         <TextField
+                          fullWidth
                           label="Réponse"
                           value={faq.answer}
                           onChange={(event) => {
@@ -420,6 +506,7 @@ export default function LandingPageManager() {
                           required
                         />
                         <Button
+                          size="small"
                           color="error"
                           disabled={page.faqs.length <= 3}
                           onClick={() => updatePage({ faqs: page.faqs.filter((_, itemIndex) => itemIndex !== index) })}
@@ -436,15 +523,15 @@ export default function LandingPageManager() {
                   variant="outlined"
                   disabled={page.faqs.length >= 8}
                   onClick={() => updatePage({ faqs: [...page.faqs, { question: "", answer: "" }] })}
-                  sx={{ mt: 2 }}
+                  sx={{ mt: 2, width: { xs: "100%", sm: "auto" } }}
                 >
                   Ajouter une question
                 </Button>
               </CardContent>
             </Card>
 
-            <Card variant="outlined" sx={{ mt: 3 }}>
-              <CardContent>
+            <Card variant="outlined" sx={{ mt: { xs: 2.5, md: 3 } }}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>Photos du portfolio</Typography>
                 <Stack spacing={2}>
                   {page.photos.map((photo, index) => (
@@ -453,7 +540,13 @@ export default function LandingPageManager() {
                         component="img"
                         src={photo.src}
                         alt={photo.alt}
-                        sx={{ width: { xs: "100%", sm: 160 }, height: 100, objectFit: "cover", borderRadius: 1 }}
+                        sx={{
+                          width: { xs: "100%", sm: 160 },
+                          height: { xs: 180, sm: 100 },
+                          flexShrink: 0,
+                          objectFit: "cover",
+                          borderRadius: 1,
+                        }}
                       />
                       <TextField
                         fullWidth
@@ -474,12 +567,13 @@ export default function LandingPageManager() {
             </Card>
 
             <Divider sx={{ my: 3 }} />
-            <Stack direction="row" flexWrap="wrap" gap={1}>
+            <Stack direction={{ xs: "column", sm: "row" }} flexWrap="wrap" gap={1.5}>
               <Button
                 disabled={busy}
                 startIcon={<SaveRounded />}
                 variant="outlined"
                 onClick={() => savePage("draft")}
+                sx={{ order: { xs: 2, sm: 1 }, width: { xs: "100%", sm: "auto" } }}
               >
                 {pageStatus === "published" ? "Dépublier et enregistrer en brouillon" : "Enregistrer le brouillon"}
               </Button>
@@ -487,17 +581,26 @@ export default function LandingPageManager() {
                 disabled={busy}
                 variant="contained"
                 onClick={() => savePage("published")}
+                sx={{ order: { xs: 1, sm: 2 }, width: { xs: "100%", sm: "auto" } }}
               >
                 {pageStatus === "published" ? "Enregistrer et mettre à jour" : "Valider et publier"}
               </Button>
               {pageStatus === "published" && (
-                <Button component="a" href={`/fr/lp/${page.slug}`} target="_blank" rel="noreferrer">
+                <Button
+                  component="a"
+                  href={`/fr/lp/${page.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  startIcon={<OpenInNewRounded />}
+                  sx={{ order: { xs: 3, sm: 3 }, width: { xs: "100%", sm: "auto" } }}
+                >
                   Voir la page publiée
                 </Button>
               )}
             </Stack>
           </Box>
         )}
+        </Box>
       </Box>
     </Container>
   );

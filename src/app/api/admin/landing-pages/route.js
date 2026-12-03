@@ -1,7 +1,7 @@
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getAdminSession } from "@/lib/require-admin";
-import { validateLandingPageInput } from "@/lib/generated-landing-pages";
+import { revalidateLandingPageRoutes, validateLandingPageInput } from "@/lib/generated-landing-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +44,7 @@ export async function POST(request) {
       ...input.page,
       publishedAt: input.page.status === "published" ? new Date() : null,
     });
+    revalidateLandingPageRoutes(page.slug);
     return json({ page: { ...page.toObject(), _id: String(page._id) } }, 201);
   } catch (error) {
     if (error.code === 11000) return json({ error: "Une page utilise déjà ce slug." }, 409);

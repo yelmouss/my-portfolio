@@ -13,10 +13,13 @@ export default function AdminWorkspace() {
 
   return (
     <Box>
-      <Box sx={{ borderBottom: 1, borderColor: "divider", px: { xs: 2, md: 5 } }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider", px: { xs: 1.5, md: 5 } }}>
         <Tabs
           value={section}
           onChange={(_event, value) => setSection(value)}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
           aria-label="Sections d’administration"
         >
           <Tab value="blog" label="Blog" />
