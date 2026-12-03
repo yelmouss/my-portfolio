@@ -131,7 +131,7 @@ export async function POST(request) {
           const message = status === "running"
             ? `Modèle ${index}/${total} : ${model}`
             : status === "limited"
-              ? "Temps disponible écoulé ; finalisation du meilleur brouillon."
+              ? "Temps disponible écoulé ; génération interrompue."
               : status === "success"
                 ? `Modèle ${index}/${total} terminé.`
                 : `Modèle ${index}/${total} indisponible, passage au suivant.`;
@@ -193,6 +193,7 @@ export async function POST(request) {
     } catch (error) {
       console.error("Unable to generate a landing page.", { error: error.message });
       const message = [
+        "OpenRouter n’a retourné aucun modèle gratuit",
         "Aucun modèle gratuit OpenRouter",
         "Le temps disponible",
       ].some((prefix) => error.message.startsWith(prefix))
