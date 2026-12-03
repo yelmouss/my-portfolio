@@ -193,8 +193,7 @@ export async function POST(request) {
     } catch (error) {
       console.error("Unable to generate a landing page.", { error: error.message });
       const message = [
-        "OpenRouter n’a retourné aucun modèle gratuit",
-        "Aucun modèle gratuit OpenRouter",
+        "Aucun modèle OpenRouter",
         "Le temps disponible",
       ].some((prefix) => error.message.startsWith(prefix))
         ? error.message

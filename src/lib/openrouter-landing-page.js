@@ -1,4 +1,4 @@
-import { getFreeLandingPageModels } from "@/lib/openrouter-models";
+import { landingPageModels } from "@/lib/openrouter-models";
 
 const systemPrompt = `Tu es rédacteur SEO francophone pour le site portfolio de Yassine EL MOUSS, développeur web et logiciel indépendant au Maroc.
 Rédige un contenu original, utile et naturel, sans bourrage de mots-clés ni répétition artificielle de la localité. Ne prétends pas qu'une agence, une équipe, un bureau local, un tarif, une disponibilité, un client ou un résultat existe si ce n'est pas indiqué dans les données. N'invente aucun avis ou témoignage : les vrais avis Google seront chargés séparément sur la page.
@@ -116,26 +116,23 @@ export async function generateLandingPageCopy({
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY n’est pas configurée.");
 
-  const remaining = deadline - Date.now();
-  if (remaining < 1000) throw new Error("Le temps disponible pour la génération est écoulé.");
-  const models = await getFreeLandingPageModels(apiKey, Math.min(5000, remaining));
-  if (models.length === 0) {
-    throw new Error("OpenRouter n’a retourné aucun modèle gratuit compatible avec la génération de texte.");
+  if (landingPageModels.length === 0) {
+    throw new Error("Aucun modèle OpenRouter n’est configuré dans landingPageModels.");
   }
 
   const usedModels = [];
   const failedModels = [];
   const userPrompt = `Crée une page de destination originale. Mot-clé : ${keyword}. Localité : ${location}. Le développeur travaille à distance depuis le Maroc, sans présumer d'une présence physique dans la ville.\n\nSujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}\n\nRédige des conseils et éléments concrets liés à ce service et à cette localité, sans faits inventés.`;
 
-  for (let index = 0; index < models.length; index += 1) {
-    const model = models[index];
+  for (let index = 0; index < landingPageModels.length; index += 1) {
+    const model = landingPageModels[index];
     const modelRemaining = deadline - Date.now();
     if (modelRemaining < 1000) {
-      onProgress?.({ index, total: models.length, model: null, status: "limited" });
+      onProgress?.({ index, total: landingPageModels.length, model: null, status: "limited" });
       break;
     }
 
-    onProgress?.({ index: index + 1, total: models.length, model, status: "running" });
+    onProgress?.({ index: index + 1, total: landingPageModels.length, model, status: "running" });
     try {
       const { copy, model: usedModel } = await requestModel(
         model,
@@ -144,20 +141,20 @@ export async function generateLandingPageCopy({
           { role: "user", content: userPrompt },
         ],
         apiKey,
-        Math.min(7000, modelRemaining),
+        Math.min(25000, modelRemaining),
       );
       usedModels.push(usedModel);
-      onProgress?.({ index: index + 1, total: models.length, model: usedModel, status: "success" });
+      onProgress?.({ index: index + 1, total: landingPageModels.length, model: usedModel, status: "success" });
       return { copy, usedModels, failedModels };
     } catch (error) {
       failedModels.push(model);
-      console.error("OpenRouter free landing page model failed.", {
+      console.error("OpenRouter landing page model failed.", {
         model,
         error: error instanceof Error ? error.message : String(error),
       });
-      onProgress?.({ index: index + 1, total: models.length, model, status: "failed" });
+      onProgress?.({ index: index + 1, total: landingPageModels.length, model, status: "failed" });
     }
   }
 
-  throw new Error("Aucun modèle gratuit OpenRouter n’a pu générer un brouillon valide.");
+  throw new Error("Aucun modèle OpenRouter n’a pu générer un brouillon valide.");
 }
