@@ -117,7 +117,7 @@ export async function generateLandingPageCopy({
   const remaining = deadline - Date.now();
   if (remaining < 1000) throw new Error("Le temps disponible pour la génération est écoulé.");
 
-  const model = "openrouter/free";
+  const model = "nvidia/nemotron-3.5-super-vl:free";
   onProgress?.({ index: 1, total: 1, model, status: "running" });
   const userPrompt = `Crée une page de destination originale. Mot-clé : ${keyword}. Localité : ${location}. Le développeur travaille à distance depuis le Maroc, sans présumer d'une présence physique dans la ville.\n\nSujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}\n\nRédige des conseils et éléments concrets liés à ce service et à cette localité, sans faits inventés.`;
 
