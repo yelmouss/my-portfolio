@@ -34,7 +34,7 @@ export const paidLandingPageModels = [
 ];
 
 // Liste statique de secours utilisée si la découverte en ligne est indisponible.
-export const landingPageModels = [...freeLandingPageModels, ...paidLandingPageModels];
+export const landingPageModels = [...paidLandingPageModels, ...freeLandingPageModels];
 
 const excludedFreeModels = new Set([
   "scaledown/toolcall:free",
