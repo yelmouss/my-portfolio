@@ -79,7 +79,7 @@ function validateGeneratedCopy(value) {
   return copy;
 }
 
-async function requestModel(model, messages, apiKey) {
+async function requestModel(model, messages, apiKey, timeoutMs) {
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -92,9 +92,9 @@ async function requestModel(model, messages, apiKey) {
       model,
       messages,
       temperature: 0.75,
-      max_tokens: 3000,
+      max_tokens: 1800,
     }),
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   const result = await response.json().catch(() => null);
   if (!response.ok) {
@@ -105,18 +105,45 @@ async function requestModel(model, messages, apiKey) {
   return validateGeneratedCopy(parseJsonContent(content));
 }
 
-export async function generateLandingPageCopy({ keyword, location, existingTopics }) {
+export async function generateLandingPageCopy({
+  keyword,
+  location,
+  existingTopics,
+  deadline,
+  onProgress,
+}) {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY n’est pas configurée.");
 
   const usedModels = [];
   const failedModels = [];
   let copy = null;
-  for (const model of landingPageModels) {
+  for (let index = 0; index < landingPageModels.length; index += 1) {
+    const model = landingPageModels[index];
+    const remaining = deadline - Date.now();
+    if (remaining < 1000) {
+      failedModels.push(...landingPageModels.slice(index));
+      onProgress?.({
+        index: landingPageModels.length,
+        total: landingPageModels.length,
+        model: null,
+        status: "limited",
+      });
+      break;
+    }
+
+    const modelTimeout = 7000;
+    onProgress?.({
+      index: index + 1,
+      total: landingPageModels.length,
+      model,
+      status: "running",
+    });
     const userPrompt = copy
       ? `Améliore récursivement ce brouillon pour le rendre plus précis, fluide, utile et distinct des autres pages. Conserve les informations vraies, améliore les formulations et retourne le même schéma JSON. Mot-clé : ${keyword}. Localité : ${location}.\n\nBrouillon à retravailler :\n${JSON.stringify(copy)}`
       : `Crée une page de destination originale. Mot-clé : ${keyword}. Localité : ${location}. Le développeur travaille à distance depuis le Maroc, sans présumer d'une présence physique dans la ville.\n\nSujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}\n\nRédige des conseils et éléments concrets liés à ce service et à cette localité, sans faits inventés.`;
 
+    let succeeded = false;
     try {
       copy = await requestModel(
         model,
@@ -125,13 +152,22 @@ export async function generateLandingPageCopy({ keyword, location, existingTopic
           { role: "user", content: userPrompt },
         ],
         apiKey,
+        Math.min(modelTimeout, remaining),
       );
       usedModels.push(model);
+      succeeded = true;
     } catch (error) {
       failedModels.push(model);
       console.error("OpenRouter landing page model failed.", {
         model,
         error: error.message,
+      });
+    } finally {
+      onProgress?.({
+        index: index + 1,
+        total: landingPageModels.length,
+        model,
+        status: succeeded ? "success" : "failed",
       });
     }
   }

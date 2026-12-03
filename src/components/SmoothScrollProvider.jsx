@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -10,16 +10,25 @@ import "./SmoothScrollProvider.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SmoothScrollProvider({ children }) {
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+export default function SmoothScrollProvider({ children, locale }) {
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
   const pathname = usePathname();
-  const isAdminPage = pathname.split("/").filter(Boolean).includes("admin");
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+  const isAdminPage = hydrated && pathname.split("/").filter(Boolean).includes("admin");
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (isAdminPage) return;
+    if (!hydrated || isAdminPage) return;
 
     let disposed = false;
     let cleanupScene = () => {};
@@ -333,9 +342,8 @@ export default function SmoothScrollProvider({ children }) {
       window.cancelAnimationFrame(resetLoaderFrame);
       cleanupScene();
     };
-  }, [pathname, isAdminPage]);
+  }, [pathname, isAdminPage, hydrated]);
 
-  const locale = pathname.split("/")[1];
   const loadingCopy = locale === "fr"
     ? "Nous préparons quelque chose de beau..."
     : locale === "ar"

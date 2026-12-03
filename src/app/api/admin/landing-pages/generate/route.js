@@ -33,6 +33,46 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
+function progressResponse(run) {
+  const encoder = new TextEncoder();
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      const send = (event) => {
+        if (cancelled) return;
+        try {
+          controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+        } catch {
+          cancelled = true;
+        }
+      };
+
+      Promise.resolve()
+        .then(() => run(send))
+        .catch((error) => {
+          console.error("Unable to stream landing page generation.", {
+            error: error.message,
+          });
+          send({ type: "error", error: "Impossible de générer la page." });
+        })
+        .finally(() => {
+          if (!cancelled) controller.close();
+        });
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+
+  return new Response(body, {
+    headers: {
+      "Cache-Control": "no-cache, no-transform",
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "X-Accel-Buffering": "no",
+    },
+  });
+}
+
 export async function POST(request) {
   if (!(await getAdminSession())) return json({ error: "Unauthorized." }, 401);
   if (!process.env.MONGODB_URI) return json({ error: "MONGODB_URI is not configured." }, 503);
@@ -52,86 +92,110 @@ export async function POST(request) {
     return json({ error: "Renseignez un mot-clé et une localité valides." }, 400);
   }
 
-  try {
-    await connectToDatabase();
-    const existingPages = await GeneratedLandingPage.find({})
-      .select("slug keyword location title heading intro sections faqs status")
-      .lean();
-    const existingStaticPages = [
-      ...nationalKeywordPages.map(({ slug }) => getNationalPage(slug)),
-      ...localCities.map(({ slug }) => getCityPage(slug)),
-    ];
-    const existingTopics = [
-      ...existingPages
-      .filter((page) => page.status === "published")
-      .map(({ keyword: pageKeyword, location: pageLocation, title }) => ({
-        keyword: pageKeyword,
-        location: pageLocation,
-        title,
-      })),
-      ...existingStaticPages.map((page) => ({
-        keyword: page.keyword,
-        location: page.place,
-        title: page.title,
-      })),
-    ];
-    const { copy, usedModels, failedModels } = await generateLandingPageCopy({
-      keyword,
-      location,
-      existingTopics,
-    });
+  const deadline = Date.now() + 45000;
+  return progressResponse(async (send) => {
+    send({ type: "progress", percent: 2, message: "Connexion et préparation des pages…" });
+    try {
+      await connectToDatabase();
+      const existingPages = await GeneratedLandingPage.find({})
+        .select("slug keyword location title heading intro sections faqs status")
+        .lean();
+      const existingStaticPages = [
+        ...nationalKeywordPages.map(({ slug }) => getNationalPage(slug)),
+        ...localCities.map(({ slug }) => getCityPage(slug)),
+      ];
+      const existingTopics = [
+        ...existingPages
+          .filter((page) => page.status === "published")
+          .map(({ keyword: pageKeyword, location: pageLocation, title }) => ({
+            keyword: pageKeyword,
+            location: pageLocation,
+            title,
+          })),
+        ...existingStaticPages.map((page) => ({
+          keyword: page.keyword,
+          location: page.place,
+          title: page.title,
+        })),
+      ];
+      send({ type: "progress", percent: 5, message: "Pages existantes chargées." });
 
-    const pageCopy = {
-      ...copy,
-      keyword,
-      location,
-      photos: landingPagePhotos.map((photo) => ({
-        ...photo,
-        alt: `${photo.alt} — ${location}`,
-      })),
-      status: "draft",
-    };
-    const validated = validateLandingPageInput({
-      ...pageCopy,
-      slug: "brouillon",
-    });
-    if (validated.error) {
-      return json({ error: `Le contenu généré doit être corrigé : ${validated.error}` }, 502);
-    }
+      const { copy, usedModels, failedModels } = await generateLandingPageCopy({
+        keyword,
+        location,
+        existingTopics,
+        deadline,
+        onProgress: ({ index, total, model, status }) => {
+          const completed = status === "running" ? index - 1 : index;
+          const percent = 5 + Math.round((completed / total) * 80);
+          const message = status === "running"
+            ? `Modèle ${index}/${total} : ${model}`
+            : status === "limited"
+              ? "Temps disponible écoulé ; finalisation du meilleur brouillon."
+              : status === "success"
+                ? `Modèle ${index}/${total} terminé.`
+                : `Modèle ${index}/${total} indisponible, passage au suivant.`;
+          send({ type: "progress", percent, message });
+        },
+      });
 
-    const similarPage = [...existingPages, ...existingStaticPages].find(
-      (page) => landingPageCopySimilarity(pageCopy, page) >= 0.52,
-    );
-    if (similarPage) {
-      return json({
-        error: "Le contenu ressemble trop à une autre LP. Relancez la génération pour obtenir un texte plus distinct.",
+      send({ type: "progress", percent: 90, message: "Vérification de l’originalité du texte…" });
+      const pageCopy = {
+        ...copy,
+        keyword,
+        location,
+        photos: landingPagePhotos.map((photo) => ({
+          ...photo,
+          alt: `${photo.alt} — ${location}`,
+        })),
+        status: "draft",
+      };
+      const validated = validateLandingPageInput({
+        ...pageCopy,
+        slug: "brouillon",
+      });
+      if (validated.error) {
+        send({ type: "error", error: `Le contenu généré doit être corrigé : ${validated.error}` });
+        return;
+      }
+
+      const similarPage = [...existingPages, ...existingStaticPages].find(
+        (page) => landingPageCopySimilarity(pageCopy, page) >= 0.52,
+      );
+      if (similarPage) {
+        send({
+          type: "error",
+          error: "Le contenu ressemble trop à une autre LP. Relancez la génération pour obtenir un texte plus distinct.",
+        });
+        return;
+      }
+
+      const baseSlug =
+        `${slugify(keyword)}-${slugify(location)}`.slice(0, 160).replace(/-+$/, "") ||
+        "page-locale";
+      const existingSlugs = new Set(existingPages.map((page) => page.slug));
+      let slug = baseSlug;
+      let suffix = 2;
+      while (existingSlugs.has(slug)) {
+        const ending = `-${suffix}`;
+        slug = `${baseSlug.slice(0, 160 - ending.length).replace(/-+$/, "")}${ending}`;
+        suffix += 1;
+      }
+
+      send({
+        type: "result",
+        percent: 100,
+        message: "Brouillon généré.",
+        page: { ...validated.page, slug },
         usedModels,
         failedModels,
-      }, 422);
+      });
+    } catch (error) {
+      console.error("Unable to generate a landing page.", { error: error.message });
+      const message = error.message.includes("Aucun modèle OpenRouter")
+        ? error.message
+        : "Impossible de préparer la génération de la page.";
+      send({ type: "error", error: message });
     }
-
-    const baseSlug =
-      `${slugify(keyword)}-${slugify(location)}`.slice(0, 160).replace(/-+$/, "") ||
-      "page-locale";
-    const existingSlugs = new Set(existingPages.map((page) => page.slug));
-    let slug = baseSlug;
-    let suffix = 2;
-    while (existingSlugs.has(slug)) {
-      const ending = `-${suffix}`;
-      slug = `${baseSlug.slice(0, 160 - ending.length).replace(/-+$/, "")}${ending}`;
-      suffix += 1;
-    }
-
-    return json({
-      page: { ...validated.page, slug },
-      usedModels,
-      failedModels,
-    });
-  } catch (error) {
-    console.error("Unable to generate a landing page.", { error: error.message });
-    if (error.message.includes("Aucun modèle OpenRouter")) {
-      return json({ error: error.message }, 502);
-    }
-    return json({ error: "Impossible de préparer la génération de la page." }, 500);
-  }
+  });
 }

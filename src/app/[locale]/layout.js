@@ -72,6 +72,7 @@ export default async function RootLayout({ children, params }) {
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <ThemeRegistry>
@@ -81,7 +82,7 @@ export default async function RootLayout({ children, params }) {
             adsenseClient="ca-pub-8676346410264412"
             gtmId={process.env.NEXT_PUBLIC_GTM_ID || "GTM-NQ835PCS"}
           />
-          <SmoothScrollProvider>
+          <SmoothScrollProvider locale={locale}>
             <NextIntlClientProvider messages={messages}>
               {children}
               <SiteFooter

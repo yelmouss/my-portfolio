@@ -13,6 +13,7 @@ import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
+import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -31,6 +32,8 @@ export default function LandingPageManager() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [modelsUsed, setModelsUsed] = useState([]);
+  const [progressPercent, setProgressPercent] = useState(0);
+  const [progressMessage, setProgressMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function loadPages() {
@@ -67,20 +70,71 @@ export default function LandingPageManager() {
     setError("");
     setNotice("");
     setModelsUsed([]);
+    setProgressPercent(1);
+    setProgressMessage("Démarrage de la génération…");
     try {
       const response = await fetch("/api/admin/landing-pages/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ keyword, location }),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Impossible de générer la LP.");
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        const message = response.status === 504
+          ? "La génération a dépassé la limite de temps Vercel (504). Relancez-la."
+          : result.error || "Impossible de générer la LP.";
+        throw new Error(message);
+      }
+
+      if (!response.headers.get("content-type")?.includes("application/x-ndjson")) {
+        throw new Error("Le serveur n’a pas démarré le flux de progression.");
+      }
+      const reader = response.body?.getReader();
+      if (!reader) throw new Error("Le navigateur ne peut pas lire la progression de la génération.");
+
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let result = null;
+      let streamError = null;
+      const handleLine = (line) => {
+        if (!line.trim()) return;
+        let event;
+        try {
+          event = JSON.parse(line);
+        } catch {
+          streamError = new Error("Le serveur a envoyé une progression invalide.");
+          return;
+        }
+        if (event.type === "progress") {
+          setProgressPercent(event.percent);
+          setProgressMessage(event.message);
+        } else if (event.type === "error") {
+          streamError = new Error(event.error || "Impossible de générer la LP.");
+        } else if (event.type === "result") {
+          result = event;
+          setProgressPercent(event.percent);
+          setProgressMessage(event.message);
+        }
+      };
+
+      while (true) {
+        const { value, done } = await reader.read();
+        buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+        lines.forEach(handleLine);
+        if (done) break;
+      }
+      handleLine(buffer);
+      if (streamError) throw streamError;
+      if (!result) throw new Error("Le flux s’est terminé sans retourner de brouillon.");
+
       setPage(result.page);
       setModelsUsed(result.usedModels || []);
       setNotice("Brouillon généré : relisez et modifiez le contenu avant publication.");
-      await loadPages();
     } catch (generateError) {
       setError(generateError.message);
+      setProgressMessage("Génération interrompue.");
     } finally {
       setBusy(false);
     }
@@ -151,6 +205,8 @@ export default function LandingPageManager() {
             setError("");
             setNotice("");
             setModelsUsed([]);
+            setProgressPercent(0);
+            setProgressMessage("");
           }}
         >
           Nouvelle LP
@@ -200,6 +256,14 @@ export default function LandingPageManager() {
                   >
                     {busy ? "Génération en cours…" : "Générer le brouillon"}
                   </Button>
+                  {(busy || progressPercent > 0) && (
+                    <Stack spacing={0.75} role="status" aria-live="polite">
+                      <Typography variant="caption" color="text.secondary">
+                        {progressPercent}% · {progressMessage}
+                      </Typography>
+                      <LinearProgress variant="determinate" value={progressPercent} />
+                    </Stack>
+                  )}
                 </Stack>
               </Box>
             </CardContent>
