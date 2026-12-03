@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
 import GeneratedSeoLandingPage from "@/components/GeneratedSeoLandingPage";
-import { getPublishedLandingPage } from "@/lib/generated-landing-pages";
+import { getPublishedLandingPage, getRelatedLandingPages } from "@/lib/generated-landing-pages";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -16,12 +16,22 @@ export async function generateMetadata({ params }) {
   const page = await findPage(locale, slug);
   if (!page) notFound();
 
+  const coverPhoto = page.photos?.[0];
   return buildPageMetadata({
     locale,
     path: `/lp/${slug}`,
     title: page.title,
     description: page.description,
     alternateLocales: ["fr"],
+    keywords: [
+      page.keyword,
+      `${page.keyword} ${page.location}`,
+      `${page.keyword} à ${page.location}`,
+      `${page.keyword} Maroc`,
+      `développeur ${page.location}`,
+      "Yelmouss",
+    ],
+    images: coverPhoto ? [{ url: coverPhoto.src, alt: coverPhoto.alt }] : undefined,
   });
 }
 
@@ -31,6 +41,15 @@ export default async function GeneratedLandingPage({ params }) {
   if (!page) notFound();
 
   setRequestLocale(locale);
-  const messages = await getMessages();
-  return <GeneratedSeoLandingPage page={page} phone={messages.profile.phone} />;
+  const [messages, relatedPages] = await Promise.all([
+    getMessages(),
+    getRelatedLandingPages(slug, 4),
+  ]);
+  return (
+    <GeneratedSeoLandingPage
+      page={page}
+      phone={messages.profile.phone}
+      relatedPages={relatedPages}
+    />
+  );
 }

@@ -420,6 +420,57 @@ export default function LandingPageManager() {
               </CardContent>
             </Card>
 
+            <Card variant="outlined" sx={{ mb: { xs: 2.5, md: 3 } }}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+                <Typography variant="h6" fontWeight={800} sx={{ mb: 0.5 }}>
+                  Points clés (GEO / Google)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  Synthèse affichée sous l’introduction pour les réponses directes Google et moteurs IA.
+                </Typography>
+                <Stack spacing={1.5}>
+                  {(page.highlights || []).map((item, index) => (
+                    <Stack key={`highlight-${index}`} direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
+                      <TextField
+                        fullWidth
+                        size="small"
+                        label={`Point clé ${index + 1}`}
+                        value={item}
+                        onChange={(event) => {
+                          const highlights = [...(page.highlights || [])];
+                          highlights[index] = event.target.value;
+                          updatePage({ highlights });
+                        }}
+                        required
+                        inputProps={{ maxLength: 240 }}
+                      />
+                      <Button
+                        size="small"
+                        color="error"
+                        onClick={() =>
+                          updatePage({
+                            highlights: (page.highlights || []).filter((_, itemIndex) => itemIndex !== index),
+                          })
+                        }
+                        sx={{ alignSelf: { xs: "flex-start", sm: "center" }, flexShrink: 0 }}
+                      >
+                        Supprimer
+                      </Button>
+                    </Stack>
+                  ))}
+                </Stack>
+                <Button
+                  startIcon={<AddRounded />}
+                  variant="outlined"
+                  disabled={(page.highlights || []).length >= 6}
+                  onClick={() => updatePage({ highlights: [...(page.highlights || []), ""] })}
+                  sx={{ mt: 2, width: { xs: "100%", sm: "auto" } }}
+                >
+                  Ajouter un point clé
+                </Button>
+              </CardContent>
+            </Card>
+
             <Stack spacing={2}>
               {page.sections.map((section, index) => (
                 <Card key={`section-${index}`} variant="outlined">
@@ -526,6 +577,90 @@ export default function LandingPageManager() {
                   sx={{ mt: 2, width: { xs: "100%", sm: "auto" } }}
                 >
                   Ajouter une question
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card variant="outlined" sx={{ mt: { xs: 2.5, md: 3 } }}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+                <Typography variant="h6" fontWeight={800} sx={{ mb: 0.5 }}>
+                  Documentation et ressources utiles
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  Liens externes officiels (MDN, Next.js, web.dev, IA, Google Search Central…) affichés sur la page et dans le JSON-LD.
+                </Typography>
+                <Stack spacing={2}>
+                  {(page.resources || []).map((resource, index) => (
+                    <Box key={`resource-${index}`}>
+                      {index > 0 && <Divider sx={{ mb: 2 }} />}
+                      <Stack spacing={1.5}>
+                        <TextField
+                          fullWidth
+                          size="small"
+                          label={`Titre de la ressource ${index + 1}`}
+                          value={resource.title}
+                          onChange={(event) => {
+                            const resources = [...(page.resources || [])];
+                            resources[index] = { ...resource, title: event.target.value };
+                            updatePage({ resources });
+                          }}
+                          required
+                          inputProps={{ maxLength: 180 }}
+                        />
+                        <TextField
+                          fullWidth
+                          size="small"
+                          type="url"
+                          label="URL HTTPS"
+                          value={resource.url}
+                          onChange={(event) => {
+                            const resources = [...(page.resources || [])];
+                            resources[index] = { ...resource, url: event.target.value };
+                            updatePage({ resources });
+                          }}
+                          required
+                          inputProps={{ maxLength: 500 }}
+                        />
+                        <TextField
+                          fullWidth
+                          size="small"
+                          label="Description courte"
+                          value={resource.description || ""}
+                          onChange={(event) => {
+                            const resources = [...(page.resources || [])];
+                            resources[index] = { ...resource, description: event.target.value };
+                            updatePage({ resources });
+                          }}
+                          inputProps={{ maxLength: 320 }}
+                        />
+                        <Button
+                          size="small"
+                          color="error"
+                          onClick={() =>
+                            updatePage({
+                              resources: (page.resources || []).filter((_, itemIndex) => itemIndex !== index),
+                            })
+                          }
+                          sx={{ alignSelf: "flex-start" }}
+                        >
+                          Supprimer la ressource
+                        </Button>
+                      </Stack>
+                    </Box>
+                  ))}
+                </Stack>
+                <Button
+                  startIcon={<AddRounded />}
+                  variant="outlined"
+                  disabled={(page.resources || []).length >= 8}
+                  onClick={() =>
+                    updatePage({
+                      resources: [...(page.resources || []), { title: "", url: "https://", description: "" }],
+                    })
+                  }
+                  sx={{ mt: 2, width: { xs: "100%", sm: "auto" } }}
+                >
+                  Ajouter une ressource
                 </Button>
               </CardContent>
             </Card>

@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { routing } from "@/i18n/routing";
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
+import { isValidHttpsUrl } from "@/lib/landing-page-links";
 
 export const landingPagePhotos = [
   {
@@ -100,6 +101,43 @@ export function validateLandingPageInput(input) {
     return { error: "Le statut de publication est invalide." };
   }
 
+  let highlights = [];
+  if (input.highlights !== undefined) {
+    if (!Array.isArray(input.highlights) || input.highlights.length > 6) {
+      return { error: "Les points clés doivent contenir au maximum 6 éléments." };
+    }
+    for (const item of input.highlights) {
+      if (!isText(item, 8, 240)) {
+        return { error: "Chaque point clé doit contenir entre 8 et 240 caractères." };
+      }
+      highlights.push(item.trim());
+    }
+  }
+
+  let resources = [];
+  if (input.resources !== undefined) {
+    if (!Array.isArray(input.resources) || input.resources.length > 8) {
+      return { error: "Les ressources doivent contenir au maximum 8 liens." };
+    }
+    for (const resource of input.resources) {
+      if (
+        !resource ||
+        !isText(resource.title, 4, 180) ||
+        !isValidHttpsUrl(resource.url) ||
+        (resource.description !== undefined &&
+          resource.description !== "" &&
+          !isText(resource.description, 4, 320))
+      ) {
+        return { error: "Chaque ressource doit avoir un titre et une URL HTTPS valide." };
+      }
+      resources.push({
+        title: resource.title.trim(),
+        url: resource.url.trim(),
+        description: typeof resource.description === "string" ? resource.description.trim() : "",
+      });
+    }
+  }
+
   return {
     page: {
       slug: input.slug.trim().toLowerCase(),
@@ -110,9 +148,11 @@ export function validateLandingPageInput(input) {
       description: input.description.trim(),
       heading: input.heading.trim(),
       intro: input.intro.trim(),
+      highlights,
       sections,
       faqs,
       photos,
+      resources,
       status: input.status || "draft",
     },
   };
@@ -150,6 +190,21 @@ export async function getPublishedLandingPage(slug) {
     status: "published",
   }).lean();
   return page ? serializePage(page) : null;
+}
+
+export async function getRelatedLandingPages(currentSlug, limit = 4) {
+  if (!process.env.MONGODB_URI) return [];
+  await connectToDatabase();
+  const pages = await GeneratedLandingPage.find({
+    locale: "fr",
+    status: "published",
+    slug: { $ne: currentSlug },
+  })
+    .sort({ publishedAt: -1, updatedAt: -1 })
+    .limit(limit)
+    .select("slug title keyword location")
+    .lean();
+  return pages.map(serializePage);
 }
 
 export function landingPageCopySimilarity(first, second) {

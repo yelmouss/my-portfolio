@@ -1,9 +1,24 @@
 import { landingPageModels } from "@/lib/openrouter-models";
+import {
+  INTERNAL_PILLAR_LINKS,
+  VERIFIED_DOC_RESOURCES,
+  isValidHttpsUrl,
+  selectFallbackDocResources,
+} from "@/lib/landing-page-links";
 
-const systemPrompt = `Tu es rédacteur SEO francophone pour le site portfolio de Yassine EL MOUSS, développeur web et logiciel indépendant au Maroc.
-Rédige un contenu original, utile et naturel, sans bourrage de mots-clés ni répétition artificielle de la localité. Ne prétends pas qu'une agence, une équipe, un bureau local, un tarif, une disponibilité, un client ou un résultat existe si ce n'est pas indiqué dans les données. N'invente aucun avis ou témoignage : les vrais avis Google seront chargés séparément sur la page.
-La page doit réellement répondre à l'intention de recherche et différencier le service et la localité dans chaque section. Évite les formules génériques recyclables et toute reprise de texte des autres pages.
-Retourne uniquement un objet JSON valide contenant title, description, heading, intro, sections (tableau de 4 objets avec title et paragraphs, 2 paragraphes distincts par section) et faqs (tableau de 4 objets question/answer).`;
+const systemPrompt = `Tu es expert SEO technique, GEO (Generative Engine Optimization pour moteurs IA : Google AI Overviews, ChatGPT Search, Perplexity) et rédacteur web francophone pour le site portfolio de Yassine EL MOUSS, développeur web, mobile, desktop et IA indépendant au Maroc.
+Objectif : créer une page de destination hautement utile, structurée pour se positionner en tête de Google sur le mot-clé et la localité demandés (Geo SEO local + national Maroc) et citable directement par les moteurs de recherche IA.
+Règles éditoriales strictes :
+- Contenu 100% original, concret et sans bourrage de mots-clés ni répétition mécanique de la ville.
+- Ne prétends jamais qu'une agence, une équipe, un bureau local physique, un tarif chiffré, un client nommé ou un résultat non vérifié existe : Yassine EL MOUSS travaille en indépendant à distance depuis le Maroc. N'invente aucun avis ou témoignage.
+- Optimise title (50-65 caractères idéalement, mot-clé + localité en tête, terminé par « | Yelmouss ») et description (135-160 caractères, claire et incitative).
+- Rédige un intro qui répond immédiatement à l'intention de recherche (format réponse directe apprécié par Google et les LLM).
+- Ajoute 4 highlights (points clés courts et factuels, 12-20 mots chacun) résumant la valeur, l'approche technique, l'adaptation à la localité et les livrables.
+- Rédige 4 à 5 sections approfondies (2 à 3 paragraphes riches et concrets par section). Tu peux intégrer naturellement quelques liens Markdown utiles dans les paragraphes vers les documentations officielles fournies (MDN, Next.js, web.dev, IA, Google Search Central…) ou vers les pages internes du site (/fr/applications-sur-mesure, /fr/plateformes-web, /fr/application-mobile, /fr/application-desktop, /fr/blog).
+- Rédige 5 à 6 FAQs ciblant les vraies questions d'intention locale, technique (performance, SEO, sécurité, IA) et de cadrage projet (« People Also Ask »).
+- Inclus 3 à 5 resources externes fiables (title, url, description courte en français) choisies parmi les URL officielles fournies (MDN, Next.js, web.dev, IA, Google Search Central, Schema.org, OWASP…). N'invente JAMAIS d'URL.
+
+Retourne uniquement un objet JSON valide avec : title, description, heading, intro, highlights (tableau de 4 chaînes), sections (tableau de 4 à 5 objets { title, paragraphs }), faqs (tableau de 5 à 6 objets { question, answer }), resources (tableau de 3 à 5 objets { title, url, description }).`;
 
 function parseJsonContent(value) {
   const content = typeof value === "string"
@@ -17,7 +32,7 @@ function parseJsonContent(value) {
   return JSON.parse(content.slice(start, end + 1));
 }
 
-function validateGeneratedCopy(value) {
+function validateGeneratedCopy(value, keyword) {
   if (
     !value ||
     typeof value.title !== "string" ||
@@ -29,11 +44,46 @@ function validateGeneratedCopy(value) {
   ) {
     throw new Error("Le modèle a retourné un contenu incomplet.");
   }
+
+  const rawHighlights = Array.isArray(value.highlights)
+    ? value.highlights
+        .filter((item) => typeof item === "string")
+        .map((item) => item.trim())
+        .filter((item) => item.length >= 8 && item.length <= 240)
+        .slice(0, 6)
+    : [];
+
+  const validResources = Array.isArray(value.resources)
+    ? value.resources
+        .filter((item) => item && typeof item.title === "string" && isValidHttpsUrl(item.url))
+        .map((item) => ({
+          title: item.title.trim().slice(0, 180),
+          url: item.url.trim(),
+          description:
+            typeof item.description === "string" ? item.description.trim().slice(0, 320) : "",
+        }))
+        .filter((item) => item.title.length >= 4)
+        .slice(0, 6)
+    : [];
+
+  const seenUrls = new Set(validResources.map((item) => item.url));
+  const resources = [...validResources];
+  if (resources.length < 3) {
+    for (const fallback of selectFallbackDocResources(keyword, 5)) {
+      if (resources.length >= 4) break;
+      if (!seenUrls.has(fallback.url)) {
+        seenUrls.add(fallback.url);
+        resources.push(fallback);
+      }
+    }
+  }
+
   const copy = {
     title: value.title.trim(),
     description: value.description.trim(),
     heading: value.heading.trim(),
     intro: value.intro.trim(),
+    highlights: rawHighlights,
     sections: value.sections.map(({ title, paragraphs }) => ({
       title: typeof title === "string" ? title.trim() : "",
       paragraphs: Array.isArray(paragraphs)
@@ -44,6 +94,7 @@ function validateGeneratedCopy(value) {
       question: typeof question === "string" ? question.trim() : "",
       answer: typeof answer === "string" ? answer.trim() : "",
     })),
+    resources,
   };
   if (
     copy.title.length < 10 ||
@@ -77,7 +128,7 @@ function validateGeneratedCopy(value) {
   return copy;
 }
 
-async function requestModel(model, messages, apiKey, timeoutMs) {
+async function requestModel(model, messages, apiKey, timeoutMs, keyword) {
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -89,8 +140,8 @@ async function requestModel(model, messages, apiKey, timeoutMs) {
     body: JSON.stringify({
       model,
       messages,
-      temperature: 0.75,
-      max_tokens: 1800,
+      temperature: 0.7,
+      max_tokens: 3200,
     }),
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -101,7 +152,7 @@ async function requestModel(model, messages, apiKey, timeoutMs) {
   const content = result?.choices?.[0]?.message?.content;
   if (!content) throw new Error("OpenRouter n’a retourné aucun texte.");
   return {
-    copy: validateGeneratedCopy(parseJsonContent(content)),
+    copy: validateGeneratedCopy(parseJsonContent(content), keyword),
     model: result.model || model,
   };
 }
@@ -122,7 +173,23 @@ export async function generateLandingPageCopy({
 
   const usedModels = [];
   const failedModels = [];
-  const userPrompt = `Crée une page de destination originale. Mot-clé : ${keyword}. Localité : ${location}. Le développeur travaille à distance depuis le Maroc, sans présumer d'une présence physique dans la ville.\n\nSujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}\n\nRédige des conseils et éléments concrets liés à ce service et à cette localité, sans faits inventés.`;
+  const docCatalog = VERIFIED_DOC_RESOURCES.map(({ title, url }) => `- ${title}: ${url}`).join("\n");
+  const internalCatalog = INTERNAL_PILLAR_LINKS.map(({ label, href }) => `- ${label}: ${href}`).join("\n");
+  const userPrompt = [
+    `Crée une page de destination optimisée Geo SEO & GEO (moteurs IA).`,
+    `Mot-clé principal : ${keyword}.`,
+    `Localité ciblée : ${location} (Maroc). Le développeur travaille à distance depuis le Maroc, sans présumer d'un bureau physique dans la ville.`,
+    ``,
+    `Documentations officielles vérifiées à utiliser pour resources (et éventuellement en liens Markdown [texte](url) utiles dans les paragraphes) :`,
+    docCatalog,
+    ``,
+    `Pages internes du site pour le maillage interne (liens Markdown [texte](/fr/...) quand c'est pertinent) :`,
+    internalCatalog,
+    ``,
+    `Sujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}`,
+    ``,
+    `Rédige des conseils concrets, utiles et différenciés pour ce service à ${location}, sans faits inventés.`,
+  ].join("\n");
 
   for (let index = 0; index < landingPageModels.length; index += 1) {
     const model = landingPageModels[index];
@@ -142,6 +209,7 @@ export async function generateLandingPageCopy({
         ],
         apiKey,
         Math.min(25000, modelRemaining),
+        keyword,
       );
       usedModels.push(usedModel);
       onProgress?.({ index: index + 1, total: landingPageModels.length, model: usedModel, status: "success" });

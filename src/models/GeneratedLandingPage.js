@@ -27,6 +27,15 @@ const PhotoSchema = new mongoose.Schema(
   { _id: false },
 );
 
+const ResourceSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true, maxlength: 180 },
+    url: { type: String, required: true, trim: true, maxlength: 500 },
+    description: { type: String, default: "", trim: true, maxlength: 320 },
+  },
+  { _id: false },
+);
+
 const GeneratedLandingPageSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
@@ -37,9 +46,14 @@ const GeneratedLandingPageSchema = new mongoose.Schema(
     description: { type: String, required: true, trim: true, maxlength: 320 },
     heading: { type: String, required: true, trim: true, maxlength: 180 },
     intro: { type: String, required: true, trim: true, maxlength: 1200 },
+    highlights: {
+      type: [{ type: String, required: true, trim: true, maxlength: 240 }],
+      default: [],
+    },
     sections: { type: [SectionSchema], required: true },
     faqs: { type: [FaqSchema], required: true },
     photos: { type: [PhotoSchema], required: true },
+    resources: { type: [ResourceSchema], default: [] },
     status: { type: String, enum: ["draft", "published"], default: "draft" },
     publishedAt: { type: Date, default: null },
   },

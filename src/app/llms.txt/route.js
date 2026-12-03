@@ -1,14 +1,19 @@
 import en from "@/messages/en.json";
 import { siteUrl } from "@/lib/seo";
+import { getPublishedLandingPages } from "@/lib/generated-landing-pages";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET() {
   const { profile, home } = en;
   const services = Object.values(home.services)
     .map((s) => `- ${s.title}: ${s.description}`)
     .join("\n");
   const faq = home.faq.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n");
+  const publishedLandingPages = await getPublishedLandingPages().catch(() => []);
+  const landingPageLines = publishedLandingPages
+    .map((page) => `- [${page.title}](${siteUrl}/fr/lp/${page.slug}): ${page.keyword} — ${page.location}, Morocco`)
+    .join("\n");
 
   const body = `# Yelmouss
 
@@ -20,11 +25,12 @@ export function GET() {
 - [Home (Arabic)](${siteUrl}/ar): Services, approach, projects, stack and FAQ
 - [About](${siteUrl}/en/about): Experience, certifications and technology stack
 - [Contact](${siteUrl}/en/contact): Project inquiries
+- [Site map](${siteUrl}/fr/plan-du-site): Full directory of pages, services and local pages
 - [Custom applications](${siteUrl}/fr/applications-sur-mesure)
 - [Web platforms](${siteUrl}/fr/plateformes-web)
 - [Mobile applications](${siteUrl}/fr/application-mobile)
 - [Desktop applications](${siteUrl}/fr/application-desktop)
-
+${landingPageLines ? `\n## Local & specialized landing pages (French)\n${landingPageLines}\n` : ""}
 ## Services
 ${services}
 
@@ -42,6 +48,6 @@ ${faq}
 `;
 
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-cache, max-age=0" },
   });
 }
