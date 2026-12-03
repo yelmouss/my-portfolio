@@ -79,8 +79,8 @@ export default function LandingPageManager() {
   };
 
   const readSingleModelAttempt = async ({ model, index, total, signal }) => {
-    const basePercent = Math.round((index / total) * 90);
-    setProgressPercent(Math.max(2, basePercent));
+    const basePercent = Math.round(((index + 0.3) / total) * 90);
+    setProgressPercent(Math.max(3, basePercent));
     setProgressMessage(`Modèle ${index + 1}/${total} : ${model}…`);
 
     const response = await fetch("/api/admin/landing-pages/generate", {
@@ -89,27 +89,32 @@ export default function LandingPageManager() {
       body: JSON.stringify({ keyword, location, model }),
       signal,
     });
-    if (!response.ok) {
-      const result = await response.json().catch(() => ({}));
-      const error = new Error(
+
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/x-ndjson")) {
+      const payload = await response.json().catch(() => ({}));
+      if (response.ok && payload?.page) {
+        setProgressPercent(100);
+        setProgressMessage("Brouillon généré.");
+        return payload;
+      }
+      const message =
         response.status === 504
           ? `Temps dépassé sur ${model} (504).`
-          : result.error || `Erreur serveur (${response.status}) sur ${model}.`,
-      );
-      error.retryable = response.status >= 500 && response.status !== 503;
-      error.status = response.status;
+          : payload?.error || `Erreur serveur (${response.status}) sur ${model}.`;
+      const error = new Error(message);
+      error.retryable =
+        payload?.retryable !== undefined
+          ? Boolean(payload.retryable)
+          : response.status >= 422 && response.status !== 503;
+      error.status = payload?.errorStatus || response.status;
       throw error;
     }
 
-    if (!response.headers.get("content-type")?.includes("application/x-ndjson")) {
-      const error = new Error("Le serveur n’a pas démarré le flux de progression.");
-      error.retryable = true;
-      throw error;
-    }
     const reader = response.body?.getReader();
     if (!reader) {
       const error = new Error("Le navigateur ne peut pas lire la progression de la génération.");
-      error.retryable = false;
+      error.retryable = true;
       throw error;
     }
 
@@ -129,8 +134,8 @@ export default function LandingPageManager() {
       }
       if (event.type === "progress") {
         const stepSpan = 90 / total;
-        const pct = Math.min(98, Math.round(basePercent + (event.percent / 100) * stepSpan));
-        setProgressPercent(Math.max(2, pct));
+        const pct = Math.min(98, Math.round((index / total) * 90 + (event.percent / 100) * stepSpan));
+        setProgressPercent(Math.max(3, pct));
         setProgressMessage(`Modèle ${index + 1}/${total} (${model}) · ${event.message}`);
       } else if (event.type === "error") {
         streamError = new Error(event.error || `Échec sur ${model}.`);
@@ -355,11 +360,8 @@ export default function LandingPageManager() {
         <Stack spacing={{ xs: 2.5, md: 3 }} sx={{ alignSelf: "start", minWidth: 0 }}>
           <Card variant="outlined">
             <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
-              <Typography variant="h6" fontWeight={800} sx={{ mb: 1 }}>
+              <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>
                 Générer une page
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Les modèles OpenRouter gratuits actifs puis de secours sont testés un par un jusqu’à obtenir un brouillon valide, sans blocage de durée sur Vercel.
               </Typography>
               <Box component="form" onSubmit={generatePage}>
                 <Stack spacing={2}>

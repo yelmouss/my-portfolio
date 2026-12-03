@@ -296,7 +296,7 @@ export async function generateLandingPageCopy({
           { role: "user", content: userPrompt },
         ],
         apiKey,
-        Math.min(50000, modelRemaining),
+        Math.min(42000, modelRemaining),
         keyword,
         (chars) => {
           onProgress?.({

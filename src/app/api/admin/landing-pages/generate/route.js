@@ -33,6 +33,130 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
+async function runGeneration({ keyword, location, requestedModel, deadline, onProgress }) {
+  onProgress?.({
+    percent: 2,
+    message: requestedModel ? `Préparation (${requestedModel})…` : "Connexion et préparation des pages…",
+  });
+
+  await connectToDatabase();
+  const existingPages = await GeneratedLandingPage.find({})
+    .select("slug keyword location title heading intro sections faqs status")
+    .lean();
+  const existingStaticPages = [
+    ...nationalKeywordPages.map(({ slug }) => getNationalPage(slug)),
+    ...localCities.map(({ slug }) => getCityPage(slug)),
+  ];
+  const existingTopics = [
+    ...existingPages
+      .filter((page) => page.status === "published")
+      .map(({ keyword: pageKeyword, location: pageLocation, title }) => ({
+        keyword: pageKeyword,
+        location: pageLocation,
+        title,
+      })),
+    ...existingStaticPages.map((page) => ({
+      keyword: page.keyword,
+      location: page.place,
+      title: page.title,
+    })),
+  ];
+  onProgress?.({ percent: 5, message: "Pages existantes chargées." });
+
+  const { copy, usedModels, failedModels } = await generateLandingPageCopy({
+    keyword,
+    location,
+    existingTopics,
+    deadline,
+    model: requestedModel || undefined,
+    onProgress: ({ index, total, model, status, chars }) => {
+      const completed = status === "running" || status === "streaming" ? index - 1 : index;
+      const percent = 5 + Math.round((completed / total) * 80);
+      const message = status === "running"
+        ? `Modèle ${index}/${total} : ${model}`
+        : status === "streaming"
+          ? `Rédaction en cours (${chars} car.)…`
+          : status === "limited"
+            ? "Temps disponible écoulé sur cet appel."
+            : status === "success"
+              ? `Modèle ${index}/${total} terminé.`
+              : `Modèle ${index}/${total} indisponible, passage au suivant.`;
+      onProgress?.({ percent, message });
+    },
+  });
+
+  onProgress?.({ percent: 90, message: "Vérification de l’originalité du texte…" });
+  const pageCopy = {
+    ...copy,
+    keyword,
+    location,
+    photos: landingPagePhotos.map((photo) => ({
+      ...photo,
+      alt: `${photo.alt} — ${location}`,
+    })),
+    status: "draft",
+  };
+  const validated = validateLandingPageInput({
+    ...pageCopy,
+    slug: "brouillon",
+  });
+  if (validated.error) {
+    return {
+      ok: false,
+      retryable: true,
+      error: `Le contenu généré doit être corrigé : ${validated.error}`,
+    };
+  }
+
+  const similarPage = [...existingPages, ...existingStaticPages].find(
+    (page) => landingPageCopySimilarity(pageCopy, page) >= 0.52,
+  );
+  if (similarPage) {
+    return {
+      ok: false,
+      retryable: true,
+      error: "Le contenu ressemble trop à une autre LP.",
+    };
+  }
+
+  const baseSlug =
+    `${slugify(keyword)}-${slugify(location)}`.slice(0, 160).replace(/-+$/, "") ||
+    "page-locale";
+  const existingSlugs = new Set(existingPages.map((page) => page.slug));
+  let slug = baseSlug;
+  let suffix = 2;
+  while (existingSlugs.has(slug)) {
+    const ending = `-${suffix}`;
+    slug = `${baseSlug.slice(0, 160 - ending.length).replace(/-+$/, "")}${ending}`;
+    suffix += 1;
+  }
+
+  return {
+    ok: true,
+    page: { ...validated.page, slug },
+    usedModels,
+    failedModels,
+  };
+}
+
+function formatGenerationError(error) {
+  const rawMessage = error instanceof Error ? error.message : "";
+  const isConfigError = rawMessage.startsWith("OPENROUTER_API_KEY");
+  const message =
+    isConfigError ||
+    rawMessage.startsWith("Aucun modèle OpenRouter") ||
+    rawMessage.startsWith("Le temps disponible") ||
+    rawMessage.startsWith("OpenRouter") ||
+    rawMessage.startsWith("Le modèle")
+      ? rawMessage
+      : "Impossible de préparer la génération de la page.";
+  return {
+    retryable: !isConfigError,
+    errorStatus: error?.status || null,
+    error: message,
+  };
+}
+
 function progressResponse(run) {
   const encoder = new TextEncoder();
   let cancelled = false;
@@ -53,7 +177,7 @@ function progressResponse(run) {
           console.error("Unable to stream landing page generation.", {
             error: error.message,
           });
-          send({ type: "error", error: "Impossible de générer la page." });
+          send({ type: "error", retryable: true, error: "Impossible de générer la page." });
         })
         .finally(() => {
           if (!cancelled) controller.close();
@@ -96,134 +220,54 @@ export async function POST(request) {
     return json({ error: "Nom de modèle invalide." }, 400);
   }
 
-  const deadline = Date.now() + 52000;
-  return progressResponse(async (send) => {
-    send({
-      type: "progress",
-      percent: 2,
-      message: requestedModel ? `Préparation (${requestedModel})…` : "Connexion et préparation des pages…",
-    });
+  const deadline = Date.now() + 45000;
+
+  if (requestedModel) {
     try {
-      await connectToDatabase();
-      const existingPages = await GeneratedLandingPage.find({})
-        .select("slug keyword location title heading intro sections faqs status")
-        .lean();
-      const existingStaticPages = [
-        ...nationalKeywordPages.map(({ slug }) => getNationalPage(slug)),
-        ...localCities.map(({ slug }) => getCityPage(slug)),
-      ];
-      const existingTopics = [
-        ...existingPages
-          .filter((page) => page.status === "published")
-          .map(({ keyword: pageKeyword, location: pageLocation, title }) => ({
-            keyword: pageKeyword,
-            location: pageLocation,
-            title,
-          })),
-        ...existingStaticPages.map((page) => ({
-          keyword: page.keyword,
-          location: page.place,
-          title: page.title,
-        })),
-      ];
-      send({ type: "progress", percent: 5, message: "Pages existantes chargées." });
+      const outcome = await runGeneration({ keyword, location, requestedModel, deadline });
+      if (!outcome.ok) {
+        return json({ error: outcome.error, retryable: outcome.retryable }, 422);
+      }
+      return json({
+        page: outcome.page,
+        usedModels: outcome.usedModels,
+        failedModels: outcome.failedModels,
+      });
+    } catch (error) {
+      console.error("Unable to generate a landing page.", {
+        model: requestedModel,
+        error: error.message,
+        status: error?.status,
+      });
+      const details = formatGenerationError(error);
+      return json(details, details.retryable ? 422 : 503);
+    }
+  }
 
-      const { copy, usedModels, failedModels } = await generateLandingPageCopy({
+  return progressResponse(async (send) => {
+    try {
+      const outcome = await runGeneration({
         keyword,
         location,
-        existingTopics,
+        requestedModel: "",
         deadline,
-        model: requestedModel || undefined,
-        onProgress: ({ index, total, model, status, chars }) => {
-          const completed = status === "running" || status === "streaming" ? index - 1 : index;
-          const percent = 5 + Math.round((completed / total) * 80);
-          const message = status === "running"
-            ? `Modèle ${index}/${total} : ${model}`
-            : status === "streaming"
-              ? `Rédaction en cours (${chars} car.)…`
-              : status === "limited"
-                ? "Temps disponible écoulé sur cet appel."
-                : status === "success"
-                  ? `Modèle ${index}/${total} terminé.`
-                  : `Modèle ${index}/${total} indisponible, passage au suivant.`;
-          send({ type: "progress", percent, message });
-        },
+        onProgress: (event) => send({ type: "progress", ...event }),
       });
-
-      send({ type: "progress", percent: 90, message: "Vérification de l’originalité du texte…" });
-      const pageCopy = {
-        ...copy,
-        keyword,
-        location,
-        photos: landingPagePhotos.map((photo) => ({
-          ...photo,
-          alt: `${photo.alt} — ${location}`,
-        })),
-        status: "draft",
-      };
-      const validated = validateLandingPageInput({
-        ...pageCopy,
-        slug: "brouillon",
-      });
-      if (validated.error) {
-        send({
-          type: "error",
-          retryable: true,
-          error: `Le contenu généré doit être corrigé : ${validated.error}`,
-        });
+      if (!outcome.ok) {
+        send({ type: "error", retryable: outcome.retryable, error: outcome.error });
         return;
       }
-
-      const similarPage = [...existingPages, ...existingStaticPages].find(
-        (page) => landingPageCopySimilarity(pageCopy, page) >= 0.52,
-      );
-      if (similarPage) {
-        send({
-          type: "error",
-          retryable: true,
-          error: "Le contenu ressemble trop à une autre LP.",
-        });
-        return;
-      }
-
-      const baseSlug =
-        `${slugify(keyword)}-${slugify(location)}`.slice(0, 160).replace(/-+$/, "") ||
-        "page-locale";
-      const existingSlugs = new Set(existingPages.map((page) => page.slug));
-      let slug = baseSlug;
-      let suffix = 2;
-      while (existingSlugs.has(slug)) {
-        const ending = `-${suffix}`;
-        slug = `${baseSlug.slice(0, 160 - ending.length).replace(/-+$/, "")}${ending}`;
-        suffix += 1;
-      }
-
       send({
         type: "result",
         percent: 100,
         message: "Brouillon généré.",
-        page: { ...validated.page, slug },
-        usedModels,
-        failedModels,
+        page: outcome.page,
+        usedModels: outcome.usedModels,
+        failedModels: outcome.failedModels,
       });
     } catch (error) {
       console.error("Unable to generate a landing page.", { error: error.message, status: error?.status });
-      const rawMessage = error instanceof Error ? error.message : "";
-      const isConfigError = rawMessage.startsWith("OPENROUTER_API_KEY");
-      const message =
-        isConfigError ||
-        rawMessage.startsWith("Aucun modèle OpenRouter") ||
-        rawMessage.startsWith("Le temps disponible") ||
-        rawMessage.startsWith("OpenRouter") ||
-        rawMessage.startsWith("Le modèle")
-          ? rawMessage
-          : "Impossible de préparer la génération de la page.";
-      send({
-        type: "error",
-        retryable: !isConfigError,
-        errorStatus: error?.status || null,
-        error: message,
-      });
+      send({ type: "error", ...formatGenerationError(error) });
     }
   });
 }

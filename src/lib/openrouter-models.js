@@ -1,23 +1,35 @@
-// Modèles gratuits prioritaires puis modèles rapides payants en secours.
+// Modèles gratuits actifs vérifiés sur OpenRouter, suivis des modèles texte payants (rapides/économiques d'abord).
 export const freeLandingPageModels = [
   "openrouter/free",
-  "google/gemma-3-27b-it:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "mistralai/mistral-small-3.1-24b-instruct:free",
-  "deepseek/deepseek-chat-v3-0324:free",
-  "qwen/qwen3-32b:free",
-  "qwen/qwen-2.5-72b-instruct:free",
+  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "recursive/flint-v1.1:free",
+  "~recursive/flint-latest:free",
+  "nvidia/nemotron-3.5-lightning:free",
   "nvidia/nemotron-3.5-super-vl:free",
-  "nvidia/llama-3.3-nemotron-super-49b-v1:free",
-  "google/gemma-3-12b-it:free",
-  "nousresearch/hermes-3-llama-3.1-405b:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "baidu/ernie-5.5-flash-preview:free",
+  "liquid/lfm-3-1.7b:free",
 ];
 
 export const paidLandingPageModels = [
-  "google/gemini-2.0-flash-001",
+  "upstage/solar-mini-4-5",
+  "deepseek/deepseek-v4.1-flash",
+  "google/gemini-2.5-flash-lite",
   "openai/gpt-4o-mini",
-  "mistralai/mistral-small-24b-instruct-2501",
+  "upstage/solar-pro-4-contributor",
+  "inclusionai/ling-3.2-air",
+  "minimax/minimax-m4",
+  "amazon/ergo-1.0",
+  "stepfun/step-5",
+  "z-ai/glm-5.4",
+  "~moonshotai/kimi-pro-latest",
+  "~google/gemini-hydrogen-latest",
+  "~google/gemini-neon-latest",
+  "~google/gemini-carbon-latest",
   "deepseek/deepseek-chat",
+  "mistralai/mistral-small-24b-instruct-2501",
   "meta-llama/llama-3.3-70b-instruct",
 ];
 
@@ -25,7 +37,7 @@ export const paidLandingPageModels = [
 export const landingPageModels = [...freeLandingPageModels, ...paidLandingPageModels];
 
 const excludedFreeModels = new Set([
-  "~recursive/flint-latest:free",
+  "scaledown/toolcall:free",
   "particle-ai/particle-1:free",
 ]);
 
@@ -71,14 +83,8 @@ export async function getCandidateLandingPageModels(apiKey, timeoutMs = 4500) {
     for (const id of freeLandingPageModels) {
       if (id === "openrouter/free" || liveSet.has(id)) add(id);
     }
-    // Ajouter jusqu'à 10 autres modèles gratuits actifs découverts sur OpenRouter.
-    let extraCount = 0;
     for (const id of liveFreeIds) {
-      if (!seen.has(id)) {
-        add(id);
-        extraCount += 1;
-        if (extraCount >= 10) break;
-      }
+      add(id);
     }
   } else {
     for (const id of freeLandingPageModels) add(id);
