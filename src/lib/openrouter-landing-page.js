@@ -117,10 +117,7 @@ export async function generateLandingPageCopy({
   if (!apiKey) throw new Error("OPENROUTER_API_KEY n’est pas configurée.");
 
   if (landingPageModels.length === 0) {
-    throw new Error("Aucun modèle gratuit OpenRouter n’est configuré dans landingPageModels.");
-  }
-  if (landingPageModels.some((model) => typeof model !== "string" || !model.endsWith(":free"))) {
-    throw new Error("Les modèles configurés doivent se terminer par :free pour rester gratuits.");
+    throw new Error("Aucun modèle OpenRouter n’est configuré dans landingPageModels.");
   }
 
   const usedModels = [];
@@ -144,14 +141,14 @@ export async function generateLandingPageCopy({
           { role: "user", content: userPrompt },
         ],
         apiKey,
-        Math.min(7000, modelRemaining),
+        Math.min(25000, modelRemaining),
       );
       usedModels.push(usedModel);
       onProgress?.({ index: index + 1, total: landingPageModels.length, model: usedModel, status: "success" });
       return { copy, usedModels, failedModels };
     } catch (error) {
       failedModels.push(model);
-      console.error("OpenRouter free landing page model failed.", {
+      console.error("OpenRouter landing page model failed.", {
         model,
         error: error instanceof Error ? error.message : String(error),
       });
@@ -159,5 +156,5 @@ export async function generateLandingPageCopy({
     }
   }
 
-  throw new Error("Aucun modèle gratuit OpenRouter n’a pu générer un brouillon valide.");
+  throw new Error("Aucun modèle OpenRouter n’a pu générer un brouillon valide.");
 }

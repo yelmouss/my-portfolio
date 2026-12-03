@@ -1,9 +1,9 @@
 // Le premier brouillon valide arrête la boucle; garde ici l’ordre de préférence.
 export const landingPageModels = [
-  "~recursive/flint-latest:free",
   "nvidia/nemotron-3.5-super-vl:free",
-  "baidu/ernie-5.5-flash-preview:free",
-  "particle-ai/particle-1:free",
-  "nvidia/nemotron-3.5-lightning:free",
-  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "google/gemini-2.0-flash-001",
+  "openai/gpt-4o-mini",
+  "mistralai/mistral-small-24b-instruct-2501",
+  "deepseek/deepseek-chat",
+  "meta-llama/llama-3.3-70b-instruct",
 ];

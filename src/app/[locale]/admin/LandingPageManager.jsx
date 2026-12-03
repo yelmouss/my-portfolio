@@ -192,7 +192,7 @@ export default function LandingPageManager() {
             Pages locales (LP)
           </Typography>
           <Typography color="text.secondary">
-            Générez un brouillon avec un modèle gratuit OpenRouter, relisez-le, puis publiez-le quand il est prêt.
+            Générez un brouillon avec les modèles configurés OpenRouter, relisez-le, puis publiez-le quand il est prêt.
           </Typography>
         </Box>
         <Button
@@ -215,7 +215,7 @@ export default function LandingPageManager() {
       {notice && <Typography role="status" color="success.main" sx={{ mb: 2 }}>{notice}</Typography>}
       {modelsUsed.length > 0 && (
         <Typography color="text.secondary" variant="body2" sx={{ mb: 2 }}>
-          Modèle gratuit utilisé : {modelsUsed.join(", ")}
+          Modèle utilisé : {modelsUsed.join(", ")}
         </Typography>
       )}
 
