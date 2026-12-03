@@ -80,7 +80,7 @@ function formatDateFr(value) {
 }
 
 export default function GeneratedSeoLandingPage({ page, phone, relatedPages = [] }) {
-  const pageUrl = `${siteUrl}/fr/lp/${page.slug}`;
+  const pageUrl = `${siteUrl}/fr/article/${page.slug}`;
   const personId = `${siteUrl}/#person`;
   const businessId = `${siteUrl}/#business`;
   const websiteId = `${siteUrl}/#website`;
@@ -265,7 +265,14 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
         >
           {page.photos.map((photo) => (
             <Box key={photo.src} sx={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", borderRadius: 2, bgcolor: "action.hover" }}>
-              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                unoptimized={photo.src.toLowerCase().endsWith(".svg")}
+                sizes="(max-width: 600px) 100vw, 33vw"
+                style={{ objectFit: "cover" }}
+              />
             </Box>
           ))}
         </Box>
@@ -343,7 +350,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
             ))}
             {relatedPages.map((related) => (
               <Box component="li" key={related.slug}>
-                <Link href={`/fr/lp/${related.slug}`} className="text-[var(--primary)] hover:underline">
+                <Link href={`/fr/article/${related.slug}`} className="text-[var(--primary)] hover:underline">
                   {related.title}
                 </Link>
               </Box>

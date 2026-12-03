@@ -12,7 +12,7 @@ export async function GET() {
   const faq = home.faq.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n");
   const publishedLandingPages = await getPublishedLandingPages().catch(() => []);
   const landingPageLines = publishedLandingPages
-    .map((page) => `- [${page.title}](${siteUrl}/fr/lp/${page.slug}): ${page.keyword} — ${page.location}, Morocco`)
+    .map((page) => `- [${page.title}](${siteUrl}/fr/article/${page.slug}): ${page.keyword} — ${page.location}, Morocco`)
     .join("\n");
 
   const body = `# Yelmouss

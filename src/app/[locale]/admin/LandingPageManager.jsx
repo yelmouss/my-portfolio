@@ -521,7 +521,7 @@ export default function LandingPageManager() {
                     <Box sx={{ minWidth: 0 }}>
                       <Typography variant="h6" fontWeight={800}>Contenu et référencement</Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>
-                        URL : /fr/lp/{page.slug}
+                        URL : /fr/article/{page.slug}
                       </Typography>
                     </Box>
                     <Chip
@@ -841,7 +841,7 @@ export default function LandingPageManager() {
               {pageStatus === "published" && (
                 <Button
                   component="a"
-                  href={`/fr/lp/${page.slug}`}
+                  href={`/fr/article/${page.slug}`}
                   target="_blank"
                   rel="noreferrer"
                   startIcon={<OpenInNewRounded />}

@@ -176,7 +176,7 @@ export default async function SiteMapPage({ params }) {
           <Box component="section">
             <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.landingPages}</Typography>
             <PageLinks items={publishedLandingPages.map((page) => ({
-              href: `/lp/${page.slug}`,
+              href: `/article/${page.slug}`,
               label: page.title,
               locale: "fr",
             }))} />

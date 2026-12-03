@@ -14,9 +14,9 @@ export const freeLandingPageModels = [
 ];
 
 export const paidLandingPageModels = [
+  "google/gemini-2.5-flash-lite",
   "upstage/solar-mini-4-5",
   "deepseek/deepseek-v4.1-flash",
-  "google/gemini-2.5-flash-lite",
   "openai/gpt-4o-mini",
   "upstage/solar-pro-4-contributor",
   "inclusionai/ling-3.2-air",

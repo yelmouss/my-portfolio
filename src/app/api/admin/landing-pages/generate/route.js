@@ -1,8 +1,8 @@
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
+  getRandomStackPhotos,
   landingPageCopySimilarity,
-  landingPagePhotos,
   validateLandingPageInput,
 } from "@/lib/generated-landing-pages";
 import { getAdminSession } from "@/lib/require-admin";
@@ -90,10 +90,7 @@ async function runGeneration({ keyword, location, requestedModel, deadline, onPr
     ...copy,
     keyword,
     location,
-    photos: landingPagePhotos.map((photo) => ({
-      ...photo,
-      alt: `${photo.alt} — ${location}`,
-    })),
+    photos: getRandomStackPhotos(location, 3),
     status: "draft",
   };
   const validated = validateLandingPageInput({

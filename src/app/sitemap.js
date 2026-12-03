@@ -101,15 +101,15 @@ export default async function sitemap() {
     },
   }));
   const landingPageEntries = publishedLandingPages.map((page) => ({
-    url: `${siteUrl}/fr/lp/${page.slug}`,
+    url: `${siteUrl}/fr/article/${page.slug}`,
     lastModified: page.updatedAt,
     changeFrequency: "monthly",
     priority: 0.7,
     images: page.photos.map((photo) => `${siteUrl}${photo.src}`),
     alternates: {
       languages: {
-        fr: `${siteUrl}/fr/lp/${page.slug}`,
-        "x-default": `${siteUrl}/fr/lp/${page.slug}`,
+        fr: `${siteUrl}/fr/article/${page.slug}`,
+        "x-default": `${siteUrl}/fr/article/${page.slug}`,
       },
     },
   }));

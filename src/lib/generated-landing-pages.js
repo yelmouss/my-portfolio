@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { revalidatePath } from "next/cache";
 
 import { routing } from "@/i18n/routing";
@@ -5,7 +7,7 @@ import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import { isValidHttpsUrl } from "@/lib/landing-page-links";
 
-export const landingPagePhotos = [
+const legacyLandingPagePhotos = [
   {
     src: "/seo%20Photos/avec%20directrice%20WFM.jpg",
     alt: "Échange autour d’un projet numérique au Maroc",
@@ -20,8 +22,99 @@ export const landingPagePhotos = [
   },
 ];
 
+const fallbackStackFiles = [
+  "bootstrap.jpg",
+  "css.webp",
+  "expo.webp",
+  "express.png",
+  "firebase.png",
+  "html5.webp",
+  "IMG_0161.jpg",
+  "JavaScript.png",
+  "JavaScript.svg",
+  "laravel.webp",
+  "LOGO.webp",
+  "mongodb.svg",
+  "mysql.jpg",
+  "next.jpg",
+  "nextjs-original-wordmark.svg",
+  "PH.png",
+  "php.png",
+  "postgre.png",
+  "react-native.png",
+  "react.jpg",
+  "react.svg",
+  "tailwind.webp",
+];
+
+const stackAltLabels = {
+  "bootstrap.jpg": "Bootstrap — interface web responsive",
+  "css.webp": "CSS3 — design et mise en page moderne",
+  "expo.webp": "Expo — applications mobiles iOS et Android",
+  "express.png": "Express.js — API backend Node.js",
+  "firebase.png": "Firebase — authentification et base temps réel",
+  "html5.webp": "HTML5 — structure sémantique et accessibilité",
+  "IMG_0161.jpg": "Environnement de développement Yelmouss",
+  "JavaScript.png": "JavaScript — logique applicative et web",
+  "JavaScript.svg": "JavaScript — développement web moderne",
+  "laravel.webp": "Laravel — backend PHP structuré",
+  "LOGO.webp": "Yelmouss — développement logiciel sur mesure",
+  "mongodb.svg": "MongoDB — base de données documentaire",
+  "mysql.jpg": "MySQL — base de données relationnelle",
+  "next.jpg": "Next.js — applications web performantes et SEO",
+  "nextjs-original-wordmark.svg": "Next.js — framework React full-stack",
+  "PH.png": "Développement applicatif et intégration web",
+  "php.png": "PHP — services web et plateformes métier",
+  "postgre.png": "PostgreSQL — base de données robuste",
+  "react-native.png": "React Native — applications mobiles multiplateformes",
+  "react.jpg": "React — interfaces web réactives",
+  "react.svg": "React — architecture composants",
+  "tailwind.webp": "Tailwind CSS — design system sur mesure",
+};
+
+const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"]);
+
+function getStackFilenames() {
+  try {
+    const stackDir = path.join(process.cwd(), "public", "stack");
+    const files = fs
+      .readdirSync(stackDir, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase()))
+      .map((entry) => entry.name);
+    if (files.length >= 3) return files;
+  } catch {
+    // Fallback statique si le dossier n'est pas lisible au runtime
+  }
+  return fallbackStackFiles;
+}
+
+export function getRandomStackPhotos(location = "Maroc", count = 3) {
+  const files = [...getStackFilenames()];
+  for (let index = files.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [files[index], files[swapIndex]] = [files[swapIndex], files[index]];
+  }
+  return files.slice(0, count).map((filename) => {
+    const baseName = path.basename(filename, path.extname(filename)).replace(/[-_]+/g, " ");
+    const label = stackAltLabels[filename] || `Technologie ${baseName}`;
+    return {
+      src: `/stack/${filename}`,
+      alt: `${label} — ${location}`,
+    };
+  });
+}
+
+export const landingPagePhotos = legacyLandingPagePhotos;
+
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const allowedPhotoSources = new Set(landingPagePhotos.map(({ src }) => src));
+const legacyPhotoSources = new Set(legacyLandingPagePhotos.map(({ src }) => src));
+
+function getAllowedPhotoSources() {
+  return new Set([
+    ...legacyPhotoSources,
+    ...getStackFilenames().map((filename) => `/stack/${filename}`),
+  ]);
+}
 
 function isText(value, minLength, maxLength) {
   return typeof value === "string" && value.trim().length >= minLength && value.trim().length <= maxLength;
@@ -82,9 +175,10 @@ export function validateLandingPageInput(input) {
     faqs.push({ question: faq.question.trim(), answer: faq.answer.trim() });
   }
 
-  if (!Array.isArray(input.photos) || input.photos.length !== landingPagePhotos.length) {
-    return { error: "La page doit conserver les trois photos du portfolio." };
+  if (!Array.isArray(input.photos) || input.photos.length !== 3) {
+    return { error: "La page doit conserver trois photos." };
   }
+  const allowedPhotoSources = getAllowedPhotoSources();
   const photos = [];
   for (const photo of input.photos) {
     if (
@@ -168,6 +262,7 @@ export function revalidateLandingPageRoutes(slug) {
   }
   revalidatePath("/sitemap.xml");
   if (slug) {
+    revalidatePath(`/fr/article/${slug}`);
     revalidatePath(`/fr/lp/${slug}`);
   }
 }
