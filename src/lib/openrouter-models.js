@@ -1,4 +1,4 @@
-// Modèles gratuits actifs vérifiés sur OpenRouter, suivis des modèles texte payants (rapides/économiques d'abord).
+// Modèles payants prioritaires, suivis des modèles exclus puis des modèles gratuits.
 export const freeLandingPageModels = [
   "openrouter/free",
   "google/gemma-4-31b-it:free",
@@ -33,13 +33,19 @@ export const paidLandingPageModels = [
   "meta-llama/llama-3.3-70b-instruct",
 ];
 
-// Liste statique de secours utilisée si la découverte en ligne est indisponible.
-export const landingPageModels = [...paidLandingPageModels, ...freeLandingPageModels];
-
-const excludedFreeModels = new Set([
+export const excludedLandingPageModels = [
   "scaledown/toolcall:free",
   "particle-ai/particle-1:free",
-]);
+];
+
+const excludedFreeModels = new Set(excludedLandingPageModels);
+
+// Liste statique de secours utilisée si la découverte en ligne est indisponible.
+export const landingPageModels = [
+  ...paidLandingPageModels,
+  ...excludedLandingPageModels,
+  ...freeLandingPageModels,
+];
 
 function isValidLiveFreeTextModel(model) {
   if (!model || typeof model.id !== "string") return false;
@@ -75,7 +81,13 @@ export async function getCandidateLandingPageModels(apiKey, timeoutMs = 4500) {
     }
   };
 
-  // Toujours tenter le routeur officiel gratuit en premier.
+  // 1. Modèles payants en premier
+  for (const id of paidLandingPageModels) add(id);
+
+  // 2. Modèles exclus ensuite
+  for (const id of excludedLandingPageModels) add(id);
+
+  // 3. Modèles gratuits à la fin
   add("openrouter/free");
 
   if (Array.isArray(liveFreeIds) && liveFreeIds.length > 0) {
@@ -90,6 +102,5 @@ export async function getCandidateLandingPageModels(apiKey, timeoutMs = 4500) {
     for (const id of freeLandingPageModels) add(id);
   }
 
-  for (const id of paidLandingPageModels) add(id);
   return ordered;
 }
