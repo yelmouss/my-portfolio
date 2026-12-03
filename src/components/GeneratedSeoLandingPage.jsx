@@ -46,14 +46,13 @@ function renderRichText(text) {
       );
     } else if (isInternal) {
       nodes.push(
-        <MuiLink
+        <Link
           key={`${match.index}-${rawUrl}`}
-          component={Link}
           href={rawUrl}
-          underline="always"
+          className="underline underline-offset-4 text-[var(--primary)] hover:opacity-80"
         >
           {label}
-        </MuiLink>,
+        </Link>,
       );
     } else {
       nodes.push(fullMatch);
@@ -195,13 +194,13 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
       <Container component="main" maxWidth="md" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 10, md: 14 } }}>
         <Box component="nav" aria-label="Fil d’Ariane" sx={{ mb: 3 }}>
           <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} sx={{ typography: "body2", color: "text.secondary" }}>
-            <MuiLink component={Link} href="/fr" color="inherit" underline="hover">
+            <Link href="/fr" className="text-inherit hover:underline">
               Accueil
-            </MuiLink>
+            </Link>
             <span aria-hidden="true">/</span>
-            <MuiLink component={Link} href="/fr/plan-du-site" color="inherit" underline="hover">
+            <Link href="/fr/plan-du-site" className="text-inherit hover:underline">
               Plan du site
-            </MuiLink>
+            </Link>
             <span aria-hidden="true">/</span>
             <Typography component="span" variant="body2" color="text.primary">
               {page.keyword} · {page.location}
@@ -337,22 +336,22 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
           <Box component="ul" sx={{ m: 0, pl: 2.5, display: "grid", gap: 1 }}>
             {internalLinks.map((item) => (
               <Box component="li" key={item.href}>
-                <MuiLink component={Link} href={item.href} underline="hover">
+                <Link href={item.href} className="text-[var(--primary)] hover:underline">
                   {item.label}
-                </MuiLink>
+                </Link>
               </Box>
             ))}
             {relatedPages.map((related) => (
               <Box component="li" key={related.slug}>
-                <MuiLink component={Link} href={`/fr/lp/${related.slug}`} underline="hover">
+                <Link href={`/fr/lp/${related.slug}`} className="text-[var(--primary)] hover:underline">
                   {related.title}
-                </MuiLink>
+                </Link>
               </Box>
             ))}
             <Box component="li">
-              <MuiLink component={Link} href="/fr/plan-du-site" underline="hover">
+              <Link href="/fr/plan-du-site" className="text-[var(--primary)] hover:underline">
                 Toutes les pages locales et services (Plan du site)
-              </MuiLink>
+              </Link>
             </Box>
           </Box>
         </Box>
