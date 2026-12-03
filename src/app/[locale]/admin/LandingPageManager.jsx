@@ -18,8 +18,6 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
-import { landingPageModels } from "@/lib/openrouter-models";
-
 function updateParagraphs(value) {
   return value.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
 }
@@ -194,7 +192,7 @@ export default function LandingPageManager() {
             Pages locales (LP)
           </Typography>
           <Typography color="text.secondary">
-            Générez un brouillon avec OpenRouter, relisez-le, puis publiez-le quand il est prêt.
+            Générez un brouillon avec un modèle gratuit OpenRouter, relisez-le, puis publiez-le quand il est prêt.
           </Typography>
         </Box>
         <Button
@@ -217,8 +215,7 @@ export default function LandingPageManager() {
       {notice && <Typography role="status" color="success.main" sx={{ mb: 2 }}>{notice}</Typography>}
       {modelsUsed.length > 0 && (
         <Typography color="text.secondary" variant="body2" sx={{ mb: 2 }}>
-          Modèles utilisés dans la chaîne : {modelsUsed.join(" → ")}
-          {modelsUsed.length < landingPageModels.length && " (certains modèles n’ont pas répondu ; le brouillon reste modifiable)."}
+          Modèle gratuit utilisé : {modelsUsed.join(", ")}
         </Typography>
       )}
 
