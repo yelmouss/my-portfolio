@@ -15,7 +15,7 @@ import {
 } from "@/lib/local-seo-pages";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+export const maxDuration = 60;
 
 function json(data, status = 200) {
   return Response.json(data, {
