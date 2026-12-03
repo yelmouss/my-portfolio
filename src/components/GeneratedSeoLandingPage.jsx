@@ -192,7 +192,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <Container component="main" maxWidth="md" sx={{ pt: { xs: 10, md: 14 }, pb: { xs: 8, md: 14 } }}>
+      <Container component="main" maxWidth="md" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 10, md: 14 } }}>
         <Box component="nav" aria-label="Fil d’Ariane" sx={{ mb: 3 }}>
           <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} sx={{ typography: "body2", color: "text.secondary" }}>
             <MuiLink component={Link} href="/fr" color="inherit" underline="hover">

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
+import PortfolioDock from "@/components/PortfolioDock";
 import SeoLandingPage from "@/components/SeoLandingPage";
 import { getNationalPage, nationalKeywordPages } from "@/lib/local-seo-pages";
 import { buildPageMetadata } from "@/lib/seo";
@@ -32,5 +33,10 @@ export default async function NationalServicePage({ params }) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  return <SeoLandingPage page={page} phone={messages.profile.phone} />;
+  return (
+    <>
+      <PortfolioDock locale={locale} messages={messages} />
+      <SeoLandingPage page={page} phone={messages.profile.phone} />
+    </>
+  );
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
 import GeneratedSeoLandingPage from "@/components/GeneratedSeoLandingPage";
+import PortfolioDock from "@/components/PortfolioDock";
 import { getPublishedLandingPage, getRelatedLandingPages } from "@/lib/generated-landing-pages";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -46,10 +47,13 @@ export default async function GeneratedLandingPage({ params }) {
     getRelatedLandingPages(slug, 4),
   ]);
   return (
-    <GeneratedSeoLandingPage
-      page={page}
-      phone={messages.profile.phone}
-      relatedPages={relatedPages}
-    />
+    <>
+      <PortfolioDock locale={locale} messages={messages} />
+      <GeneratedSeoLandingPage
+        page={page}
+        phone={messages.profile.phone}
+        relatedPages={relatedPages}
+      />
+    </>
   );
 }
