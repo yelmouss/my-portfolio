@@ -192,7 +192,10 @@ export async function POST(request) {
       });
     } catch (error) {
       console.error("Unable to generate a landing page.", { error: error.message });
-      const message = error.message.includes("Aucun modèle OpenRouter")
+      const message = [
+        "Aucun modèle gratuit OpenRouter",
+        "Le temps disponible",
+      ].some((prefix) => error.message.startsWith(prefix))
         ? error.message
         : "Impossible de préparer la génération de la page.";
       send({ type: "error", error: message });

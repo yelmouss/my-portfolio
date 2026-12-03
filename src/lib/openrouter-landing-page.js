@@ -1,7 +1,3 @@
-import { landingPageModels } from "@/lib/openrouter-models";
-
-export { landingPageModels } from "@/lib/openrouter-models";
-
 const systemPrompt = `Tu es rédacteur SEO francophone pour le site portfolio de Yassine EL MOUSS, développeur web et logiciel indépendant au Maroc.
 Rédige un contenu original, utile et naturel, sans bourrage de mots-clés ni répétition artificielle de la localité. Ne prétends pas qu'une agence, une équipe, un bureau local, un tarif, une disponibilité, un client ou un résultat existe si ce n'est pas indiqué dans les données. N'invente aucun avis ou témoignage : les vrais avis Google seront chargés séparément sur la page.
 La page doit réellement répondre à l'intention de recherche et différencier le service et la localité dans chaque section. Évite les formules génériques recyclables et toute reprise de texte des autres pages.
@@ -102,7 +98,10 @@ async function requestModel(model, messages, apiKey, timeoutMs) {
   }
   const content = result?.choices?.[0]?.message?.content;
   if (!content) throw new Error("OpenRouter n’a retourné aucun texte.");
-  return validateGeneratedCopy(parseJsonContent(content));
+  return {
+    copy: validateGeneratedCopy(parseJsonContent(content)),
+    model: result.model || model,
+  };
 }
 
 export async function generateLandingPageCopy({
@@ -115,65 +114,31 @@ export async function generateLandingPageCopy({
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY n’est pas configurée.");
 
-  const usedModels = [];
-  const failedModels = [];
-  let copy = null;
-  for (let index = 0; index < landingPageModels.length; index += 1) {
-    const model = landingPageModels[index];
-    const remaining = deadline - Date.now();
-    if (remaining < 1000) {
-      failedModels.push(...landingPageModels.slice(index));
-      onProgress?.({
-        index: landingPageModels.length,
-        total: landingPageModels.length,
-        model: null,
-        status: "limited",
-      });
-      break;
-    }
+  const remaining = deadline - Date.now();
+  if (remaining < 1000) throw new Error("Le temps disponible pour la génération est écoulé.");
 
-    const modelTimeout = 7000;
-    onProgress?.({
-      index: index + 1,
-      total: landingPageModels.length,
+  const model = "openrouter/free";
+  onProgress?.({ index: 1, total: 1, model, status: "running" });
+  const userPrompt = `Crée une page de destination originale. Mot-clé : ${keyword}. Localité : ${location}. Le développeur travaille à distance depuis le Maroc, sans présumer d'une présence physique dans la ville.\n\nSujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}\n\nRédige des conseils et éléments concrets liés à ce service et à cette localité, sans faits inventés.`;
+
+  try {
+    const { copy, model: usedModel } = await requestModel(
       model,
-      status: "running",
+      [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      apiKey,
+      Math.min(25000, remaining),
+    );
+    onProgress?.({ index: 1, total: 1, model: usedModel, status: "success" });
+    return { copy, usedModels: [usedModel], failedModels: [] };
+  } catch (error) {
+    onProgress?.({ index: 1, total: 1, model, status: "failed" });
+    console.error("OpenRouter free landing page model failed.", {
+      model,
+      error: error instanceof Error ? error.message : String(error),
     });
-    const userPrompt = copy
-      ? `Améliore récursivement ce brouillon pour le rendre plus précis, fluide, utile et distinct des autres pages. Conserve les informations vraies, améliore les formulations et retourne le même schéma JSON. Mot-clé : ${keyword}. Localité : ${location}.\n\nBrouillon à retravailler :\n${JSON.stringify(copy)}`
-      : `Crée une page de destination originale. Mot-clé : ${keyword}. Localité : ${location}. Le développeur travaille à distance depuis le Maroc, sans présumer d'une présence physique dans la ville.\n\nSujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}\n\nRédige des conseils et éléments concrets liés à ce service et à cette localité, sans faits inventés.`;
-
-    let succeeded = false;
-    try {
-      copy = await requestModel(
-        model,
-        [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-        apiKey,
-        Math.min(modelTimeout, remaining),
-      );
-      usedModels.push(model);
-      succeeded = true;
-    } catch (error) {
-      failedModels.push(model);
-      console.error("OpenRouter landing page model failed.", {
-        model,
-        error: error.message,
-      });
-    } finally {
-      onProgress?.({
-        index: index + 1,
-        total: landingPageModels.length,
-        model,
-        status: succeeded ? "success" : "failed",
-      });
-    }
+    throw new Error("Aucun modèle gratuit OpenRouter n’a pu générer un brouillon valide.");
   }
-
-  if (!copy) {
-    throw new Error("Aucun modèle OpenRouter n’a pu générer un brouillon valide.");
-  }
-  return { copy, usedModels, failedModels };
 }
