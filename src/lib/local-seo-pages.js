@@ -97,6 +97,11 @@ export const nationalKeywordPages = [
     angle: "la clarté des règles, la fiabilité des données et l’expérience quotidienne des équipes",
     audience: "organisations avec des équipes, responsables opérationnels et porteurs de projet",
     service: "développement d’outils WFM",
+    photos: [
+      { src: "/stack/wfm-workforce-management.jpg", alt: "WFM — outils de Workforce Management" },
+      { src: "/stack/firebase.png", alt: "Firebase — authentification et base temps réel" },
+      { src: "/stack/IMG_0161.jpg", alt: "Environnement de développement Yelmouss" },
+    ],
     faqs: [
       ["Que signifie WFM ?", "WFM signifie Workforce Management. Selon l’organisation, cela peut couvrir la planification des effectifs, les horaires, le suivi de l’activité et des processus associés. Le périmètre varie selon les règles et les outils utilisés."],
       ["Développez-vous un logiciel WFM prêt à l’emploi ?", "Cette page présente un accompagnement de développement et de cadrage, pas un produit WFM standard à souscrire. Les besoins et intégrations sont étudiés avant toute proposition."],
@@ -280,7 +285,7 @@ export function getNationalPage(slug) {
     place: "Maroc",
     sections: nationalSections(page),
     faqs: page.faqs,
-    photos: [
+    photos: page.photos || [
       { src: "/seo%20Photos/avec%20directrice%20WFM.jpg", alt: "Échange autour des besoins de Workforce Management" },
       { src: "/projects/letstalkjob.webp", alt: "Exemple de plateforme web développée par Yelmouss" },
       { src: "/stack/react-native.png", alt: "Technologie mobile React Native" },
