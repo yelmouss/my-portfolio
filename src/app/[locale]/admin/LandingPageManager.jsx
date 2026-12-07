@@ -31,6 +31,13 @@ import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import TableSortLabel from "@mui/material/TableSortLabel";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
@@ -50,6 +57,21 @@ function formatPhotoSourceLabel(src) {
   }
 }
 
+const pageSortColumns = [
+  { id: "title", label: "Titre" },
+  { id: "keyword", label: "Mot-clé" },
+  { id: "location", label: "Localité" },
+  { id: "status", label: "Statut" },
+  { id: "updatedAt", label: "Mise à jour" },
+];
+
+function formatUpdatedAt(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" }).format(date);
+}
+
 function formatSuggestedAlt(photoItem, location) {
   if (!photoItem) return "";
   const base = (photoItem.defaultAlt || photoItem.filename || "Photo portfolio").trim();
@@ -62,6 +84,11 @@ export default function LandingPageManager() {
   const [pages, setPages] = useState([]);
   const [keyword, setKeyword] = useState("");
   const [location, setLocation] = useState("");
+  const [customPrompt, setCustomPrompt] = useState("");
+  const [listQuery, setListQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("updatedAt");
+  const [sortDir, setSortDir] = useState("desc");
   const [page, setPage] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -204,6 +231,39 @@ export default function LandingPageManager() {
     });
   }, [availablePhotos, pickerFolder, pickerSearch]);
 
+  const visiblePages = useMemo(() => {
+    const query = listQuery.trim().toLowerCase();
+    const filtered = pages.filter((item) => {
+      if (statusFilter !== "all" && item.status !== statusFilter) return false;
+      if (!query) return true;
+      return [item.title, item.keyword, item.location, item.slug, item.heading]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(query);
+    });
+    const direction = sortDir === "asc" ? 1 : -1;
+    return [...filtered].sort((left, right) => {
+      if (sortBy === "updatedAt") {
+        const leftTime = new Date(left.updatedAt || 0).getTime();
+        const rightTime = new Date(right.updatedAt || 0).getTime();
+        return (leftTime - rightTime) * direction;
+      }
+      return String(left[sortBy] || "").localeCompare(String(right[sortBy] || ""), "fr", {
+        sensitivity: "base",
+      }) * direction;
+    });
+  }, [listQuery, pages, sortBy, sortDir, statusFilter]);
+
+  const handleSort = (columnId) => {
+    if (sortBy === columnId) {
+      setSortDir((current) => (current === "asc" ? "desc" : "asc"));
+      return;
+    }
+    setSortBy(columnId);
+    setSortDir(columnId === "updatedAt" ? "desc" : "asc");
+  };
+
   const photoCounts = useMemo(() => {
     let seo = 0;
     let stack = 0;
@@ -233,6 +293,7 @@ export default function LandingPageManager() {
     setProgressMessage(`Modèle ${index + 1}/${total} : ${model}…`);
 
     const hasPreferredPhotos = preferredPhotos.some(Boolean);
+    const trimmedPrompt = customPrompt.trim();
     const response = await fetch("/api/admin/landing-pages/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -240,6 +301,7 @@ export default function LandingPageManager() {
         keyword,
         location,
         model,
+        ...(trimmedPrompt ? { customPrompt: trimmedPrompt } : {}),
         ...(hasPreferredPhotos
           ? { photos: preferredPhotos.map((item) => (item ? { src: item.src } : null)) }
           : {}),
@@ -500,6 +562,166 @@ export default function LandingPageManager() {
 
       {error && <Typography role="alert" color="error" sx={{ mb: 2, overflowWrap: "anywhere" }}>{error}</Typography>}
       {notice && <Typography role="status" color="success.main" sx={{ mb: 2, overflowWrap: "anywhere" }}>{notice}</Typography>}
+
+      <Card variant="outlined" sx={{ mb: { xs: 2.5, md: 3 } }}>
+        <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={1.5}
+            alignItems={{ xs: "stretch", md: "center" }}
+            justifyContent="space-between"
+            sx={{ mb: 2 }}
+          >
+            <Box sx={{ minWidth: 0 }}>
+              <Typography variant="h6" fontWeight={800}>
+                LP enregistrées ({visiblePages.length}{visiblePages.length === pages.length ? "" : ` / ${pages.length}`})
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Filtrez et triez les pages, puis ouvrez-en une pour la relire.
+              </Typography>
+            </Box>
+            <TextField
+              size="small"
+              placeholder="Filtrer par titre, mot-clé, localité ou slug…"
+              value={listQuery}
+              onChange={(event) => setListQuery(event.target.value)}
+              sx={{ minWidth: { md: 320 }, width: { xs: "100%", md: 360 } }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchRounded fontSize="small" />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Stack>
+          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
+            {[
+              { id: "all", label: `Toutes (${pages.length})` },
+              { id: "published", label: `Publiées (${pages.filter((item) => item.status === "published").length})` },
+              { id: "draft", label: `Brouillons (${pages.filter((item) => item.status !== "published").length})` },
+            ].map((option) => (
+              <Chip
+                key={option.id}
+                label={option.label}
+                color={statusFilter === option.id ? "primary" : "default"}
+                variant={statusFilter === option.id ? "filled" : "outlined"}
+                onClick={() => setStatusFilter(option.id)}
+              />
+            ))}
+          </Stack>
+          {pages.length === 0 ? (
+            <Typography variant="body2" color="text.secondary">Aucune LP enregistrée.</Typography>
+          ) : visiblePages.length === 0 ? (
+            <Typography variant="body2" color="text.secondary">Aucune LP ne correspond à ce filtre.</Typography>
+          ) : (
+            <TableContainer sx={{ maxHeight: 420 }}>
+              <Table size="small" stickyHeader aria-label="Pages locales enregistrées">
+                <TableHead>
+                  <TableRow>
+                    {pageSortColumns.map((column) => (
+                      <TableCell key={column.id} sortDirection={sortBy === column.id ? sortDir : false}>
+                        <TableSortLabel
+                          active={sortBy === column.id}
+                          direction={sortBy === column.id ? sortDir : "asc"}
+                          onClick={() => handleSort(column.id)}
+                        >
+                          {column.label}
+                        </TableSortLabel>
+                      </TableCell>
+                    ))}
+                    <TableCell align="right">Actions</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {visiblePages.map((item) => {
+                    const selected = page?._id === item._id;
+                    const published = item.status === "published";
+                    return (
+                      <TableRow
+                        key={item._id}
+                        hover
+                        selected={selected}
+                        tabIndex={0}
+                        onClick={() => {
+                          setPage(item);
+                          setError("");
+                          setNotice("");
+                          setModelsUsed([]);
+                          window.requestAnimationFrame(() => {
+                            editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                          });
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key !== "Enter" && event.key !== " ") return;
+                          event.preventDefault();
+                          setPage(item);
+                          setError("");
+                          setNotice("");
+                          setModelsUsed([]);
+                          window.requestAnimationFrame(() => {
+                            editorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                          });
+                        }}
+                        sx={{ cursor: "pointer" }}
+                      >
+                        <TableCell sx={{ maxWidth: 280 }}>
+                          <Typography variant="body2" fontWeight={700} noWrap title={item.title}>
+                            {item.title}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" noWrap sx={{ display: "block" }}>
+                            /fr/article/{item.slug}
+                          </Typography>
+                        </TableCell>
+                        <TableCell sx={{ maxWidth: 180 }}>
+                          <Typography variant="body2" noWrap title={item.keyword}>{item.keyword}</Typography>
+                        </TableCell>
+                        <TableCell>{item.location}</TableCell>
+                        <TableCell>
+                          <Chip
+                            size="small"
+                            label={published ? "Publiée" : "Brouillon"}
+                            color={published ? "success" : "default"}
+                            variant="outlined"
+                          />
+                        </TableCell>
+                        <TableCell sx={{ whiteSpace: "nowrap" }}>{formatUpdatedAt(item.updatedAt)}</TableCell>
+                        <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                          {published && (
+                            <IconButton
+                              component="a"
+                              href={`/fr/article/${item.slug}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Voir ${item.title}`}
+                              title="Voir la page publiée"
+                              onClick={(event) => event.stopPropagation()}
+                            >
+                              <OpenInNewRounded fontSize="small" />
+                            </IconButton>
+                          )}
+                          <IconButton
+                            aria-label={`Supprimer ${item.title}`}
+                            title="Supprimer la LP"
+                            color="error"
+                            disabled={busy}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              deletePage(item);
+                            }}
+                          >
+                            <DeleteOutlineRounded fontSize="small" />
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
+        </CardContent>
+      </Card>
       {modelsUsed.length > 0 && (
         <Typography color="text.secondary" variant="body2" sx={{ mb: 2, overflowWrap: "anywhere" }}>
           Modèle utilisé : {modelsUsed.join(", ")}
@@ -537,6 +759,17 @@ export default function LandingPageManager() {
                     onChange={(event) => setLocation(event.target.value)}
                     required
                     inputProps={{ maxLength: 100 }}
+                  />
+                  <TextField
+                    fullWidth
+                    label="Instructions pour l’IA (facultatif)"
+                    placeholder="Ex. : insister sur Next.js et le e-commerce, ton plus direct, éviter les tarifs."
+                    value={customPrompt}
+                    onChange={(event) => setCustomPrompt(event.target.value)}
+                    multiline
+                    minRows={3}
+                    inputProps={{ maxLength: 1000 }}
+                    helperText={`${customPrompt.trim().length}/1000 · envoyées avec la demande de génération si vous les renseignez`}
                   />
                   <Box>
                     <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
@@ -631,85 +864,6 @@ export default function LandingPageManager() {
             </CardContent>
           </Card>
 
-          <Card variant="outlined">
-            <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
-              <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>
-                LP enregistrées ({pages.length})
-              </Typography>
-              {pages.length === 0 && (
-                <Typography variant="body2" color="text.secondary">Aucune LP enregistrée.</Typography>
-              )}
-              <Stack
-                spacing={1}
-                sx={{
-                  maxHeight: { xs: 280, lg: "none" },
-                  overflowY: { xs: "auto", lg: "visible" },
-                  pr: { xs: 0.5, lg: 0 },
-                }}
-              >
-                {pages.map((item) => {
-                  const selected = page?._id === item._id;
-                  return (
-                    <Stack key={item._id} direction="row" alignItems="center" spacing={0.75} sx={{ minWidth: 0 }}>
-                      <Button
-                        variant={selected ? "contained" : "outlined"}
-                        onClick={() => {
-                          setPage(item);
-                          setError("");
-                          setNotice("");
-                          setModelsUsed([]);
-                          scrollToEditorOnMobile();
-                        }}
-                        sx={{
-                          flex: 1,
-                          minWidth: 0,
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 1,
-                          py: 1,
-                          px: 1.5,
-                          textAlign: "left",
-                          textTransform: "none",
-                        }}
-                      >
-                        <Box sx={{ minWidth: 0, flex: 1 }}>
-                          <Typography noWrap variant="body2" fontWeight={600}>{item.title}</Typography>
-                          <Typography
-                            noWrap
-                            variant="caption"
-                            sx={{
-                              display: "block",
-                              color: selected ? "inherit" : "text.secondary",
-                              opacity: selected ? 0.85 : 1,
-                            }}
-                          >
-                            {item.location} · {item.status === "published" ? "Publiée" : "Brouillon"}
-                          </Typography>
-                        </Box>
-                        <Chip
-                          size="small"
-                          label={item.status === "published" ? "En ligne" : "Brouillon"}
-                          color={item.status === "published" ? "success" : "default"}
-                          variant={selected ? "filled" : "outlined"}
-                          sx={{ flexShrink: 0 }}
-                        />
-                      </Button>
-                      <IconButton
-                        aria-label={`Supprimer ${item.title}`}
-                        title="Supprimer la LP"
-                        color="error"
-                        disabled={busy}
-                        onClick={() => deletePage(item)}
-                        sx={{ flexShrink: 0 }}
-                      >
-                        <DeleteOutlineRounded />
-                      </IconButton>
-                    </Stack>
-                  );
-                })}
-              </Stack>
-            </CardContent>
-          </Card>
         </Stack>
 
         <Box ref={editorRef} sx={{ minWidth: 0, scrollMarginTop: 16 }}>

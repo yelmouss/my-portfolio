@@ -33,7 +33,15 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
-async function runGeneration({ keyword, location, requestedModel, preferredPhotos, deadline, onProgress }) {
+async function runGeneration({
+  keyword,
+  location,
+  requestedModel,
+  preferredPhotos,
+  customPrompt,
+  deadline,
+  onProgress,
+}) {
   onProgress?.({
     percent: 2,
     message: requestedModel ? `Préparation (${requestedModel})…` : "Connexion et préparation des pages…",
@@ -67,6 +75,7 @@ async function runGeneration({ keyword, location, requestedModel, preferredPhoto
     keyword,
     location,
     existingTopics,
+    customPrompt,
     deadline,
     model: requestedModel || undefined,
     onProgress: ({ index, total, model, status, chars }) => {
@@ -210,6 +219,7 @@ export async function POST(request) {
   const keyword = typeof input?.keyword === "string" ? input.keyword.trim() : "";
   const location = typeof input?.location === "string" ? input.location.trim() : "";
   const requestedModel = typeof input?.model === "string" ? input.model.trim() : "";
+  const customPrompt = typeof input?.customPrompt === "string" ? input.customPrompt.trim() : "";
   const preferredPhotos = Array.isArray(input?.photos) ? input.photos.slice(0, 3) : [];
   if (keyword.length < 2 || keyword.length > 120 || location.length < 2 || location.length > 100) {
     return json({ error: "Renseignez un mot-clé et une localité valides." }, 400);
@@ -217,12 +227,22 @@ export async function POST(request) {
   if (requestedModel.length > 160) {
     return json({ error: "Nom de modèle invalide." }, 400);
   }
+  if (customPrompt.length > 1000) {
+    return json({ error: "Les instructions complémentaires ne doivent pas dépasser 1000 caractères." }, 400);
+  }
 
   const deadline = Date.now() + 45000;
 
   if (requestedModel) {
     try {
-      const outcome = await runGeneration({ keyword, location, requestedModel, preferredPhotos, deadline });
+      const outcome = await runGeneration({
+        keyword,
+        location,
+        requestedModel,
+        preferredPhotos,
+        customPrompt,
+        deadline,
+      });
       if (!outcome.ok) {
         return json({ error: outcome.error, retryable: outcome.retryable }, 422);
       }
@@ -249,6 +269,7 @@ export async function POST(request) {
         location,
         requestedModel: "",
         preferredPhotos,
+        customPrompt,
         deadline,
         onProgress: (event) => send({ type: "progress", ...event }),
       });

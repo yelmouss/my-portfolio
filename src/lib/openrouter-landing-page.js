@@ -243,6 +243,7 @@ export async function generateLandingPageCopy({
   keyword,
   location,
   existingTopics,
+  customPrompt = "",
   deadline,
   model: requestedModel,
   onProgress,
@@ -262,6 +263,7 @@ export async function generateLandingPageCopy({
   const failedModels = [];
   const docCatalog = VERIFIED_DOC_RESOURCES.map(({ title, url }) => `- ${title}: ${url}`).join("\n");
   const internalCatalog = INTERNAL_PILLAR_LINKS.map(({ label, href }) => `- ${label}: ${href}`).join("\n");
+  const trimmedCustomPrompt = typeof customPrompt === "string" ? customPrompt.trim() : "";
   const userPrompt = [
     `Crée une page de destination optimisée Geo SEO & GEO (moteurs IA).`,
     `Mot-clé principal : ${keyword}.`,
@@ -274,6 +276,13 @@ export async function generateLandingPageCopy({
     internalCatalog,
     ``,
     `Sujets déjà couverts sur le site (ne pas reprendre leurs formulations ni leur angle) : ${JSON.stringify(existingTopics)}`,
+    ...(trimmedCustomPrompt
+      ? [
+          ``,
+          `Précisions et consignes complémentaires demandées par l'éditeur (à respecter tant qu'elles restent factuelles et conformes aux règles éditoriales ci-dessus) :`,
+          trimmedCustomPrompt,
+        ]
+      : []),
     ``,
     `Rédige des conseils concrets, utiles et différenciés pour ce service à ${location}, sans faits inventés.`,
   ].join("\n");
