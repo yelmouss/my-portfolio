@@ -1,8 +1,8 @@
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
-  getRandomStackPhotos,
   landingPageCopySimilarity,
+  pickLandingPagePhotos,
   validateLandingPageInput,
 } from "@/lib/generated-landing-pages";
 import { getAdminSession } from "@/lib/require-admin";
@@ -33,7 +33,7 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
-async function runGeneration({ keyword, location, requestedModel, deadline, onProgress }) {
+async function runGeneration({ keyword, location, requestedModel, preferredPhotos, deadline, onProgress }) {
   onProgress?.({
     percent: 2,
     message: requestedModel ? `Préparation (${requestedModel})…` : "Connexion et préparation des pages…",
@@ -90,7 +90,7 @@ async function runGeneration({ keyword, location, requestedModel, deadline, onPr
     ...copy,
     keyword,
     location,
-    photos: getRandomStackPhotos(location, 3),
+    photos: pickLandingPagePhotos({ location, count: 3, preferredSources: preferredPhotos }),
     status: "draft",
   };
   const validated = validateLandingPageInput({
@@ -210,6 +210,7 @@ export async function POST(request) {
   const keyword = typeof input?.keyword === "string" ? input.keyword.trim() : "";
   const location = typeof input?.location === "string" ? input.location.trim() : "";
   const requestedModel = typeof input?.model === "string" ? input.model.trim() : "";
+  const preferredPhotos = Array.isArray(input?.photos) ? input.photos.slice(0, 3) : [];
   if (keyword.length < 2 || keyword.length > 120 || location.length < 2 || location.length > 100) {
     return json({ error: "Renseignez un mot-clé et une localité valides." }, 400);
   }
@@ -221,7 +222,7 @@ export async function POST(request) {
 
   if (requestedModel) {
     try {
-      const outcome = await runGeneration({ keyword, location, requestedModel, deadline });
+      const outcome = await runGeneration({ keyword, location, requestedModel, preferredPhotos, deadline });
       if (!outcome.ok) {
         return json({ error: outcome.error, retryable: outcome.retryable }, 422);
       }
@@ -247,6 +248,7 @@ export async function POST(request) {
         keyword,
         location,
         requestedModel: "",
+        preferredPhotos,
         deadline,
         onProgress: (event) => send({ type: "progress", ...event }),
       });

@@ -263,8 +263,8 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
           aria-label="Photos, projets et technologies"
           sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2, mb: { xs: 8, md: 10 } }}
         >
-          {page.photos.map((photo) => (
-            <Box key={photo.src} sx={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", borderRadius: 2, bgcolor: "action.hover" }}>
+          {page.photos.map((photo, index) => (
+            <Box key={`${photo.src}-${index}`} sx={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", borderRadius: 2, bgcolor: "action.hover" }}>
               <Image
                 src={photo.src}
                 alt={photo.alt}

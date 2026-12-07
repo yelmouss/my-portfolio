@@ -22,6 +22,13 @@ const legacyLandingPagePhotos = [
   },
 ];
 
+const fallbackSeoPhotoFiles = [
+  "avec directrice WFM.jpg",
+  "Hackathon.jpg",
+  "team.jpg",
+  "Yassine ELMOUSS.jpg",
+];
+
 const fallbackStackFiles = [
   "bootstrap.jpg",
   "css.webp",
@@ -44,8 +51,19 @@ const fallbackStackFiles = [
   "react-native.png",
   "react.jpg",
   "react.svg",
+  "Shopify_logo_2018.svg.webp",
   "tailwind.webp",
+  "wfm-workforce-management.jpg",
+  "WooCommerce_logo_(2015).svg.webp",
+  "WordPress-logotype.png",
 ];
+
+const seoPhotoAltLabels = {
+  "avec directrice WFM.jpg": "Échange professionnel autour d’un projet numérique et WFM",
+  "Hackathon.jpg": "Participation à un hackathon et conception logicielle",
+  "team.jpg": "Atelier de travail et collaboration projet Yelmouss",
+  "Yassine ELMOUSS.jpg": "Yassine EL MOUSS, développeur logiciel indépendant",
+};
 
 const stackAltLabels = {
   "bootstrap.jpg": "Bootstrap — interface web responsive",
@@ -69,39 +87,173 @@ const stackAltLabels = {
   "react-native.png": "React Native — applications mobiles multiplateformes",
   "react.jpg": "React — interfaces web réactives",
   "react.svg": "React — architecture composants",
+  "Shopify_logo_2018.svg.webp": "Shopify — boutique e-commerce et intégrations",
   "tailwind.webp": "Tailwind CSS — design system sur mesure",
+  "wfm-workforce-management.jpg": "WFM — outils de Workforce Management",
+  "WooCommerce_logo_(2015).svg.webp": "WooCommerce — vente en ligne sur mesure",
+  "WordPress-logotype.png": "WordPress — site éditorial et vitrine",
 };
 
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"]);
 
-function getStackFilenames() {
+const PHOTO_FOLDERS = [
+  {
+    id: "seo Photos",
+    dirName: "seo Photos",
+    label: "seo Photos",
+    fallbackFiles: fallbackSeoPhotoFiles,
+  },
+  {
+    id: "stack",
+    dirName: "stack",
+    label: "stack",
+    fallbackFiles: fallbackStackFiles,
+  },
+];
+
+function readImageEntriesRecursive(rootDir, currentDir = rootDir, prefix = "") {
+  const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+  const results = [];
+  for (const entry of entries) {
+    if (entry.name.startsWith(".")) continue;
+    const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const fullPath = path.join(currentDir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...readImageEntriesRecursive(rootDir, fullPath, relativePath));
+    } else if (entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase())) {
+      results.push(relativePath);
+    }
+  }
+  return results;
+}
+
+function getFolderFilenames(dirName, fallbackFiles) {
   try {
-    const stackDir = path.join(process.cwd(), "public", "stack");
-    const files = fs
-      .readdirSync(stackDir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && imageExtensions.has(path.extname(entry.name).toLowerCase()))
-      .map((entry) => entry.name);
-    if (files.length >= 3) return files;
+    const dirPath = path.join(process.cwd(), "public", dirName);
+    const files = readImageEntriesRecursive(dirPath);
+    return files.sort((first, second) => first.localeCompare(second, "fr", { sensitivity: "base" }));
   } catch {
     // Fallback statique si le dossier n'est pas lisible au runtime
   }
-  return fallbackStackFiles;
+  return [...fallbackFiles];
+}
+
+function toPublicImageSrc(dirName, relativePath) {
+  const segments = [dirName, ...relativePath.split("/")];
+  return `/${segments.map((segment) => encodeURIComponent(segment)).join("/")}`;
+}
+
+export function buildPhotoAlt(folder, relativePath, location = "") {
+  const filename = path.posix.basename(relativePath);
+  const baseName = path.posix
+    .basename(filename, path.posix.extname(filename))
+    .replace(/[-_]+/g, " ")
+    .trim();
+  const customMap = folder === "seo Photos" ? seoPhotoAltLabels : stackAltLabels;
+  const baseLabel =
+    customMap[relativePath] ||
+    customMap[filename] ||
+    (folder === "seo Photos" ? `Photo projet — ${baseName}` : `Technologie ${baseName}`);
+  const full = location ? `${baseLabel} — ${location}` : baseLabel;
+  return full.slice(0, 180).trim();
+}
+
+export function getAvailableLandingPagePhotos() {
+  return PHOTO_FOLDERS.flatMap((folderConfig) =>
+    getFolderFilenames(folderConfig.dirName, folderConfig.fallbackFiles).map((relativePath) => ({
+      src: toPublicImageSrc(folderConfig.dirName, relativePath),
+      folder: folderConfig.id,
+      folderLabel: folderConfig.label,
+      filename: relativePath,
+      defaultAlt: buildPhotoAlt(folderConfig.id, relativePath),
+    })),
+  );
+}
+
+function shuffleItems(items) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+  }
+  return copy;
+}
+
+export function pickLandingPagePhotos({ location = "Maroc", count = 3, preferredSources = [] } = {}) {
+  const available = getAvailableLandingPagePhotos();
+  const allowedMap = new Map();
+  for (const item of available) {
+    allowedMap.set(item.src, item);
+    try {
+      allowedMap.set(decodeURIComponent(item.src), item);
+    } catch {
+      // Ignore malformed URI sequences
+    }
+  }
+
+  const slots = new Array(count).fill(null);
+  const usedSrcs = new Set();
+
+  if (Array.isArray(preferredSources)) {
+    for (let index = 0; index < Math.min(count, preferredSources.length); index += 1) {
+      const candidate = preferredSources[index];
+      const rawSrc = typeof candidate === "string" ? candidate.trim() : candidate?.src?.trim?.();
+      if (!rawSrc) continue;
+      const matched = allowedMap.get(rawSrc);
+      if (matched) {
+        const customAlt = typeof candidate === "object" && typeof candidate?.alt === "string"
+          ? candidate.alt.trim()
+          : "";
+        slots[index] = {
+          src: matched.src,
+          alt:
+            customAlt.length >= 5
+              ? customAlt.slice(0, 180)
+              : buildPhotoAlt(matched.folder, matched.filename, location),
+        };
+        usedSrcs.add(matched.src);
+      }
+    }
+  }
+
+  const remainingSeo = shuffleItems(
+    available.filter((item) => item.folder === "seo Photos" && !usedSrcs.has(item.src)),
+  );
+  const remainingStack = shuffleItems(
+    available.filter((item) => item.folder === "stack" && !usedSrcs.has(item.src)),
+  );
+  const remainingAll = shuffleItems(available.filter((item) => !usedSrcs.has(item.src)));
+
+  // Priorise un mélange seo Photos + stack quand les emplacements sont automatiques
+  const orderedPool = [];
+  if (remainingSeo.length > 0 && !slots.some(Boolean)) {
+    orderedPool.push(remainingSeo.shift());
+  }
+  for (const item of [...remainingStack, ...remainingSeo, ...remainingAll]) {
+    if (!orderedPool.some((existing) => existing.src === item.src)) {
+      orderedPool.push(item);
+    }
+  }
+
+  let poolIndex = 0;
+  for (let index = 0; index < count; index += 1) {
+    if (slots[index]) continue;
+    const picked = orderedPool[poolIndex] || available[index % Math.max(1, available.length)];
+    poolIndex += 1;
+    if (picked) {
+      slots[index] = {
+        src: picked.src,
+        alt: buildPhotoAlt(picked.folder, picked.filename, location),
+      };
+      usedSrcs.add(picked.src);
+    }
+  }
+
+  return slots.filter(Boolean);
 }
 
 export function getRandomStackPhotos(location = "Maroc", count = 3) {
-  const files = [...getStackFilenames()];
-  for (let index = files.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [files[index], files[swapIndex]] = [files[swapIndex], files[index]];
-  }
-  return files.slice(0, count).map((filename) => {
-    const baseName = path.basename(filename, path.extname(filename)).replace(/[-_]+/g, " ");
-    const label = stackAltLabels[filename] || `Technologie ${baseName}`;
-    return {
-      src: `/stack/${filename}`,
-      alt: `${label} — ${location}`,
-    };
-  });
+  return pickLandingPagePhotos({ location, count });
 }
 
 export const landingPagePhotos = legacyLandingPagePhotos;
@@ -109,11 +261,20 @@ export const landingPagePhotos = legacyLandingPagePhotos;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const legacyPhotoSources = new Set(legacyLandingPagePhotos.map(({ src }) => src));
 
-function getAllowedPhotoSources() {
-  return new Set([
-    ...legacyPhotoSources,
-    ...getStackFilenames().map((filename) => `/stack/${filename}`),
-  ]);
+export function getAllowedPhotoSourceMap() {
+  const sourceMap = new Map();
+  for (const src of legacyPhotoSources) {
+    sourceMap.set(src, src);
+  }
+  for (const item of getAvailableLandingPagePhotos()) {
+    sourceMap.set(item.src, item.src);
+    try {
+      sourceMap.set(decodeURIComponent(item.src), item.src);
+    } catch {
+      // Ignore malformed URI sequences
+    }
+  }
+  return sourceMap;
 }
 
 function isText(value, minLength, maxLength) {
@@ -178,17 +339,15 @@ export function validateLandingPageInput(input) {
   if (!Array.isArray(input.photos) || input.photos.length !== 3) {
     return { error: "La page doit conserver trois photos." };
   }
-  const allowedPhotoSources = getAllowedPhotoSources();
+  const allowedPhotoSources = getAllowedPhotoSourceMap();
   const photos = [];
   for (const photo of input.photos) {
-    if (
-      !photo ||
-      !allowedPhotoSources.has(photo.src) ||
-      !isText(photo.alt, 5, 180)
-    ) {
+    const rawSrc = typeof photo?.src === "string" ? photo.src.trim() : "";
+    const canonicalSrc = allowedPhotoSources.get(rawSrc);
+    if (!photo || !canonicalSrc || !isText(photo.alt, 5, 180)) {
       return { error: "Une photo ou son texte alternatif est invalide." };
     }
-    photos.push({ src: photo.src, alt: photo.alt.trim() });
+    photos.push({ src: canonicalSrc, alt: photo.alt.trim() });
   }
 
   if (!["draft", "published"].includes(input.status || "draft")) {

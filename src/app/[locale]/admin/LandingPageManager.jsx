@@ -1,21 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import AddRounded from "@mui/icons-material/AddRounded";
 import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
+import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
+import CloseRounded from "@mui/icons-material/CloseRounded";
+import CollectionsOutlined from "@mui/icons-material/CollectionsOutlined";
 import DeleteOutlineRounded from "@mui/icons-material/DeleteOutlineRounded";
 import ImageOutlined from "@mui/icons-material/ImageOutlined";
 import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
+import RefreshRounded from "@mui/icons-material/RefreshRounded";
 import SaveRounded from "@mui/icons-material/SaveRounded";
+import SearchRounded from "@mui/icons-material/SearchRounded";
+import ShuffleRounded from "@mui/icons-material/ShuffleRounded";
 import StopRounded from "@mui/icons-material/StopRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import ButtonBase from "@mui/material/ButtonBase";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
 import Container from "@mui/material/Container";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
 import LinearProgress from "@mui/material/LinearProgress";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -25,6 +38,24 @@ import { landingPageModels } from "@/lib/openrouter-models";
 
 function updateParagraphs(value) {
   return value.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
+}
+
+function formatPhotoSourceLabel(src) {
+  if (typeof src !== "string") return "";
+  try {
+    const clean = decodeURIComponent(src).replace(/^\/+/, "");
+    return clean.replace("/", " · ");
+  } catch {
+    return src;
+  }
+}
+
+function formatSuggestedAlt(photoItem, location) {
+  if (!photoItem) return "";
+  const base = (photoItem.defaultAlt || photoItem.filename || "Photo portfolio").trim();
+  const loc = typeof location === "string" ? location.trim() : "";
+  const combined = loc && !base.toLowerCase().includes(loc.toLowerCase()) ? `${base} — ${loc}` : base;
+  return combined.slice(0, 180).trim();
 }
 
 export default function LandingPageManager() {
@@ -39,8 +70,32 @@ export default function LandingPageManager() {
   const [progressMessage, setProgressMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [generating, setGenerating] = useState(false);
+  const [availablePhotos, setAvailablePhotos] = useState([]);
+  const [photosLoading, setPhotosLoading] = useState(false);
+  const [photosError, setPhotosError] = useState("");
+  const [preferredPhotos, setPreferredPhotos] = useState([null, null, null]);
+  const [pickerTarget, setPickerTarget] = useState(null);
+  const [pickerFolder, setPickerFolder] = useState("all");
+  const [pickerSearch, setPickerSearch] = useState("");
   const editorRef = useRef(null);
   const abortControllerRef = useRef(null);
+
+  const loadAvailablePhotos = async () => {
+    setPhotosLoading(true);
+    setPhotosError("");
+    try {
+      const response = await fetch("/api/admin/landing-pages/photos", { cache: "no-store" });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Impossible de charger la liste des photos.");
+      }
+      setAvailablePhotos(Array.isArray(result.photos) ? result.photos : []);
+    } catch (loadError) {
+      setPhotosError(loadError.message);
+    } finally {
+      setPhotosLoading(false);
+    }
+  };
 
   const scrollToEditorOnMobile = () => {
     if (typeof window === "undefined" || window.innerWidth >= 1200) return;
@@ -67,11 +122,105 @@ export default function LandingPageManager() {
       .catch((loadError) => {
         if (active) setError(loadError.message);
       });
+    fetch("/api/admin/landing-pages/photos", { cache: "no-store" })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Impossible de charger la liste des photos.");
+        if (active) setAvailablePhotos(Array.isArray(result.photos) ? result.photos : []);
+      })
+      .catch((loadError) => {
+        if (active) setPhotosError(loadError.message);
+      });
     return () => {
       active = false;
       abortControllerRef.current?.abort();
     };
   }, []);
+
+  const openPhotoPicker = (target) => {
+    setPickerTarget(target);
+    setPickerFolder("all");
+    setPickerSearch("");
+    loadAvailablePhotos();
+  };
+
+  const closePhotoPicker = () => {
+    setPickerTarget(null);
+  };
+
+  const handleSelectPhoto = (chosen) => {
+    if (!pickerTarget) return;
+    if (pickerTarget.mode === "editor") {
+      setPage((current) => {
+        if (!current) return current;
+        const photos = [...current.photos];
+        photos[pickerTarget.slotIndex] = {
+          src: chosen.src,
+          alt: formatSuggestedAlt(chosen, current.location),
+        };
+        return { ...current, photos };
+      });
+      setNotice("");
+    } else if (pickerTarget.mode === "generate") {
+      setPreferredPhotos((current) => {
+        const next = [...current];
+        next[pickerTarget.slotIndex] = chosen;
+        return next;
+      });
+    }
+    closePhotoPicker();
+  };
+
+  const shuffleEditorPhotos = () => {
+    if (!page || availablePhotos.length === 0) return;
+    const seoPool = [...availablePhotos.filter((item) => item.folder === "seo Photos")].sort(() => Math.random() - 0.5);
+    const stackPool = [...availablePhotos.filter((item) => item.folder === "stack")].sort(() => Math.random() - 0.5);
+    const combined = [];
+    if (seoPool.length > 0) combined.push(seoPool.shift());
+    for (const item of [...stackPool, ...seoPool].sort(() => Math.random() - 0.5)) {
+      if (!combined.some((existing) => existing.src === item.src)) combined.push(item);
+    }
+    const picked = [];
+    for (let index = 0; index < 3; index += 1) {
+      const candidate = combined[index] || availablePhotos[index % availablePhotos.length];
+      picked.push({
+        src: candidate.src,
+        alt: formatSuggestedAlt(candidate, page.location),
+      });
+    }
+    updatePage({ photos: picked });
+  };
+
+  const filteredPickerPhotos = useMemo(() => {
+    const query = pickerSearch.trim().toLowerCase();
+    return availablePhotos.filter((item) => {
+      if (pickerFolder !== "all" && item.folder !== pickerFolder) return false;
+      if (!query) return true;
+      return (
+        item.filename.toLowerCase().includes(query) ||
+        item.folder.toLowerCase().includes(query) ||
+        item.defaultAlt.toLowerCase().includes(query)
+      );
+    });
+  }, [availablePhotos, pickerFolder, pickerSearch]);
+
+  const photoCounts = useMemo(() => {
+    let seo = 0;
+    let stack = 0;
+    for (const item of availablePhotos) {
+      if (item.folder === "seo Photos") seo += 1;
+      else if (item.folder === "stack") stack += 1;
+    }
+    return { all: availablePhotos.length, seo, stack };
+  }, [availablePhotos]);
+
+  const activeSlotSrcs = useMemo(() => {
+    if (!pickerTarget) return [];
+    if (pickerTarget.mode === "editor") {
+      return (page?.photos || []).map((item) => item?.src || null);
+    }
+    return preferredPhotos.map((item) => item?.src || null);
+  }, [page, pickerTarget, preferredPhotos]);
 
   const updatePage = (patch) => {
     setPage((current) => ({ ...current, ...patch }));
@@ -83,10 +232,18 @@ export default function LandingPageManager() {
     setProgressPercent(Math.max(3, basePercent));
     setProgressMessage(`Modèle ${index + 1}/${total} : ${model}…`);
 
+    const hasPreferredPhotos = preferredPhotos.some(Boolean);
     const response = await fetch("/api/admin/landing-pages/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ keyword, location, model }),
+      body: JSON.stringify({
+        keyword,
+        location,
+        model,
+        ...(hasPreferredPhotos
+          ? { photos: preferredPhotos.map((item) => (item ? { src: item.src } : null)) }
+          : {}),
+      }),
       signal,
     });
 
@@ -381,6 +538,63 @@ export default function LandingPageManager() {
                     required
                     inputProps={{ maxLength: 100 }}
                   />
+                  <Box>
+                    <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                        Photos (optionnel · seo Photos & stack)
+                      </Typography>
+                      {preferredPhotos.some(Boolean) && (
+                        <Button
+                          size="small"
+                          type="button"
+                          onClick={() => setPreferredPhotos([null, null, null])}
+                          sx={{ minWidth: 0, py: 0, px: 0.75, fontSize: "0.75rem" }}
+                        >
+                          Auto
+                        </Button>
+                      )}
+                    </Stack>
+                    <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 1 }}>
+                      {preferredPhotos.map((item, index) => (
+                        <ButtonBase
+                          key={`gen-photo-${index}`}
+                          type="button"
+                          onClick={() => openPhotoPicker({ mode: "generate", slotIndex: index })}
+                          sx={{
+                            position: "relative",
+                            aspectRatio: "16 / 10",
+                            borderRadius: 1,
+                            border: 1,
+                            borderColor: item ? "primary.main" : "divider",
+                            overflow: "hidden",
+                            bgcolor: "action.hover",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 0.25,
+                            "&:hover": { borderColor: "primary.main" },
+                          }}
+                        >
+                          {item ? (
+                            <Box
+                              component="img"
+                              src={item.src}
+                              alt={item.filename}
+                              sx={{ width: "100%", height: "100%", objectFit: "cover" }}
+                            />
+                          ) : (
+                            <>
+                              <CollectionsOutlined sx={{ fontSize: 18, color: "text.secondary" }} />
+                              <Typography variant="caption" color="text.secondary" sx={{ fontSize: "0.68rem" }}>
+                                Auto #{index + 1}
+                              </Typography>
+                            </>
+                          )}
+                        </ButtonBase>
+                      ))}
+                    </Box>
+                  </Box>
                   <Stack direction="row" spacing={1}>
                     <Button
                       type="submit"
@@ -785,34 +999,111 @@ export default function LandingPageManager() {
 
             <Card variant="outlined" sx={{ mt: { xs: 2.5, md: 3 } }}>
               <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
-                <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>Photos du portfolio</Typography>
-                <Stack spacing={2}>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  justifyContent="space-between"
+                  alignItems={{ xs: "flex-start", sm: "center" }}
+                  gap={1.5}
+                  sx={{ mb: 2 }}
+                >
+                  <Box>
+                    <Typography variant="h6" fontWeight={800}>Photos du portfolio</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Choisissez parmi les dossiers dynamiques <code>seo Photos</code> et <code>stack</code> ({availablePhotos.length} disponibles).
+                    </Typography>
+                  </Box>
+                  <Stack direction="row" spacing={1} sx={{ flexShrink: 0, flexWrap: "wrap" }}>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      startIcon={<RefreshRounded />}
+                      disabled={photosLoading}
+                      onClick={loadAvailablePhotos}
+                    >
+                      Actualiser
+                    </Button>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      startIcon={<ShuffleRounded />}
+                      disabled={availablePhotos.length === 0}
+                      onClick={shuffleEditorPhotos}
+                    >
+                      Mélanger
+                    </Button>
+                  </Stack>
+                </Stack>
+                {photosError && (
+                  <Typography color="error" variant="body2" sx={{ mb: 2 }}>
+                    {photosError}
+                  </Typography>
+                )}
+                <Stack spacing={2.5}>
                   {page.photos.map((photo, index) => (
-                    <Stack key={photo.src} direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
+                    <Stack
+                      key={`photo-slot-${index}`}
+                      direction={{ xs: "column", sm: "row" }}
+                      spacing={2}
+                      alignItems={{ sm: "flex-start" }}
+                    >
                       <Box
-                        component="img"
-                        src={photo.src}
-                        alt={photo.alt}
                         sx={{
-                          width: { xs: "100%", sm: 160 },
-                          height: { xs: 180, sm: 100 },
+                          position: "relative",
+                          width: { xs: "100%", sm: 180 },
+                          height: { xs: 180, sm: 112 },
                           flexShrink: 0,
-                          objectFit: "cover",
-                          borderRadius: 1,
+                          borderRadius: 1.5,
+                          overflow: "hidden",
+                          border: 1,
+                          borderColor: "divider",
+                          bgcolor: "action.hover",
                         }}
-                      />
-                      <TextField
-                        fullWidth
-                        label={`Texte alternatif de la photo ${index + 1}`}
-                        value={photo.alt}
-                        onChange={(event) => {
-                          const photos = [...page.photos];
-                          photos[index] = { ...photo, alt: event.target.value };
-                          updatePage({ photos });
-                        }}
-                        required
-                        InputProps={{ startAdornment: <ImageOutlined sx={{ mr: 1, color: "text.secondary" }} /> }}
-                      />
+                      >
+                        <Box
+                          component="img"
+                          src={photo.src}
+                          alt={photo.alt}
+                          sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                        />
+                      </Box>
+                      <Stack spacing={1.25} sx={{ flex: 1, minWidth: 0, width: "100%" }}>
+                        <Stack
+                          direction={{ xs: "column", sm: "row" }}
+                          spacing={1}
+                          alignItems={{ xs: "flex-start", sm: "center" }}
+                          justifyContent="space-between"
+                        >
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={{ overflowWrap: "anywhere" }}
+                          >
+                            Photo {index + 1} · {formatPhotoSourceLabel(photo.src)}
+                          </Typography>
+                          <Button
+                            size="small"
+                            variant="outlined"
+                            startIcon={<CollectionsOutlined />}
+                            onClick={() => openPhotoPicker({ mode: "editor", slotIndex: index })}
+                            sx={{ flexShrink: 0 }}
+                          >
+                            Changer la photo
+                          </Button>
+                        </Stack>
+                        <TextField
+                          fullWidth
+                          label={`Texte alternatif de la photo ${index + 1}`}
+                          value={photo.alt}
+                          onChange={(event) => {
+                            const photos = [...page.photos];
+                            photos[index] = { ...photo, alt: event.target.value };
+                            updatePage({ photos });
+                          }}
+                          required
+                          inputProps={{ maxLength: 180 }}
+                          InputProps={{ startAdornment: <ImageOutlined sx={{ mr: 1, color: "text.secondary" }} /> }}
+                        />
+                      </Stack>
                     </Stack>
                   ))}
                 </Stack>
@@ -855,6 +1146,215 @@ export default function LandingPageManager() {
         )}
         </Box>
       </Box>
+
+      <Dialog
+        open={Boolean(pickerTarget)}
+        onClose={closePhotoPicker}
+        fullWidth
+        maxWidth="md"
+        scroll="paper"
+      >
+        <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+          <Typography component="span" variant="h6" fontWeight={800}>
+            {pickerTarget ? `Choisir la photo ${pickerTarget.slotIndex + 1}` : "Choisir une photo"}
+          </Typography>
+          <Stack direction="row" spacing={0.5} alignItems="center">
+            <Button
+              size="small"
+              startIcon={<RefreshRounded />}
+              disabled={photosLoading}
+              onClick={loadAvailablePhotos}
+            >
+              Actualiser
+            </Button>
+            <IconButton aria-label="Fermer" onClick={closePhotoPicker}>
+              <CloseRounded />
+            </IconButton>
+          </Stack>
+        </DialogTitle>
+        <DialogContent dividers>
+          <Stack spacing={2}>
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1.5}
+              alignItems={{ xs: "stretch", sm: "center" }}
+              justifyContent="space-between"
+            >
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                <Chip
+                  label={`Toutes (${photoCounts.all})`}
+                  color={pickerFolder === "all" ? "primary" : "default"}
+                  variant={pickerFolder === "all" ? "filled" : "outlined"}
+                  onClick={() => setPickerFolder("all")}
+                />
+                <Chip
+                  label={`seo Photos (${photoCounts.seo})`}
+                  color={pickerFolder === "seo Photos" ? "primary" : "default"}
+                  variant={pickerFolder === "seo Photos" ? "filled" : "outlined"}
+                  onClick={() => setPickerFolder("seo Photos")}
+                />
+                <Chip
+                  label={`stack (${photoCounts.stack})`}
+                  color={pickerFolder === "stack" ? "primary" : "default"}
+                  variant={pickerFolder === "stack" ? "filled" : "outlined"}
+                  onClick={() => setPickerFolder("stack")}
+                />
+              </Stack>
+              <TextField
+                size="small"
+                placeholder="Rechercher par nom…"
+                value={pickerSearch}
+                onChange={(event) => setPickerSearch(event.target.value)}
+                sx={{ minWidth: { sm: 240 } }}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchRounded fontSize="small" />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Stack>
+
+            {photosError && (
+              <Typography color="error" variant="body2">
+                {photosError}
+              </Typography>
+            )}
+
+            {photosLoading && availablePhotos.length === 0 ? (
+              <Stack alignItems="center" py={5}>
+                <CircularProgress size={28} />
+              </Stack>
+            ) : filteredPickerPhotos.length === 0 ? (
+              <Typography color="text.secondary" variant="body2" sx={{ py: 3, textAlign: "center" }}>
+                Aucune photo ne correspond à ce filtre dans <code>public/seo Photos</code> ou <code>public/stack</code>.
+              </Typography>
+            ) : (
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: {
+                    xs: "repeat(2, minmax(0, 1fr))",
+                    sm: "repeat(3, minmax(0, 1fr))",
+                    md: "repeat(4, minmax(0, 1fr))",
+                  },
+                  gap: 1.5,
+                }}
+              >
+                {filteredPickerPhotos.map((item) => {
+                  const currentSrc = pickerTarget ? activeSlotSrcs[pickerTarget.slotIndex] : null;
+                  const isCurrentSlot = currentSrc === item.src;
+                  const otherSlotIndex = activeSlotSrcs.findIndex(
+                    (src, idx) => idx !== pickerTarget?.slotIndex && src === item.src,
+                  );
+
+                  return (
+                    <ButtonBase
+                      key={item.src}
+                      type="button"
+                      onClick={() => handleSelectPhoto(item)}
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "stretch",
+                        textAlign: "left",
+                        borderRadius: 1.5,
+                        border: isCurrentSlot ? 2 : 1,
+                        borderColor: isCurrentSlot ? "primary.main" : "divider",
+                        overflow: "hidden",
+                        bgcolor: "background.paper",
+                        transition: "border-color 0.15s ease, transform 0.15s ease",
+                        "&:hover": { borderColor: "primary.main" },
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          position: "relative",
+                          aspectRatio: "16 / 10",
+                          width: "100%",
+                          bgcolor: "action.hover",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={item.src}
+                          alt={item.defaultAlt}
+                          loading="lazy"
+                          sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                        />
+                        {isCurrentSlot && (
+                          <CheckCircleRounded
+                            color="primary"
+                            sx={{
+                              position: "absolute",
+                              top: 6,
+                              right: 6,
+                              bgcolor: "background.paper",
+                              borderRadius: "50%",
+                              fontSize: 20,
+                            }}
+                          />
+                        )}
+                      </Box>
+                      <Box sx={{ p: 1, minWidth: 0 }}>
+                        <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 0.5, flexWrap: "wrap" }}>
+                          <Chip
+                            size="small"
+                            label={item.folderLabel}
+                            color={item.folder === "seo Photos" ? "primary" : "default"}
+                            variant="outlined"
+                            sx={{ height: 20, fontSize: "0.68rem" }}
+                          />
+                          {otherSlotIndex >= 0 && (
+                            <Chip
+                              size="small"
+                              label={`Photo ${otherSlotIndex + 1}`}
+                              sx={{ height: 20, fontSize: "0.68rem" }}
+                            />
+                          )}
+                        </Stack>
+                        <Typography
+                          variant="caption"
+                          fontWeight={600}
+                          title={item.filename}
+                          sx={{
+                            display: "block",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {item.filename}
+                        </Typography>
+                      </Box>
+                    </ButtonBase>
+                  );
+                })}
+              </Box>
+            )}
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          {pickerTarget?.mode === "generate" && preferredPhotos[pickerTarget.slotIndex] && (
+            <Button
+              color="inherit"
+              onClick={() => {
+                setPreferredPhotos((current) => {
+                  const next = [...current];
+                  next[pickerTarget.slotIndex] = null;
+                  return next;
+                });
+                closePhotoPicker();
+              }}
+            >
+              Remettre en automatique
+            </Button>
+          )}
+          <Button onClick={closePhotoPicker}>Fermer</Button>
+        </DialogActions>
+      </Dialog>
     </Container>
   );
 }
