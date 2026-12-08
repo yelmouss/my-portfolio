@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -17,6 +18,7 @@ const getServerSnapshot = () => false;
 export default function SmoothScrollProvider({ children, locale }) {
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
+  const contentRef = useRef(null);
   const pathname = usePathname();
   const hydrated = useSyncExternalStore(
     emptySubscribe,
@@ -329,7 +331,18 @@ export default function SmoothScrollProvider({ children, locale }) {
     gsap.ticker.lagSmoothing(0);
     ScrollTrigger.refresh();
 
+    // Lenis watches the <html> box. That box stays viewport-sized, so adding
+    // articles does not refresh the scroll limit and the page stops early.
+    const contentEl = contentRef.current;
+    const contentResizeObserver = contentEl
+      ? new ResizeObserver(() => {
+          lenis.resize();
+        })
+      : null;
+    contentResizeObserver?.observe(contentEl);
+
     return () => {
+      contentResizeObserver?.disconnect();
       lenis.off("scroll", handleScroll);
       gsap.ticker.remove(update);
       lenis.destroy();
@@ -369,7 +382,7 @@ export default function SmoothScrollProvider({ children, locale }) {
           <canvas ref={canvasRef} className="scroll-scene__canvas" />
         </div>
       )}
-      <div className="smooth-scroll-content">{children}</div>
+      <div ref={contentRef} className="smooth-scroll-content">{children}</div>
     </div>
   );
 }

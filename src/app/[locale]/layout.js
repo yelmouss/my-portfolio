@@ -71,7 +71,7 @@ export default async function RootLayout({ children, params }) {
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
