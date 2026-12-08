@@ -106,6 +106,10 @@ a.chroma-card:focus-visible {
   background: var(--chroma-well);
 }
 
+.chroma-media.is-fallback {
+  background: var(--chroma-fallback-bg, var(--chroma-well));
+}
+
 .chroma-media img {
   position: absolute;
   inset: 0;
@@ -115,6 +119,16 @@ a.chroma-card:focus-visible {
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.chroma-media.is-fallback img.chroma-fallback-img {
+  object-fit: contain;
+  padding: 11%;
+  transition: transform 0.35s ease;
+}
+
+.chroma-card:hover .chroma-media.is-fallback img.chroma-fallback-img {
+  transform: scale(1.04);
 }
 
 .chroma-mono {
@@ -137,10 +151,27 @@ a.chroma-card:focus-visible {
   position: relative;
   z-index: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
   min-width: 0;
-  padding: 2px 6px 4px;
+  padding: 4px 8px 8px;
+  text-align: start;
+}
+
+.chroma-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--chroma-ink);
+  background: var(--chroma-well);
+  border: 1px solid var(--chroma-media-edge);
 }
 
 .chroma-title {
@@ -151,6 +182,16 @@ a.chroma-card:focus-visible {
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.chroma-grid.is-multiline .chroma-title {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .chroma-subtitle {
@@ -167,9 +208,32 @@ a.chroma-card:focus-visible {
   overflow: hidden;
   color: var(--chroma-muted);
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+}
+
+.chroma-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--primary, var(--chroma-accent));
+  opacity: 0.9;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.chroma-card:hover .chroma-cta {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+html[dir="rtl"] .chroma-card:hover .chroma-cta {
+  transform: translateX(-2px);
 }
 
 .chroma-card-rim,

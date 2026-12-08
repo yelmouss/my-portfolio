@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './ChromaGrid.css';
 
 const THEMES = {
@@ -15,8 +15,9 @@ const THEMES = {
     '--chroma-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
     '--chroma-media-edge': 'rgba(255, 255, 255, 0.06)',
     '--chroma-well': 'rgba(255, 255, 255, 0.08)',
+    '--chroma-fallback-bg': 'radial-gradient(circle at 50% 42%, #fbf7eb 0%, #ede7d4 65%, #d6e3b9 100%)',
     '--chroma-ink': '#f4f4f5',
-    '--chroma-muted': 'rgba(244, 244, 245, 0.55)',
+    '--chroma-muted': 'rgba(244, 244, 245, 0.62)',
     '--chroma-hover': 'brightness(1.12)',
     '--chroma-press': 'brightness(0.85)'
   },
@@ -31,8 +32,9 @@ const THEMES = {
     '--chroma-tile-shadow': '0 4px 10px -5px rgba(24, 24, 27, 0.25)',
     '--chroma-media-edge': 'rgba(24, 24, 27, 0.06)',
     '--chroma-well': 'rgba(24, 24, 27, 0.05)',
+    '--chroma-fallback-bg': 'radial-gradient(circle at 50% 42%, #ffffff 0%, #f1e9d2 68%, #e2ebc9 100%)',
     '--chroma-ink': '#27272a',
-    '--chroma-muted': 'rgba(39, 39, 42, 0.55)',
+    '--chroma-muted': 'rgba(39, 39, 42, 0.62)',
     '--chroma-hover': 'brightness(0.97)',
     '--chroma-press': 'brightness(0.92)'
   }
@@ -91,6 +93,60 @@ const falloffStops = softness => {
   return stops.join(', ');
 };
 
+function ChromaMedia({ src, alt, fallbackImage }) {
+  const [failedSrc, setFailedSrc] = useState(null);
+  const useFallback = Boolean(fallbackImage) && (!src || failedSrc === src);
+
+  if (!src && !fallbackImage) return null;
+
+  if (useFallback) {
+    return (
+      <div className="chroma-media is-fallback" data-chroma-area="">
+        <img
+          className="chroma-mono chroma-fallback-img"
+          src={fallbackImage}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className="chroma-color chroma-fallback-img"
+          src={fallbackImage}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="chroma-media-rim" aria-hidden="true" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="chroma-media" data-chroma-area="">
+      <img
+        className="chroma-mono"
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailedSrc(src)}
+      />
+      <img
+        className="chroma-color"
+        src={src}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+      />
+      <span className="chroma-media-rim" aria-hidden="true" />
+    </div>
+  );
+}
+
 export const ChromaGrid = ({
   items,
   columns = 3,
@@ -110,6 +166,8 @@ export const ChromaGrid = ({
   showInfo = true,
   frame = false,
   theme = 'dark',
+  fallbackImage = null,
+  multilineTitle = false,
   className = ''
 }) => {
   const rootRef = useRef(null);
@@ -231,30 +289,35 @@ export const ChromaGrid = ({
   return (
     <div
       ref={rootRef}
-      className={`chroma-grid${frame ? ' has-frame' : ''}${className ? ` ${className}` : ''}`}
+      className={`chroma-grid${frame ? ' has-frame' : ''}${multilineTitle ? ' is-multiline' : ''}${className ? ` ${className}` : ''}`}
       data-reveal={reveal === 'card' ? 'card' : 'spotlight'}
       style={rootStyle}
     >
       <div className="chroma-grid-inner">
         {data.map((item, index) => {
           const accent = item.accent ?? item.borderColor ?? '#ffffff';
-          const key = `${item.title}-${index}`;
+          const key = item.key ?? `${item.url ?? item.title}-${index}`;
           const cardStyle = { '--chroma-accent': accent };
           const body = (
             <>
               <span className="chroma-wash" aria-hidden="true" />
-              {item.image && (
-                <div className="chroma-media" data-chroma-area="">
-                  <img className="chroma-mono" src={item.image} alt={item.alt ?? item.title ?? ''} loading="lazy" />
-                  <img className="chroma-color" src={item.image} alt="" aria-hidden="true" loading="lazy" />
-                  <span className="chroma-media-rim" aria-hidden="true" />
-                </div>
-              )}
-              {showInfo && (item.title || item.subtitle) && (
+              <ChromaMedia
+                src={item.image}
+                alt={item.alt ?? item.title ?? ''}
+                fallbackImage={item.fallbackImage ?? fallbackImage}
+              />
+              {showInfo && (item.title || item.subtitle || item.badge || item.ctaLabel) && (
                 <div className="chroma-info">
+                  {item.badge && <span className="chroma-badge">{item.badge}</span>}
                   {item.title && <span className="chroma-title">{item.title}</span>}
                   {item.subtitle && <span className="chroma-subtitle">{item.subtitle}</span>}
                   {item.description && <span className="chroma-description">{item.description}</span>}
+                  {item.ctaLabel && (
+                    <span className="chroma-cta">
+                      <span>{item.ctaLabel}</span>
+                      <span aria-hidden="true">{item.target === '_self' ? '→' : '↗'}</span>
+                    </span>
+                  )}
                 </div>
               )}
               <span className="chroma-card-rim" aria-hidden="true" />
