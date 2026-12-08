@@ -1,8 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import AllInclusiveRounded from "@mui/icons-material/AllInclusiveRounded";
-import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
 import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
 import NewspaperRounded from "@mui/icons-material/NewspaperRounded";
 import PublicRounded from "@mui/icons-material/PublicRounded";
@@ -23,18 +21,12 @@ const FALLBACK_MASCOT = "/Inverted Black-and-White Cartoon Avatar.png";
 
 const copy = {
   fr: {
-    hubEyebrow: "Veille en direct",
-    hubTitle: "Actualités Tech & Maroc",
     allTab: "Toutes les actus",
     technology: "Actualités tech",
     morocco: "Actualités au Maroc",
-    batchHint: "Chargement 5 par 5",
-    infiniteActive: "Défilement infini actif",
-    switchToInfinite: "Mode infini",
-    backToAll: "Afficher les deux flux",
     loadedCount: (count) => `${count} article${count > 1 ? "s" : ""} affiché${count > 1 ? "s" : ""}`,
-    loadMore: "Charger 5 articles suivants",
-    loadingMore: "Chargement de 5 nouveaux articles...",
+    loadMore: "Afficher plus",
+    loadingMore: "Chargement...",
     endOfFeed: "Vous avez parcouru toutes les actualités disponibles pour ce flux.",
     loadError: "Impossible de charger davantage d’actualités pour le moment.",
     retry: "Réessayer",
@@ -44,18 +36,12 @@ const copy = {
     rateLimitedNote: "Certains aperçus affichent la mascotte Yelmouss en raison d’une limitation temporaire de l’API.",
   },
   en: {
-    hubEyebrow: "Live news",
-    hubTitle: "Tech & Morocco News",
     allTab: "All news",
     technology: "Technology news",
     morocco: "News from Morocco",
-    batchHint: "Loaded 5 at a time",
-    infiniteActive: "Infinite scroll active",
-    switchToInfinite: "Infinite mode",
-    backToAll: "Show both feeds",
     loadedCount: (count) => `${count} article${count === 1 ? "" : "s"} shown`,
-    loadMore: "Load next 5 articles",
-    loadingMore: "Loading 5 more articles...",
+    loadMore: "Show more",
+    loadingMore: "Loading...",
     endOfFeed: "You have reached the end of available articles for this feed.",
     loadError: "Unable to load more articles right now.",
     retry: "Retry",
@@ -65,18 +51,12 @@ const copy = {
     rateLimitedNote: "Some previews display the Yelmouss mascot due to a temporary API rate limit.",
   },
   ar: {
-    hubEyebrow: "متابعة مباشرة",
-    hubTitle: "أخبار التكنولوجيا والمغرب",
     allTab: "كل الأخبار",
     technology: "أخبار التكنولوجيا",
     morocco: "أخبار المغرب",
-    batchHint: "تحميل 5 مقالات في كل دفعة",
-    infiniteActive: "التمرير اللانهائي مفعّل",
-    switchToInfinite: "الوضع اللانهائي",
-    backToAll: "عرض القسمين معًا",
     loadedCount: (count) => `${count} مقالات معروضة`,
-    loadMore: "تحميل 5 مقالات إضافية",
-    loadingMore: "جارٍ تحميل 5 مقالات جديدة...",
+    loadMore: "عرض المزيد",
+    loadingMore: "جارٍ التحميل...",
     endOfFeed: "تم تحميل جميع الأخبار المتاحة في هذا القسم.",
     loadError: "تعذر تحميل المزيد من الأخبار حاليًا.",
     retry: "إعادة المحاولة",
@@ -148,12 +128,9 @@ function FeedSection({
   title,
   icon: Icon,
   state,
-  locale,
   labels,
   infiniteMode,
   onLoadMore,
-  onFocusFeed,
-  onShowAll,
 }) {
   const sentinelRef = useRef(null);
 
@@ -180,23 +157,16 @@ function FeedSection({
     return () => observer.disconnect();
   }, [infiniteMode, feedKey, state.hasMore, state.loading, state.error, state.unavailable, onLoadMore]);
 
-  const items = state.articles.map((article) => {
-    const publishedDate = new Date(article.publishedAt);
-    const dateLabel = Number.isNaN(publishedDate.getTime())
-      ? ""
-      : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(publishedDate);
-
-    return {
-      key: article.uuid,
-      image: article.thumbnail || null,
-      alt: article.title,
-      title: article.title,
-      subtitle: [article.publisher, dateLabel].filter(Boolean).join(" · "),
-      description: article.summary || "",
-      ctaLabel: labels.readArticle,
-      url: article.url || `/api/news/${encodeURIComponent(article.uuid)}`,
-    };
-  });
+  const items = state.articles.map((article) => ({
+    key: article.uuid,
+    image: article.thumbnail || null,
+    alt: article.title,
+    title: article.title,
+    subtitle: [article.publisher, article.dateLabel].filter(Boolean).join(" · "),
+    description: article.summary || "",
+    ctaLabel: labels.readArticle,
+    url: article.url || `/api/news/${encodeURIComponent(article.uuid)}`,
+  }));
 
   return (
     <Box
@@ -238,49 +208,25 @@ function FeedSection({
           >
             <Icon fontSize="small" />
           </Box>
-          <Box>
-            <Typography id={`${id}-heading`} component="h2" variant="h4" fontWeight={800} sx={{ fontSize: { xs: "1.45rem", md: "1.9rem" } }}>
-              {title}
-            </Typography>
-          </Box>
+          <Typography
+            id={`${id}-heading`}
+            component="h2"
+            variant="h4"
+            fontWeight={800}
+            sx={{ fontSize: { xs: "1.45rem", md: "1.9rem" } }}
+          >
+            {title}
+          </Typography>
         </Stack>
 
-        <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
-          {!state.unavailable && state.articles.length > 0 && (
-            <Chip
-              size="small"
-              label={labels.loadedCount(state.articles.length)}
-              variant="outlined"
-              sx={{ fontWeight: 600 }}
-            />
-          )}
-          {infiniteMode ? (
-            <>
-              <Chip
-                size="small"
-                color="primary"
-                icon={<AllInclusiveRounded />}
-                label={labels.infiniteActive}
-                sx={{ fontWeight: 700 }}
-              />
-              <Button size="small" variant="text" onClick={onShowAll} sx={{ minHeight: 32 }}>
-                {labels.backToAll}
-              </Button>
-            </>
-          ) : (
-            state.hasMore && (
-              <Button
-                size="small"
-                variant="outlined"
-                startIcon={<AllInclusiveRounded fontSize="small" />}
-                onClick={() => onFocusFeed(feedKey)}
-                sx={{ minHeight: 34, borderRadius: 999, px: 1.75 }}
-              >
-                {labels.switchToInfinite}
-              </Button>
-            )
-          )}
-        </Stack>
+        {!state.unavailable && state.articles.length > 0 && (
+          <Chip
+            size="small"
+            label={labels.loadedCount(state.articles.length)}
+            variant="outlined"
+            sx={{ fontWeight: 600 }}
+          />
+        )}
       </Stack>
 
       {state.unavailable ? (
@@ -290,10 +236,11 @@ function FeedSection({
           </Typography>
           <Button
             variant="outlined"
-            startIcon={<RefreshRounded />}
             onClick={() => onLoadMore(feedKey, { reset: true })}
+            sx={{ gap: 1 }}
           >
-            {labels.retry}
+            <RefreshRounded fontSize="small" aria-hidden="true" />
+            <span>{labels.retry}</span>
           </Button>
         </Box>
       ) : state.articles.length === 0 ? (
@@ -348,27 +295,28 @@ function FeedSection({
                 color="primary"
                 disabled={state.loading}
                 onClick={() => onLoadMore(feedKey)}
-                startIcon={
-                  state.loading ? (
-                    <CircularProgress size={18} color="inherit" />
-                  ) : state.error ? (
-                    <RefreshRounded />
-                  ) : (
-                    <ExpandMoreRounded />
-                  )
-                }
                 sx={{
+                  gap: 1,
                   borderRadius: 999,
                   px: 3,
                   py: 1.1,
                   fontWeight: 700,
                 }}
               >
-                {state.loading
-                  ? labels.loadingMore
-                  : state.error
-                    ? labels.retry
-                    : labels.loadMore}
+                {state.loading ? (
+                  <CircularProgress size={18} color="inherit" />
+                ) : state.error ? (
+                  <RefreshRounded fontSize="small" aria-hidden="true" />
+                ) : (
+                  <ExpandMoreRounded fontSize="small" aria-hidden="true" />
+                )}
+                <span>
+                  {state.loading
+                    ? labels.loadingMore
+                    : state.error
+                      ? labels.retry
+                      : labels.loadMore}
+                </span>
               </Button>
             ) : (
               <Typography variant="body2" color="text.secondary" role="status">
@@ -471,13 +419,8 @@ export default function NewsExplorer({ locale, initialFeeds }) {
     [locale],
   );
 
-  const handleFocusFeed = useCallback((feedKey) => {
-    setActiveView(feedKey);
-  }, []);
-
   const showTechnology = activeView === "all" || activeView === "technology";
   const showMorocco = activeView === "all" || activeView === "morocco";
-  const isInfiniteFocused = activeView === "technology" || activeView === "morocco";
 
   const tabs = [
     { key: "all", label: labels.allTab, icon: NewspaperRounded },
@@ -500,18 +443,13 @@ export default function NewsExplorer({ locale, initialFeeds }) {
       <Box
         sx={{
           mb: 4,
-          p: { xs: 2, md: 2.5 },
+          p: { xs: 1.5, md: 2 },
           borderRadius: 3.5,
           border: 1,
           borderColor: "color-mix(in srgb, var(--primary) 24%, var(--border))",
           bgcolor: "color-mix(in srgb, var(--card) 52%, transparent)",
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
-          alignItems: { xs: "stretch", md: "center" },
-          justifyContent: "space-between",
-          gap: 2,
         }}
       >
         <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
@@ -523,21 +461,21 @@ export default function NewsExplorer({ locale, initialFeeds }) {
                 variant={active ? "contained" : "outlined"}
                 color="primary"
                 size="small"
-                startIcon={<TabIcon fontSize="small" />}
                 onClick={() => setActiveView(key)}
                 sx={{
+                  gap: 1,
                   minHeight: 40,
                   borderRadius: 999,
                   px: 2,
                   fontWeight: 700,
                 }}
               >
+                <TabIcon fontSize="small" aria-hidden="true" />
                 <span>{label}</span>
                 {typeof count === "number" && (
                   <Box
                     component="span"
                     sx={{
-                      ms: 1,
                       px: 0.9,
                       py: 0.15,
                       borderRadius: 999,
@@ -555,14 +493,6 @@ export default function NewsExplorer({ locale, initialFeeds }) {
             );
           })}
         </Stack>
-
-        <Chip
-          icon={<AutoAwesomeRounded fontSize="small" />}
-          label={isInfiniteFocused ? labels.infiniteActive : labels.batchHint}
-          variant="outlined"
-          color={isInfiniteFocused ? "primary" : "default"}
-          sx={{ alignSelf: { xs: "flex-start", md: "center" }, fontWeight: 600 }}
-        />
       </Box>
 
       {showTechnology && (
@@ -572,12 +502,9 @@ export default function NewsExplorer({ locale, initialFeeds }) {
           title={labels.technology}
           icon={TerminalRounded}
           state={feeds.technology}
-          locale={locale}
           labels={labels}
           infiniteMode={activeView === "technology"}
           onLoadMore={loadMore}
-          onFocusFeed={handleFocusFeed}
-          onShowAll={() => setActiveView("all")}
         />
       )}
 
@@ -588,12 +515,9 @@ export default function NewsExplorer({ locale, initialFeeds }) {
           title={labels.morocco}
           icon={PublicRounded}
           state={feeds.morocco}
-          locale={locale}
           labels={labels}
           infiniteMode={activeView === "morocco"}
           onLoadMore={loadMore}
-          onFocusFeed={handleFocusFeed}
-          onShowAll={() => setActiveView("all")}
         />
       )}
     </Box>

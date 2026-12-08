@@ -145,25 +145,40 @@ function emptyFeed(offset = 0, limit = DEFAULT_PAGE_SIZE) {
   };
 }
 
-async function enrichArticlesWithDetails(apiKey, feedName, rawArticles) {
+function formatPublishedDate(publishedAt, locale) {
+  if (!publishedAt) return "";
+  const date = new Date(publishedAt);
+  if (Number.isNaN(date.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat(locale || "fr", {
+      dateStyle: "medium",
+      timeZone: "UTC",
+    }).format(date);
+  } catch {
+    return "";
+  }
+}
+
+async function enrichArticlesWithDetails(apiKey, feedName, rawArticles, locale) {
   const articles = [];
   let imagesUnavailable = false;
   let rateLimited = false;
 
   for (let index = 0; index < rawArticles.length; index += 1) {
     const article = rawArticles[index];
+    const dateLabel = formatPublishedDate(article.publishedAt, locale);
     if (rateLimited) {
-      articles.push({ ...article, thumbnail: null, summary: null, url: null });
+      articles.push({ ...article, dateLabel, thumbnail: null, summary: null, url: null });
       continue;
     }
 
     try {
       const details = await getCachedArticleDetails(apiKey, article.uuid);
-      articles.push({ ...article, ...details });
+      articles.push({ ...article, dateLabel, ...details });
     } catch (error) {
       imagesUnavailable = true;
       console.error(`Unable to load FreeNewsAPI details for the ${feedName} feed: ${getErrorMessage(error)}`);
-      articles.push({ ...article, thumbnail: null, summary: null, url: null });
+      articles.push({ ...article, dateLabel, thumbnail: null, summary: null, url: null });
 
       if (error?.status === 429) {
         rateLimited = true;
@@ -224,7 +239,7 @@ export async function getNewsPage({
     }
   }
 
-  const enriched = await enrichArticlesWithDetails(apiKey, feed, collected);
+  const enriched = await enrichArticlesWithDetails(apiKey, feed, collected, locale);
 
   return {
     articles: enriched.articles,

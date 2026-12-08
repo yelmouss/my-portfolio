@@ -128,7 +128,7 @@ function ChromaMedia({ src, alt, fallbackImage }) {
         className="chroma-mono"
         src={src}
         alt={alt}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setFailedSrc(src)}
@@ -138,7 +138,7 @@ function ChromaMedia({ src, alt, fallbackImage }) {
         src={src}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        loading="eager"
         decoding="async"
         referrerPolicy="no-referrer"
       />
