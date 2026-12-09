@@ -97,7 +97,7 @@
       { "question": "Dans quelle région intervenez-vous ?", "answer": "Basé à Rabat, Yelmouss accompagne à distance des clients partout au Maroc et à l'international." },
       { "question": "Développez-vous des applications desktop ?", "answer": "Oui. Je conçois des logiciels de bureau adaptés aux processus, aux outils et aux systèmes utilisés par votre équipe." },
       { "question": "Quelles technologies utilisez-vous ?", "answer": "Principalement Next.js, React, Node.js, Express, MongoDB, MySQL, PHP, Laravel, Tailwind CSS et Material UI. Le choix dépend des besoins et des contraintes de chaque projet." },
-      { "question": "Réalisez-vous des sites en plusieurs langues ?", "answer": "Oui. Je développe des sites en français, anglais et arabe, avec des URL par langue, les balises hreflang et la prise en charge de l'écriture de droite à gauche." },
+      { "question": "Réalisez-vous des sites en plusieurs langues ?", "answer": "Oui. Je développe des sites en français, anglais et italien, avec des URL par langue et les balises hreflang." },
       { "question": "Dans quelles langues puis-je échanger avec vous ?", "answer": "Les échanges se font en français, en anglais ou en arabe, selon votre préférence." }
     ],
     "techNewsEyebrow": "À la une",
@@ -228,5 +228,5 @@
   "work": { "eyebrow": "Portfolio", "title": "Des projets conçus pour avoir un impact.", "description": "Une sélection d'applications web, de sites et de projets d'étude.", "filters": { "all": "Tous les projets", "web": "Applications web", "mobile": "Applications mobiles", "desktop": "Applications desktop" } },
   "contact": { "eyebrow": "Contact", "title": "Construisons quelque chose d'utile.", "description": "Parlez-moi de votre contexte, de vos objectifs et de ce que vous voulez créer.", "email": "M'écrire", "form": { "name": "Votre nom", "email": "Votre e-mail", "subject": "Sujet du projet", "message": "Parlez-moi de votre projet", "submit": "Envoyer le message", "sending": "Envoi en cours...", "success": "Votre message a été envoyé.", "error": "Une erreur est survenue. Réessayez." } },
   "nav": { "home": "Accueil", "about": "À propos", "work": "Projets", "contact": "Contact", "call": "Appeler", "theme": "Changer de thème", "whatsapp": "Discuter sur WhatsApp", "whatsappMessage": "Bonjour, je souhaite discuter d'un projet logiciel." },
-  "languages": { "fr": "Français", "en": "English", "ar": "العربية" }
+  "languages": { "fr": "Français", "en": "English", "it": "Italiano" }
 }

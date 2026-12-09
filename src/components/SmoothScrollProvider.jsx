@@ -359,8 +359,8 @@ export default function SmoothScrollProvider({ children, locale }) {
 
   const loadingCopy = locale === "fr"
     ? "Nous préparons quelque chose de beau..."
-    : locale === "ar"
-      ? "نحن نحضّر لك شيئًا جميلاً..."
+    : locale === "it"
+      ? "Stiamo preparando qualcosa di speciale..."
       : "Crafting something beautiful...";
 
   return (

@@ -3,7 +3,11 @@ import mongoose from "mongoose";
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getAdminSession } from "@/lib/require-admin";
-import { revalidateLandingPageRoutes, validateLandingPageInput } from "@/lib/generated-landing-pages";
+import {
+  ensureLandingPageIndexes,
+  revalidateLandingPageRoutes,
+  validateLandingPageInput,
+} from "@/lib/generated-landing-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +34,7 @@ export async function PATCH(request, { params }) {
   if (input.error) return json({ error: input.error }, 400);
 
   await connectToDatabase();
+  await ensureLandingPageIndexes();
   try {
     const currentPage = await GeneratedLandingPage.findById(id);
     if (!currentPage) return json({ error: "Landing page not found." }, 404);
@@ -46,9 +51,12 @@ export async function PATCH(request, { params }) {
       { $set: { ...input.page, publishedAt } },
       { new: true, runValidators: true },
     ).lean();
-    revalidateLandingPageRoutes(page.slug);
-    return json({ page: { ...page, _id: String(page._id) } });
+    revalidateLandingPageRoutes(page.slug, [currentPage.locale || "fr", page.locale || "fr"]);
+    return json({ page: { ...page, locale: page.locale || "fr", _id: String(page._id) } });
   } catch (error) {
+    if (error.code === 11000) {
+      return json({ error: "Une page utilise déjà ce slug pour cette langue." }, 409);
+    }
     console.error("Unable to update landing page.", error);
     return json({ error: "Impossible d’enregistrer la page." }, 500);
   }
@@ -63,6 +71,6 @@ export async function DELETE(_request, { params }) {
   await connectToDatabase();
   const page = await GeneratedLandingPage.findByIdAndDelete(id);
   if (!page) return json({ error: "Landing page not found." }, 404);
-  revalidateLandingPageRoutes(page.slug);
+  revalidateLandingPageRoutes(page.slug, [page.locale || "fr"]);
   return json({ deleted: true });
 }

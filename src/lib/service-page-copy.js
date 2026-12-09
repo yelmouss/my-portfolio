@@ -39,23 +39,23 @@ const shared = {
       ],
     },
   ],
-  ar: [
+  it: [
     {
-      title: "تحديد المستخدمين والأولويات",
+      title: "Definire utenti e priorità",
       paragraphs: [
-        "يبدأ المشروع بالأشخاص الذين سيستخدمون الحل والمهام التي يحتاجون إلى إنجازها. نحدد الفئات المعنية والخطوات الحالية والصعوبات والبيانات المستخدمة وقيود النشاط. يساعد ذلك على التمييز بين القواعد الضرورية وتفضيلات الواجهة وتحديد نطاق أولي واقعي. كما نأخذ في الحسبان حالات الخطأ والصلاحيات المطلوبة والاعتماد على الأدوات القائمة. توصف النتيجة المنتظرة بطريقة يمكن ملاحظتها حتى تظل قرارات التصميم والاختبار مرتبطة بالحاجة الأصلية ولا تتوسع إلى وظائف غير ضرورية.",
+        "Un progetto inizia dalle persone che utilizzeranno la soluzione e dalle attività che devono completare. Chiariamo i gruppi di utenti, i passaggi attuali, i punti critici, i dati coinvolti e i vincoli aziendali. Questo separa le regole essenziali dalle preferenze d'interfaccia e aiuta a definire un primo ambito realistico. Considera inoltre i casi d'errore, gli accessi necessari e le dipendenze dagli strumenti già in uso, descrivendo il risultato atteso in modo verificabile affinché progettazione e test restino legati al bisogno iniziale.",
       ],
     },
     {
-      title: "تصميم تجربة واضحة وسهلة الوصول",
+      title: "Progettare un'esperienza chiara e accessibile",
       paragraphs: [
-        "يؤثر تنظيم المعلومات وتسميات الأزرار والرسائل بعد تنفيذ الإجراء ومسارات التنقل في سهولة استخدام المنتج. تساعد النماذج الأولية على فحص هذه الاختيارات قبل تنفيذ جميع الوظائف. ونراعي الشاشات المستهدفة واستخدام لوحة المفاتيح وتقنيات المساعدة والمحتوى الذي قد يتغير لاحقًا. لا تضاف الحركة أو التأثيرات البصرية إلا إذا ساعدت على فهم حالة النظام. كما تقلل الأنماط المتناسقة بين الصفحات الأخطاء وتسهل على المستخدمين الجدد تعلم طريقة العمل.",
+        "La struttura delle informazioni, le etichette, i riscontri dopo un'azione e i percorsi di navigazione determinano la facilità d'uso di un prodotto. Wireframe e prototipi aiutano a verificare queste scelte prima di investire in ogni funzionalità. L'interfaccia è pensata per gli schermi previsti, l'uso da tastiera, le tecnologie assistive e i contenuti che cambieranno nel tempo. Animazioni o effetti visivi vengono usati solo quando chiariscono lo stato del sistema, mentre la coerenza tra le pagine riduce gli errori.",
       ],
     },
     {
-      title: "الإطلاق والتعلم والتحسين",
+      title: "Rilasciare, verificare e migliorare",
       paragraphs: [
-        "يتقدم التطوير عبر خطوات قابلة للتحقق: ننفذ الوظائف ذات الأولوية ونختبرها ونراجعها قبل توسيع النطاق. تشمل الاختبارات المسارات المعتادة والمدخلات غير الصالحة والصلاحيات وأخطاء الخدمات الخارجية. وقبل الإطلاق نراجع المحتوى والروابط والعرض على الهاتف والأداء ومتطلبات النشر. بعد التسليم تساعد الملاحظات والاستخدام الفعلي على اختيار التحسينات التالية. كما نوضح التوثيق والصلاحيات والنسخ الاحتياطية ومسؤوليات الصيانة حتى يستمر الحل في التطور مع الحفاظ على هدفه الأساسي.",
+        "Lo sviluppo procede per passaggi verificabili: le funzionalità prioritarie vengono realizzate, testate e riviste prima di ampliare l'ambito. I test coprono i percorsi attesi, gli input non validi, i permessi e gli errori dei servizi esterni. Prima del lancio controlliamo contenuti, link, layout mobile, prestazioni e requisiti di deploy. Dopo la consegna, feedback e utilizzo reale guidano i miglioramenti successivi, con documentazione, accessi e backup definiti fin dall'inizio.",
       ],
     },
   ],
@@ -127,35 +127,35 @@ const pages = {
         ],
       },
     ],
-    ar: [
+    it: [
       {
-        title: "متى يكون تطبيق الويب المخصص مناسبًا؟",
+        title: "Quando è adatta un'applicazione web su misura?",
         paragraphs: [
-          "يكون تطبيق الويب مناسبًا عندما يحتاج عدة أشخاص إلى استخدام المعلومات نفسها أو اتباع قواعد عمل دقيقة أو تنفيذ عمليات يصعب ضبطها داخل ملفات متفرقة. يمكنه جمع المتابعة أو توجيه طلب أو تنظيم الملفات أو عرض معلومات مختلفة بحسب مسؤولية كل مستخدم. ولا يقتصر الأمر على نقل جدول بيانات إلى المتصفح؛ بل ينبغي فهم القرارات في كل خطوة وعمليات التحقق والاستثناءات التي يجب التعامل معها. يساعد هذا الفهم على تحديد ما إذا كان التطوير المخصص ضروريًا أو أن أداة قائمة تلبي الحاجة.",
+          "Un'applicazione web è indicata quando più persone devono consultare o aggiornare le stesse informazioni, seguire regole aziendali precise o svolgere operazioni fragili su file sparsi. Può centralizzare il monitoraggio, guidare una richiesta, organizzare pratiche o offrire a ciascun ruolo una vista dedicata alle sue responsabilità. Non si tratta semplicemente di replicare un foglio di calcolo nel browser, ma di comprendere decisioni, controlli ed eccezioni di ogni passaggio per capire se serve uno strumento dedicato.",
         ],
       },
       {
-        title: "تحديد نطاق قابل للتنفيذ",
+        title: "Definire un ambito rilasciabile",
         paragraphs: [
-          "يبنى النطاق على مسارات الاستخدام ذات الأولوية والنتائج المطلوبة. نوضح لكل وظيفة من يستطيع استخدامها والمعلومات التي تحتاجها والنتيجة التي تنتجها وما يحدث عند وقوع خطأ. وتحدد الأدوار والموافقات وقواعد الاحتفاظ بالبيانات قبل تحويلها إلى واجهات ومنطق يعمل على الخادم. يمكن أن يغطي الإصدار الأول سير العمل الأهم ثم تضاف الوظائف الثانوية بعد تلقي الملاحظات. يقلل هذا التقسيم خطر تراكم الخيارات قبل التأكد من أنها تحل مشكلة يومية حقيقية.",
+          "L'ambito si costruisce attorno ai percorsi prioritari e ai risultati attesi. Per ogni funzionalità chiariamo chi può usarla, quali dati richiede, cosa produce e come gestisce gli errori. Ruoli, approvazioni e regole di conservazione dei dati vengono definiti prima di diventare schermate e logica server. Una prima versione può coprire il flusso principale, integrando le funzioni secondarie dopo i primi riscontri concreti.",
         ],
       },
       {
-        title: "تنظيم البيانات والصلاحيات",
+        title: "Strutturare dati e permessi",
         paragraphs: [
-          "ينبغي أن يسهل التطبيق العثور على المعلومات وأن يمنع الوصول غير الضروري إليها. نصمم بنية البيانات والبحث والتصفية والسجل معًا حتى يفهم المستخدم مصدر الملف وحالته. وتتحقق صلاحيات العمليات الحساسة على الخادم، لا بمجرد إخفاء الأزرار. تتطلب البيانات الشخصية أو السرية جمع الحد الأدنى المناسب وتحديد مدة الاحتفاظ وضبط الوصول. كما يجب أن توضح التكاملات مع الأدوات الأخرى ما يحدث عند تعطل خدمة أو عدم اكتمال المزامنة.",
+          "Un'applicazione aziendale deve rendere le informazioni facili da trovare impedendo al contempo gli accessi non necessari. Modelli dati, ricerca, filtri e cronologia sono progettati insieme per chiarire origine e stato di ogni elemento. I permessi delle operazioni sensibili vengono verificati lato server, non solo nascondendo pulsanti, e le integrazioni definiscono come comportarsi quando un servizio esterno non risponde.",
         ],
       },
       {
-        title: "تحسين المهام اليومية",
+        title: "Curare i percorsi quotidiani",
         paragraphs: [
-          "يقضي المستخدمون وقتًا أكبر غالبًا في المهام المتكررة من الوظائف الاستعراضية. تساعد التعليمات الواضحة والقيم الافتراضية الحذرة والتحقق في الوقت المناسب والتأكيد الصريح على تقليل أخطاء النماذج. ينبغي أن تعرض لوحة المتابعة المعلومات اللازمة لاتخاذ القرار بدلًا من جمع مؤشرات لا استخدام محددًا لها. ونراعي الأجهزة التي يستخدمها الفريق بالفعل. كما تعد حالات التحميل والنتائج الفارغة والأخطاء أجزاء طبيعية من الاستخدام، ويجب تصميمها حتى لا يبقى المستخدم عالقًا دون معرفة الخطوة التالية.",
+          "Gli utenti trascorrono più tempo nelle attività ripetitive che nelle funzioni accessorie. Moduli con indicazioni chiare, valori predefiniti prudenti, convalide tempestive e conferme esplicite riducono gli errori. Le dashboard dovrebbero mostrare solo le metriche utili alle decisioni, su tutti i dispositivi usati dal team, progettando stati di caricamento, elenchi vuoti ed errori affinché nessuno resti bloccato.",
         ],
       },
       {
-        title: "الاستعداد لصيانة التطبيق",
+        title: "Progettare un software manutenibile",
         paragraphs: [
-          "يستمر التطبيق في التغير بعد إطلاقه؛ فقواعد العمل تتطور والاعتماديات تحتاج إلى تحديث ويصل مستخدمون جدد. تجعل اختبارات المسارات الأساسية والصلاحيات تعديل النظام أقل مخاطرة. تساعد السجلات على تشخيص الأعطال لكنها لا ينبغي أن تكشف كلمات المرور أو الرموز أو بيانات شخصية لا حاجة لها. وتحدد النسخ الاحتياطية وطريقة الاستعادة وفق أهمية البيانات. يوثق المشروع القرارات الأساسية والصلاحيات والعمليات المعتادة. تتيح هذه القاعدة تطوير المنتج تدريجيًا بدل البدء من جديد عند ظهور الحاجة التالية.",
+          "Un'applicazione continua a evolvere dopo il lancio: le regole aziendali cambiano, le dipendenze si aggiornano e arrivano nuovi utenti. I test sui percorsi principali e sui permessi rendono più sicure le modifiche. I log aiutano a diagnosticare i problemi senza esporre credenziali o dati personali superflui, mentre backup, ripristino e documentazione chiara permettono di far crescere il prodotto nel tempo.",
         ],
       },
     ],
@@ -225,35 +225,35 @@ const pages = {
         ],
       },
     ],
-    ar: [
+    it: [
       {
-        title: "تنسيق مسارات متعددة في منصة واحدة",
+        title: "Coordinare più percorsi in un'unica piattaforma",
         paragraphs: [
-          "تجمع منصة الويب غالبًا فئات مختلفة من المستخدمين: الزوار والعملاء والفرق الداخلية والشركاء والمديرين. ينبغي لكل فئة العثور على المعلومات والإجراءات المناسبة لدورها دون أن تربكها وظائف لا تحتاج إليها. يبدأ التصميم برسم مسارات الاستخدام ونقاط التسليم بين الأشخاص. نحدد أين ينشئ مستخدم معلومة وأين يراجعها شخص آخر ومتى ينبغي للنظام إرسال إشعار أو حفظ سجل. تساعد هذه الصورة المشتركة على بناء تنقل متناسق بدل مجموعة صفحات منفصلة.",
+          "Una piattaforma web mette in relazione diversi gruppi di utenti: visitatori, clienti, team interni, partner o amministratori. Ciascuno deve trovare azioni e informazioni adatte al proprio ruolo senza essere sommerso da funzioni inutili. La progettazione parte dalla mappatura dei percorsi e dei passaggi tra le persone, individuando dove si creano i dati, chi li verifica e quando inviare notifiche, per creare una navigazione coerente.",
         ],
       },
       {
-        title: "تحديد الحسابات والأدوار والمحتوى",
+        title: "Definire account, ruoli e contenuti",
         paragraphs: [
-          "تشكل الحسابات والصلاحيات جزءًا أساسيًا من البوابات المهنية. ينبغي تحديد من يستطيع عرض كل نوع من المحتوى أو إنشاؤه أو تعديله أو اعتماده أو حذفه، وكيف تتغير الصلاحيات عند تغير الفريق. يجب فصل المساحات الخاصة عن المعلومات العامة والتحقق من الإجراءات الحساسة على الخادم. كما تؤثر الإشعارات والدعوات واستعادة الحساب في ثقة المستخدم. وينبغي أن يكون نموذج الصلاحيات واضحًا للمديرين ودقيقًا بما يكفي لمنع الوصول إلى معلومات خارج المسؤولية.",
+          "Account e permessi sono al centro dei portali professionali. Occorre stabilire chi può visualizzare, creare, modificare, approvare o rimuovere ciascun tipo di contenuto e come cambiano i diritti quando varia il team. Le aree riservate restano separate dalle informazioni pubbliche e le azioni sensibili vanno verificate sul server, insieme a inviti, notifiche e procedure chiare di recupero account.",
         ],
       },
       {
-        title: "ربط الأدوات مع الحفاظ على اتساق البيانات",
+        title: "Collegare gli strumenti senza perdere coerenza",
         paragraphs: [
-          "قد تتبادل المنصة البيانات مع نظام لإدارة العملاء أو خدمة دفع أو أداة إدارية أو واجهة أعمال. قبل تنفيذ التكامل نحدد التطبيق الذي يمثل المصدر المعتمد والبيانات المتبادلة وموعد المزامنة وطريقة إظهار الأخطاء. تبقى أسرار الوصول على الخادم وتوضح رسائل الخطأ المشكلة دون كشف معلومات حساسة. ويأخذ التكامل الموثوق في الحسبان التكرار وبطء الاستجابة والانقطاع المؤقت. يقلل هذا التحضير حالات التعارض التي يصعب على الفرق تشخيصها.",
+          "Una piattaforma può scambiare dati con un CRM, un sistema di pagamento, uno strumento gestionale o un'API aziendale. Prima dell'integrazione definiamo quale applicazione è la fonte autorevole, quali dati circolano, quando avviene la sincronizzazione e come vengono segnalati gli errori. Le credenziali restano sul server e il sistema prevede duplicati, risposte lente e interruzioni temporanee.",
         ],
       },
       {
-        title: "تسهيل استكشاف المساحات والمعلومات",
+        title: "Rendere spazi e informazioni facili da consultare",
         paragraphs: [
-          "عندما تحتوي المنصة على محتوى كثير، يصبح البحث والتصفية والتصنيف بأهمية الصفحات نفسها. ينبغي أن تطابق الكلمات المستخدمة مصطلحات الأشخاص، وأن تعرض النتائج الحالة أو التاريخ عندما يساعد ذلك على الاختيار. يجب أن تعمل الواجهات على الهاتف والكمبيوتر لأن أعضاء الفريق لا يعملون دائمًا في المكان نفسه. كما يستفيد قسم الإدارة من تقديم الإجراءات المتكررة أولًا وطلب التأكيد قبل التغيير الذي يصعب التراجع عنه.",
+          "Quando una piattaforma contiene molti contenuti, ricerca, filtri e categorie diventano essenziali quanto le singole pagine. I termini devono riflettere il linguaggio degli utenti e i risultati devono indicare stato o data quando aiuta a scegliere. Le interfacce devono funzionare bene sia su smartphone sia su desktop e le tabelle di gestione devono richiedere conferma per le azioni difficili da annullare.",
         ],
       },
       {
-        title: "تهيئة منصة قابلة للنمو",
+        title: "Preparare una piattaforma pronta a crescere",
         paragraphs: [
-          "يعتمد تطور المنصة على عدد المستخدمين وحجم المحتوى والقواعد التي تتغير. ينبغي أن تسمح البنية بتعديل الوظائف دون جعل كل تحديث مخاطرة. تتحقق اختبارات مركزة من الصلاحيات والتكاملات والمسارات الرئيسية، وتساعد المراقبة المناسبة على اكتشاف المشكلات بعد الإطلاق. ومن المهم تحديد طريقة التعامل مع الحسابات غير النشطة والاحتفاظ بالبيانات والنسخ الاحتياطية والاستعادة. يدعم هذا النهج النمو دون فرض تعقيد أكبر من الحاجة منذ البداية.",
+          "L'evoluzione di una piattaforma dipende dal numero di utenti, dal volume dei contenuti e dalle regole che cambiano nel tempo. La struttura deve consentire modifiche senza rendere rischioso ogni aggiornamento. Test mirati su permessi e integrazioni, monitoraggio adeguato e regole chiare per account inattivi, conservazione dati e backup sostengono la crescita senza complessità inutili.",
         ],
       },
     ],
@@ -323,35 +323,35 @@ const pages = {
         ],
       },
     ],
-    ar: [
+    it: [
       {
-        title: "ابدأ بالمواقف التي يفيد فيها الهاتف",
+        title: "Partire dalle situazioni in cui il mobile è davvero utile",
         paragraphs: [
-          "يكون تطبيق الهاتف مفيدًا عندما يحتاج المستخدم إلى وظيفة أثناء التنقل أو معلومة في وقت محدد أو مهمة تعتمد على الجهاز. ينبغي فهم السياق: مدة الاستخدام وجودة الشبكة وحجم الشاشة وطريقة الإدخال والانقطاعات المحتملة. تلبي صفحة ويب متجاوبة بعض الاحتياجات بشكل أفضل، بينما تبرر حالات أخرى تثبيت تطبيق، مثل العمل دون اتصال أو استخدام إمكانات محددة للجهاز. يساعد هذا التمييز على عدم طلب تثبيت برنامج عندما يكون المتصفح كافيًا.",
+          "Un'applicazione mobile è indicata quando le persone hanno bisogno di accedere a una funzione in mobilità, ricevere informazioni puntuali o svolgere attività legate al dispositivo. Occorre osservare durata d'uso, qualità della rete, dimensione dello schermo e interruzioni frequenti. Alcune esigenze sono servite meglio da un sito responsive; altre giustificano un'app installata, evitando di chiedere l'installazione quando il browser basta già.",
         ],
       },
       {
-        title: "اختيار المسارات والأجهزة المستهدفة",
+        title: "Scegliere percorsi e dispositivi di destinazione",
         paragraphs: [
-          "يتحدد نطاق تطبيق الهاتف وفق المهام ذات الأولوية والأجهزة المستخدمة فعليًا. ينبغي أن تكون المسارات مختصرة وأن يظهر ترتيب المعلومات بوضوح وأن يسهل لمس عناصر التحكم. وتناسب النماذج لوحة مفاتيح الهاتف ولا تطلب إلا المعلومات الضرورية. كما نراعي اختلاف أنظمة التشغيل وحجم الشاشة والصلاحيات التي يمنحها المستخدم واحتياجات الوصول. يساعد النموذج الأولي على عدة أحجام في اكتشاف الصعوبات قبل تنفيذ التطبيق كاملًا.",
+          "L'ambito mobile si definisce attorno alle attività prioritarie e ai dispositivi realmente usati. I percorsi devono restare brevi, con gerarchia visiva chiara e comandi facili da toccare. I moduli sono ottimizzati per la tastiera dello smartphone e richiedono solo i dati necessari, tenendo conto di differenze tra sistemi operativi, permessi concessi e abitudini di accessibilità.",
         ],
       },
       {
-        title: "التعامل مع الشبكة والإشعارات والبيانات",
+        title: "Gestire rete, notifiche e dati",
         paragraphs: [
-          "قد يكون اتصال الهاتف بطيئًا أو ينقطع أثناء تنفيذ عملية. ينبغي أن يوضح التطبيق ما إذا كانت العملية قد حُفظت أو ما زالت قيد الانتظار أو تحتاج إلى إعادة، دون إظهار تأكيد غير صحيح. تفيد الإشعارات عندما تقدم معلومة متوقعة ويظل المستخدم قادرًا على ضبط تفضيلاته. ولا تجمع بيانات الموقع أو جهات الاتصال أو غيرها من البيانات الحساسة إلا لحاجة واضحة مع شرحها. تطلب الصلاحيات في الوقت المناسب وتحفظ البيانات المحلية بما يناسب حساسيتها.",
+          "Le connessioni mobili possono essere lente o interrompersi durante un'operazione. L'app deve indicare se un'azione è salvata, in attesa o da riprovare, senza dare false conferme. Le notifiche sono utili solo quando portano informazioni attese e l'utente mantiene il controllo delle preferenze; i permessi sensibili vengono chiesti solo quando servono e spiegati con chiarezza.",
         ],
       },
       {
-        title: "تجربة سريعة وسهلة الوصول",
+        title: "Mantenere un'esperienza veloce e accessibile",
         paragraphs: [
-          "تعتمد سرعة التطبيق على حجم الشاشات وطلبات الشبكة والعمل المنفذ على الجهاز. ينبغي أن تبقى الوظائف الأساسية قابلة للاستخدام دون انتظار محتوى ثانوي. ونفحص التباين وحجم مناطق اللمس والتسميات وإمكانية الاستخدام مع تقنيات المساعدة أثناء التصميم. كما ينبغي احترام تفضيل تقليل الحركة وعدم السماح للرسوم بإخفاء إجراء. يكشف الاختبار على أجهزة واتصالات مختلفة مشكلات قد لا تظهر عند استخدام هاتف حديث واحد.",
+          "La reattività dipende dal peso delle schermate, dalle richieste di rete e dal lavoro eseguito sul dispositivo. Le funzioni principali devono restare utilizzabili senza attendere contenuti secondari. Contrasto, dimensione delle aree tattili, etichette accessibili e preferenze di riduzione del movimento vengono verificati su più dispositivi e condizioni di rete reali.",
         ],
       },
       {
-        title: "الاستعداد للتحديثات والدعم",
+        title: "Pianificare aggiornamenti e supporto",
         paragraphs: [
-          "يحتاج تطبيق الهاتف إلى صيانة مستمرة؛ تتغير أنظمة التشغيل وتتطور المكتبات ويظهر للمستخدمين حالات جديدة. يقلل تتبع الإصدارات ومعالجة الأخطاء واختبار الوظائف بعد التغيير من مخاطر التحديث. ينبغي تحديد طريقة مزامنة البيانات وما يحدث عند انقطاع الاتصال وكيف يستعيد المستخدم حسابه. توضح ملاحظات الإصدار وتعليمات الدعم التغييرات. كما ينبغي أن تراعي خطة التسليم طريقة توزيع التطبيق ومسؤوليات إدارته.",
+          "Un'app mobile richiede manutenzione nel tempo: sistemi operativi e librerie evolvono e gli utenti segnalano nuovi casi. Tracciamento delle versioni, gestione degli errori e test di regressione riducono i rischi a ogni rilascio. È importante definire sincronizzazione dei dati, comportamento offline, recupero dell'account e processo di distribuzione.",
         ],
       },
     ],
@@ -421,35 +421,35 @@ const pages = {
         ],
       },
     ],
-    ar: [
+    it: [
       {
-        title: "مراعاة ظروف أجهزة العمل",
+        title: "Adattarsi ai vincoli della postazione di lavoro",
         paragraphs: [
-          "قد يناسب برنامج سطح المكتب الفرق التي تعمل لساعات على جهاز واحد أو تتعامل مع ملفات كبيرة أو تحتاج إلى تكامل محلي أو تعمل ضمن شبكة مضبوطة. ينبغي تحديد أنظمة التشغيل المستهدفة وحقوق التثبيت والأجهزة المطلوبة وسياسات الأمان في المؤسسة. وإذا احتاج المستخدمون إلى الأداة من مواقع مختلفة، فيجب توضيح طريقة مزامنة البيانات والمهام المتاحة دون اتصال. تساعد هذه الظروف على اختيار البنية قبل تحديد التقنية.",
+          "Un software desktop è adatto quando i team lavorano a lungo su una postazione, gestiscono file voluminosi, richiedono integrazioni locali o operano in una rete controllata. Il progetto definisce sistemi operativi supportati, diritti di installazione, periferiche necessarie e politiche di sicurezza, chiarendo come vengono sincronizzati i dati e quali operazioni restano disponibili offline.",
         ],
       },
       {
-        title: "تسهيل العمليات المتكررة",
+        title: "Semplificare le operazioni ripetitive",
         paragraphs: [
-          "تستخدم برامج سطح المكتب غالبًا لإنجاز أعمال متكررة ومفصلة. ينبغي أن يسمح التنقل بالانتقال بين الملفات والعثور على الإجراء وفهم التغييرات بسرعة. قد تساعد اختصارات لوحة المفاتيح المستخدمين الدائمين، مع إبقاء الوظائف واضحة للمستخدم الجديد. ويقتصر طلب التأكيد على العمليات ذات الأثر المهم، وقد تحتاج التغييرات الحساسة إلى سجل مراجعة. كما تختبر الواجهة مع أحجام بيانات ودقة شاشة قريبة من الاستخدام الفعلي.",
+          "I software desktop sono spesso utilizzati per attività frequenti e dettagliate. La navigazione deve permettere di spostarsi rapidamente tra le schede, trovare subito un'azione e capire cosa è cambiato. Le scorciatoie da tastiera aiutano chi usa lo strumento ogni giorno mantenendo al contempo azioni chiare per i nuovi utenti, con conferme riservate alle operazioni più delicate.",
         ],
       },
       {
-        title: "إدارة الملفات والتكاملات المحلية",
+        title: "Gestire file e integrazioni locali",
         paragraphs: [
-          "ينبغي تحديد الوصول إلى نظام الملفات والطابعات ومحركات التخزين والبرامج الأخرى بدقة. يطلب التطبيق الصلاحيات الضرورية فقط ويوضح العمليات المهمة ويحمي المعلومات المؤقتة. تتحقق عمليات الاستيراد والتصدير من التنسيق وتبين الصفوف غير الصالحة وتتجنب استبدال البيانات دون تحذير. كما ينبغي أن تكون التكاملات المحلية مفهومة لفريق الدعم وأن توثق اعتمادياتها. تجعل هذه الإجراءات تبادل البيانات أكثر قابلية للتوقع وتسهل تشخيص الأخطاء.",
+          "L'accesso a file system, stampanti, unità o altre applicazioni va definito con precisione. Il software richiede solo i permessi indispensabili, spiega le operazioni critiche e protegge i file temporanei. Importazioni ed esportazioni convalidano i formati, segnalano le righe non valide ed evitano sovrascritture accidentali, documentando le dipendenze per il supporto.",
         ],
       },
       {
-        title: "توزيع الإصدارات وحماية الأجهزة",
+        title: "Distribuire le versioni e proteggere i dispositivi",
         paragraphs: [
-          "يتطلب توزيع برنامج سطح المكتب التثبيت والتهيئة والتحديث وقد يخضع لقيود بيئة العمل. ينبغي تحديد من يستطيع تثبيت الإصدار وكيف يتم الإعلان عن التحديثات وطريقة الرجوع إلى نسخة مستقرة عند فشل التحديث. ولا ينبغي تضمين الأسرار داخل البرنامج، كما يجب تقليل الوصول إلى الخدمات. ويفحص التوافق مع أدوات الحماية المعتمدة قبل الإطلاق لتجنب اكتشاف عائق النشر في وقت متأخر.",
+          "La distribuzione di un software desktop comprende installazione, configurazione, aggiornamenti e possibili restrizioni aziendali. Occorre definire chi può installare un rilascio, come vengono comunicati gli aggiornamenti e come tornare a una versione stabile in caso di problemi, evitando di inserire segreti nell'applicazione e verificando la compatibilità con gli strumenti di sicurezza.",
         ],
       },
       {
-        title: "ضمان الاستمرارية والصيانة",
+        title: "Garantire continuità e manutenzione",
         paragraphs: [
-          "قد يحتاج برنامج المكتب إلى الاستمرار عند انقطاع الشبكة أو خدمة خارجية مؤقتًا. يجب وضع قواعد واضحة للنسخ الاحتياطي والتعارض والاستعادة للبيانات المحلية والمتزامنة. تشمل الاختبارات أنظمة التشغيل المدعومة والتثبيت ومسارات الاستخدام الأساسية. وتساعد الوثائق الفريق على العثور على السجلات والإبلاغ عن مشكلة وإرسال معلومات تشخيصية مفيدة دون كشف بيانات حساسة. يهيئ ذلك البرنامج للاستمرار مع التحديثات وتغيير الأجهزة.",
+          "Uno strumento desktop deve poter continuare a funzionare se la rete o un servizio esterno sono temporaneamente non disponibili. I dati locali e sincronizzati richiedono regole chiare di backup, risoluzione dei conflitti e ripristino. Test sui sistemi supportati e documentazione diagnostica aiutano il team nel tempo.",
         ],
       },
     ],
@@ -522,102 +522,102 @@ const additional = {
       },
     ],
   },
-  ar: {
+  it: {
     "applications-sur-mesure": [
       {
-        title: "توضيح قواعد العمل",
+        title: "Rendere esplicite le regole di business",
         paragraphs: [
-          "تكون البرمجيات المخصصة مفيدة عندما تعكس طريقة اتخاذ القرارات فعليًا. فقد يحتاج الطلب إلى اعتماد من دور معين أو معلومات إضافية من شخص آخر أو توضيح سبب عدم إمكانية المتابعة. نحدد هذه القواعد مع الأشخاص المسؤولين عن العملية ونعرضها بوضوح في الواجهة، حتى لا يعتمد العمل على معرفة غير مكتوبة لدى موظف واحد. ينبغي أن تكون القواعد محددة بما يكفي لاختبارها ومفهومة للأشخاص الذين سيصونون النظام. وعندما تتغير العملية، يمكن تحديث التطبيق بطريقة مدروسة بدل تراكم استثناءات يصعب تفسيرها.",
+          "Il software su misura è più efficace quando riflette il modo in cui vengono prese realmente le decisioni. Una richiesta può richiedere l'approvazione di un ruolo, dati aggiuntivi da un altro o una motivazione chiara quando non può proseguire. Identifichiamo queste regole con chi gestisce il processo e le rendiamo visibili nell'interfaccia, così da poterle testare e aggiornare in modo trasparente senza accumulare eccezioni difficili da spiegare.",
         ],
       },
       {
-        title: "قياس النتائج ومراجعة التحسينات",
+        title: "Misurare i risultati e pianificare i miglioramenti",
         paragraphs: [
-          "بعد إطلاق التطبيق، تساعد مؤشرات محددة على فهم ما إذا كان الحل يسهل العمل فعلًا. قد تشمل المؤشرات مدة إنجاز مهمة أو عدد الطلبات التي تحتاج إلى تصحيح أو الوقت اللازم للعثور على ملف. ينبغي اختيار القياس وفق هدف واضح وجمع أقل قدر مناسب من البيانات، مع احترام الخصوصية وشرح طريقة استخدامها. ولا تكفي الأرقام وحدها؛ فملاحظات المستخدمين تكشف أسباب الصعوبات التي لا تظهر في الإحصاءات. تراجع النتائج دوريًا لتحديد التغييرات الأكثر فائدة، ثم تختبر هذه التغييرات قبل تعميمها. بهذه الطريقة يصبح التطوير المستمر مرتبطًا بالأثر بدل إضافة وظائف بلا أولوية.",
+          "Dopo il rilascio, indicatori mirati aiutano a capire se la soluzione semplifica davvero il lavoro quotidiano: tempi di completamento, richieste da correggere o rapidità nel trovare una pratica. I dati vanno raccolti nel minimo indispensabile e affiancati dai riscontri diretti degli utenti, così da orientare l'evoluzione continua verso le priorità più utili.",
         ],
       },
       {
-        title: "متابعة الطلب من بدايته إلى نهايته",
+        title: "Seguire ogni richiesta dall'inizio alla chiusura",
         paragraphs: [
-          "قد يبدأ سير العمل بإرسال طلب ثم ينتقل إلى المراجعة والاعتماد والتنفيذ والإغلاق. ينبغي أن توضح الواجهة حالة كل خطوة والمسؤول عنها وما إذا كان هناك إجراء مطلوب من المستخدم. ويساعد حفظ سجل للتغييرات على فهم ما حدث عند اختلاف المعلومات أو تأخر المعالجة، مع قصر الاطلاع عليه على من يحتاج إليه. كما ينبغي تحديد طريقة التعامل مع الطلبات المكررة والملفات الناقصة والتراجع عن تعديل غير مقصود. تجعل هذه القواعد المتابعة أوضح للفريق وتقلل الاعتماد على الرسائل المتفرقة أو الذاكرة الشخصية.",
+          "Un flusso operativo può iniziare con l'invio di una richiesta e passare per verifica, approvazione, esecuzione e chiusura. L'interfaccia deve mostrare chiaramente lo stato di ogni fase e il responsabile dell'azione successiva, mantenendo uno storico tracciabile delle modifiche e regole chiare per duplicati o dati mancanti.",
         ],
       },
       {
-        title: "تنسيق المراجعة والنشر",
+        title: "Coordinare revisione e pubblicazione",
         paragraphs: [
-          "تحتاج المنصة المهنية إلى طريقة واضحة لمراجعة المعلومات قبل إتاحتها للآخرين. نحدد من يكتب المحتوى ومن يراجعه ومن يملك قرار النشر، مع إظهار حالة كل عنصر وتاريخ آخر تعديل. ينبغي أن تتيح الواجهة تصحيح الأخطاء بسرعة وأن تحتفظ بما يكفي من السجل لمعرفة سبب التغيير. ويمكن أن تختلف القواعد بحسب نوع المحتوى أو المؤسسة، لكن يجب ألا تصبح معقدة لدرجة تمنع الفريق من إنجاز العمل. كما تفيد التنبيهات عند انتظار موافقة أو اقتراب موعد مراجعة، بشرط أن ترتبط بإجراء واضح وألا تتحول إلى رسائل متكررة بلا فائدة.",
+          "Un'applicazione aziendale necessita di procedure chiare per verificare le informazioni prima di renderle disponibili. Definiamo chi redige, chi revisiona e chi approva la pubblicazione, con stati evidenti, cronologia essenziale e notifiche collegate ad azioni concrete.",
         ],
       },
     ],
     "plateformes-web": [
       {
-        title: "بناء الثقة بين الفرق والمؤسسات",
+        title: "Costruire fiducia tra team e organizzazioni",
         paragraphs: [
-          "عندما تخدم البوابة أكثر من فريق أو مؤسسة، يصبح الفصل بين سجلاتهم أمرًا أساسيًا. ينبغي أن توضح المنصة مساحة العمل الحالية وأن تتحقق من الوصول عند كل طلب للمعلومات أو تعديلها. كما تحتاج الدعوات وتغيير الأدوار واستعادة الحساب إلى خطوات متوقعة، خصوصًا عندما لا يكون المدير متاحًا يوميًا. وينبغي تحديد مالك للمحتوى المشترك وطريقة لتحديثه حتى لا يعتمد المستخدمون على تعليمات قديمة. تبدو هذه التفاصيل أصغر من الوظائف الرئيسية لكنها تؤثر في ثقة الناس بالمنصة وقدرتهم على التعاون بأمان.",
+          "Quando un portale serve più team o organizzazioni, la separazione tra i rispettivi dati è fondamentale. La piattaforma deve mostrare chiaramente in quale area di lavoro si sta operando e verificare i permessi a ogni lettura o modifica, garantendo procedure affidabili per inviti, cambi di ruolo e recupero account.",
         ],
       },
       {
-        title: "إتاحة المعلومات وفق سياق المستخدم",
+        title: "Offrire informazioni adatte al contesto dell'utente",
         paragraphs: [
-          "تختلف المعلومات التي يحتاج إليها المدير عن تلك التي يحتاج إليها العميل أو الشريك. يمكن للمنصة أن تعرض لكل شخص مساحة مناسبة مع الحفاظ على مصدر واحد للبيانات وتجنب تكرار النسخ. ينبغي أن تساعد التسميات والتصنيفات ونتائج البحث على فهم السياق، وأن توضح عند الحاجة تاريخ التحديث أو الجهة المسؤولة. كما يجب أن تظل المعلومات المهمة قابلة للوصول على الهاتف وألا تعتمد على لون أو حركة وحدهما لتوضيح الحالة. توازن هذه القرارات بين سهولة الاستخدام وحماية البيانات، وتساعد الأشخاص على الوصول إلى ما يحتاجونه دون كشف ما لا يدخل في صلاحياتهم.",
+          "Le informazioni utili a un amministratore differiscono da quelle necessarie a un cliente o a un partner. La piattaforma può offrire a ciascuno una vista mirata mantenendo un'unica fonte dati autorevole, con etichette chiare, date di aggiornamento leggibili e piena usabilità anche su dispositivi mobili.",
         ],
       },
       {
-        title: "تنظيم دورة حياة المحتوى",
+        title: "Mantenere comprensibili i flussi editoriali",
         paragraphs: [
-          "تحتاج المعلومات المنشورة في المنصة إلى دورة واضحة تبدأ بالإنشاء ثم المراجعة والاعتماد والتحديث أو الأرشفة. ينبغي أن يعرف المحرر ما الحقول المطلوبة ومن يملك صلاحية النشر وكيف يصحح خطأ بعد النشر. وتساعد حالة المسودة والتاريخ واسم المسؤول على تقليل الالتباس بين النسخ المختلفة. أما المحتوى الذي يتغير بمرور الوقت فيحتاج إلى مراجعة دورية حتى لا تبقى تعليمات أو أسعار أو مواعيد قديمة. وعند توفر عدة لغات، ينبغي تحديد العلاقة بين الترجمات وكيفية التصرف عندما لا تكون إحدى اللغات جاهزة بعد.",
+          "I contenuti pubblicati seguono un ciclo di vita preciso: bozza, revisione, approvazione, aggiornamento ed eventuale archiviazione. Chi pubblica deve sapere quali campi sono obbligatori e come correggere un errore dopo il rilascio, gestendo in modo ordinato anche gli aggiornamenti nelle diverse lingue.",
         ],
       },
     ],
     "application-mobile": [
       {
-        title: "احترام انتباه المستخدم وتحكمه",
+        title: "Rispettare l'attenzione e il controllo dell'utente",
         paragraphs: [
-          "يتنافس تطبيق الهاتف مع المقاطعات والبطارية المحدودة وانتباه المستخدم. ينبغي أن يكون لكل إشعار هدف واضح وأن يصل في وقت مناسب وأن يفتح شاشة مرتبطة به. ويجب تمكين الأشخاص من ضبط الإشعارات وفهم سبب طلب صلاحية حساسة. ولا تجمع المنصة الموقع أو معلومات الجهاز لمجرد توفرها في النظام. تساعد النصوص المختصرة والمقروءة والتأكيد الواضح على تنفيذ المهام عبر شاشة صغيرة. وإذا استغرقت المهمة وقتًا أطول، ينبغي توضيح التقدم والسماح بالعودة دون فقدان العمل. تدعم هذه الاختيارات سهولة الاستخدام والثقة في الوقت نفسه.",
+          "Un'app mobile compete con interruzioni, batteria limitata e attenzione ridotta. Ogni notifica deve avere uno scopo chiaro, arrivare al momento giusto e portare a una schermata pertinente, lasciando all'utente il pieno controllo delle preferenze e spiegando sempre il motivo di eventuali permessi sensibili.",
         ],
       },
       {
-        title: "إتمام المهمة من أول استخدام",
+        title: "Supportare un'attività completa fin dal primo utilizzo",
         paragraphs: [
-          "ينبغي أن يشرح مسار الهاتف ما يستطيع الشخص إنجازه قبل مطالبته بإنشاء حساب أو تقديم معلومات اختيارية. وإذا كان تسجيل الدخول ضروريًا، فيجب التفكير في استعادة الحساب وتغيير الجهاز إلى جانب الجلسة الأولى. تحتاج الإجراءات المهمة إلى تأكيد واضح، وينبغي أن يتمكن المستخدم من مراجعة المعلومات قبل إرسالها. وعندما تعتمد المهمة على خدمة عبر الإنترنت، يوضح التطبيق الفرق بين انقطاع مؤقت ورفض الطلب ويقترح طريقة آمنة للمتابعة. تساعد مراجعة هذه الحالات مبكرًا على جعل المنتج موثوقًا لمن يستخدمه في جلسات قصيرة أو ظروف متغيرة.",
+          "Il percorso mobile deve chiarire cosa può fare l'utente prima di chiedere la registrazione o dati facoltativi. Quando l'accesso è necessario, recupero credenziali e cambio dispositivo vanno previsti fin dall'inizio, distinguendo chiaramente tra errori temporanei di rete e richieste non valide.",
         ],
       },
       {
-        title: "التعامل مع اختلاف ظروف الاستخدام",
+        title: "Adattarsi a condizioni d'uso diverse",
         paragraphs: [
-          "يختلف استخدام الهاتف بين شخص وآخر وبين اتصال سريع وآخر ضعيف. لذلك ينبغي أن تظهر الوظائف الأساسية بوضوح وأن تبقى النصوص مقروءة وأن تتناسب عناصر اللمس مع أحجام الشاشات المختلفة. إذا احتاج التطبيق إلى تحميل صور أو ملفات كبيرة، فمن المفيد توضيح الحجم والتقدم وإتاحة الإلغاء عندما يكون ذلك آمنًا. كما يجب اختبار التطبيق مع إعدادات اللغة والمنطقة واتجاه الكتابة من اليمين إلى اليسار، وليس باللغة الافتراضية فقط. تساعد مراجعة هذه الحالات على جعل التجربة متسقة للأشخاص الذين يستخدمون الهاتف في العمل أو أثناء التنقل.",
+          "L'uso su smartphone cambia da persona a persona e tra connessioni veloci e reti deboli. Le funzioni essenziali devono rimanere leggibili e accessibili con aree tattili adeguate, mostrando stato e avanzamento durante il caricamento di file o immagini e testando i percorsi nelle diverse lingue supportate.",
         ],
       },
       {
-        title: "مراجعة الاستخدام بعد الإطلاق",
+        title: "Analizzare l'utilizzo dopo il rilascio",
         paragraphs: [
-          "بعد الإطلاق، تساعد الملاحظات على اكتشاف الخطوات التي تسبب ارتباكًا أو تتطلب وقتًا أطول من المتوقع. يمكن جمع الملاحظات من خلال دعم المستخدمين أو مقابلات قصيرة أو مؤشرات استخدام محدودة، مع توضيح سبب جمع البيانات واحترام الخصوصية. ينبغي ألا تتحول التحليلات إلى تتبع غير ضروري للأشخاص؛ يكفي قياس ما يجيب عن سؤال محدد حول نجاح المسار. بعد تحديد المشكلة، يمكن اختبار تحسين صغير ومقارنة أثره قبل تعميمه. كما تراجع متطلبات تحديث التطبيق مع تغير أنظمة التشغيل والأجهزة حتى تستمر الوظائف الأساسية في العمل.",
+          "Dopo il lancio, il feedback degli utenti aiuta a individuare i passaggi che creano esitazioni o richiedono troppo tempo. Misurazioni mirate e rispettose della privacy consentono di verificare piccoli miglioramenti prima di estenderli e di mantenere l'app compatibile con i nuovi sistemi operativi.",
         ],
       },
     ],
     "application-desktop": [
       {
-        title: "ملاءمة التوزيع لبيئة المؤسسة",
+        title: "Adattare il deploy all'organizzazione",
         paragraphs: [
-          "يعمل برنامج سطح المكتب ضمن بيئة تشمل أجهزة مُدارة وحسابات مستخدمين وإجراءات دعم. قبل التسليم، نحدد ما إذا كان التثبيت يتم لكل مستخدم أو بواسطة مدير، وإصدارات نظام التشغيل المطلوبة، وما إذا كانت التحديثات تحتاج إلى اعتماد. ينبغي أن توضح رسائل الخطأ المشكلة لفريق الدعم دون كشف بيانات خاصة. وإذا استُخدمت إصدارات متعددة في الوقت نفسه، فيجب التخطيط للتوافق وترحيل البيانات. تساعد ملاحظات الإصدار الواضحة المستخدمين على فهم التغييرات، كما يقلل خيار الرجوع إلى إصدار سابق من التعطيل إذا تعارض تحديث مع سياسة الأجهزة.",
+          "Il software desktop opera spesso in un contesto con dispositivi gestiti, account aziendali e procedure di supporto. Prima della consegna chiariamo modalità di installazione, versioni supportate, approvazione degli aggiornamenti e possibilità di ripristino a una versione stabile in caso di conflitti.",
         ],
       },
       {
-        title: "تسهيل العمل على بيانات كثيرة",
+        title: "Rendere gestibile il lavoro su molti dati",
         paragraphs: [
-          "توفر شاشات الكمبيوتر مساحة لعرض معلومات مفصلة، لكن إظهار كل الحقول دفعة واحدة قد يجعل العمل أبطأ. ينبغي تنظيم التفاصيل المتصلة وإبقاء المهمة الحالية واضحة وتمييز الإجراءات التي لا يمكن التراجع عنها من الخطوات المعتادة. يساعد البحث والتنقل بلوحة المفاتيح من يتعاملون مع عدد كبير من الملفات، بينما تفيد التسميات الواضحة المستخدمين العرضيين. وإذا امتدت العملية عبر عدة خطوات، فمن الأفضل الحفاظ على المعلومات المدخلة عند الانتقال بين الشاشات وبيان ما لم يكتمل بعد. تختبر هذه التفاصيل باستخدام مسارات عمل وبيانات واقعية.",
+          "Gli schermi desktop permettono viste dense di informazioni, ma mostrare troppi campi insieme rallenta il lavoro. Raggruppiamo i dettagli correlati, manteniamo visibile l'attività corrente e separiamo le azioni distruttive da quelle ordinarie, preservando i dati inseriti nei flussi in più fasi.",
         ],
       },
       {
-        title: "التوافق مع بيئة العمل",
+        title: "Garantire la compatibilità con l'ambiente operativo",
         paragraphs: [
-          "قبل اعتماد برنامج على أجهزة المؤسسة، من المهم فهم طريقة إدارة الأجهزة والقيود التي تفرضها فرق تقنية المعلومات. قد تشمل المتطلبات صلاحيات مستخدم محدودة أو شهادات تثبيت أو قواعد لمكان حفظ الملفات. نراجع هذه المتطلبات مبكرًا ونوثق الإعدادات الضرورية حتى لا يتوقف النشر بسبب تفصيل ظهر في النهاية. كما ينبغي اختبار البرنامج بعد التثبيت على حساب مستخدم عادي، لا على حساب المدير فقط. وتساعد تعليمات تشغيل مختصرة على تدريب الفريق والإبلاغ عن المشكلات مع إرفاق معلومات مفيدة دون إرسال ملفات أو بيانات خاصة.",
+          "Prima dell'adozione su postazioni aziendali verifichiamo permessi utente standard, certificati, percorsi di salvataggio e regole IT, testando l'applicazione anche con account non amministratore e fornendo istruzioni essenziali per il supporto.",
         ],
       },
       {
-        title: "تخطيط التحديث دون تعطيل العمل",
+        title: "Pianificare gli aggiornamenti senza bloccare il lavoro",
         paragraphs: [
-          "تحتاج التحديثات إلى وقت مناسب وطريقة واضحة لإبلاغ المستخدمين بما سيتغير. إذا كان البرنامج يتعامل مع بيانات محفوظة محليًا، فينبغي الحفاظ عليها والتحقق من توافقها مع الإصدار الجديد قبل إتمام الترقية. وعند ظهور مشكلة، يحتاج الفريق إلى معرفة كيفية جمع سجل تشخيصي آمن ومن يمكنه التدخل. يمكن اختبار التحديث على مجموعة صغيرة من الأجهزة أولًا عندما تسمح بيئة العمل بذلك. ويساعد توثيق الخطوات والنسخ المدعومة على جعل الصيانة متوقعة، وعلى تقليل فترات التوقف عند تحديث النظام أو أجهزة المستخدمين.",
+          "Gli aggiornamenti richiedono finestre adeguate e comunicazioni chiare su ciò che cambia. I dati salvati localmente vanno preservati verificandone la compatibilità prima della migrazione, con procedure sicure di diagnostica e rilascio graduale.",
         ],
       },
     ],
@@ -625,5 +625,6 @@ const additional = {
 };
 
 export function getServicePageContent(slug, locale) {
-  return [...shared[locale], ...pages[slug][locale], ...(additional[locale][slug] || [])];
+  const safeLocale = shared[locale] ? locale : "fr";
+  return [...shared[safeLocale], ...(pages[slug]?.[safeLocale] || pages[slug].fr), ...(additional[safeLocale]?.[slug] || [])];
 }

@@ -1,6 +1,7 @@
+import { routing } from "@/i18n/routing";
 import { isAllowedArticleImage } from "@/lib/cloudinary";
 
-const locales = new Set(["fr", "en", "ar"]);
+const locales = new Set(routing.locales);
 
 export function validateArticleInput(input) {
   if (!input || typeof input !== "object") return { error: "Article data is required." };

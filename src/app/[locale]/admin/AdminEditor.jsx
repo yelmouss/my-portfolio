@@ -25,7 +25,7 @@ import Typography from "@mui/material/Typography";
 
 import { countArticleWords } from "@/lib/blog-word-count";
 
-const localeNames = { fr: "Français", en: "English", ar: "العربية" };
+const localeNames = { fr: "Français", en: "English", it: "Italiano" };
 const blankArticle = () => ({
   slug: "",
   locale: "fr",

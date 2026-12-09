@@ -24,7 +24,7 @@ const copy = {
     articles: "Articles",
     local: "Développement web par ville",
     national: "Services au Maroc",
-    landingPages: "Pages locales",
+    landingPages: "Pages locales et dédiées",
     legal: "Informations légales",
     home: "Accueil",
     about: "À propos",
@@ -43,7 +43,7 @@ const copy = {
     articles: "Articles",
     local: "Web development by city (French)",
     national: "Services in Morocco (French)",
-    landingPages: "Local landing pages (French)",
+    landingPages: "Local and dedicated landing pages",
     legal: "Legal information",
     home: "Home",
     about: "About",
@@ -53,24 +53,24 @@ const copy = {
     legalPage: "Legal notice",
     privacy: "Privacy policy",
   },
-  ar: {
-    title: "خريطة الموقع",
-    description: "تصفح صفحات وخدمات وموارد وصفحات المدن على موقع Yelmouss.",
-    intro: "اكتشف الصفحات والخدمات والموارد الرئيسية وصفحات المدن في المغرب.",
-    main: "الصفحات الرئيسية",
-    services: "الخدمات",
-    articles: "المقالات",
-    local: "تطوير الويب حسب المدينة (بالفرنسية)",
-    national: "الخدمات في المغرب (بالفرنسية)",
-    landingPages: "الصفحات المحلية (بالفرنسية)",
-    legal: "معلومات قانونية",
-    home: "الرئيسية",
-    about: "من نحن",
-    contact: "اتصل بنا",
-    blog: "المدونة",
-    sitemap: "خريطة الموقع",
-    legalPage: "إشعار قانوني",
-    privacy: "سياسة الخصوصية",
+  it: {
+    title: "Mappa del sito",
+    description: "Esplora le pagine, i servizi, le risorse e le pagine locali del sito Yelmouss.",
+    intro: "Consulta le principali pagine di Yelmouss e accedi direttamente ai servizi, alle risorse e alle pagine dedicate alle città del Marocco.",
+    main: "Pagine principali",
+    services: "Servizi",
+    articles: "Articoli",
+    local: "Sviluppo web per città (francese)",
+    national: "Servizi in Marocco (francese)",
+    landingPages: "Pagine locali e dedicate",
+    legal: "Informazioni legali",
+    home: "Home",
+    about: "Chi sono",
+    contact: "Contatti",
+    blog: "Blog",
+    sitemap: "Mappa del sito",
+    legalPage: "Note legali",
+    privacy: "Informativa sulla privacy",
   },
 };
 
@@ -175,11 +175,16 @@ export default async function SiteMapPage({ params }) {
         {publishedLandingPages.length > 0 && (
           <Box component="section">
             <Typography component="h2" variant="h4" sx={{ mb: 2 }}>{text.landingPages}</Typography>
-            <PageLinks items={publishedLandingPages.map((page) => ({
-              href: `/article/${page.slug}`,
-              label: page.title,
-              locale: "fr",
-            }))} />
+            <PageLinks items={[...publishedLandingPages]
+              .sort((a, b) => Number((b.locale || "fr") === locale) - Number((a.locale || "fr") === locale))
+              .map((page) => {
+                const pageLocale = page.locale || "fr";
+                return {
+                  href: `/article/${page.slug}`,
+                  label: pageLocale === locale ? page.title : `${page.title} (${pageLocale.toUpperCase()})`,
+                  locale: pageLocale,
+                };
+              })} />
           </Box>
         )}
         <Box component="section">

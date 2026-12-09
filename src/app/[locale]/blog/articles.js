@@ -1,7 +1,7 @@
 export const articles = [
   {
     slug: "preparer-projet-web",
-    category: { fr: "Développement web", en: "Web development", ar: "تطوير الويب" },
+    category: { fr: "Développement web", en: "Web development", it: "Sviluppo web" },
     sources: [
       { title: "MDN — Accessibility", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility" },
       { title: "web.dev — Learn Performance", url: "https://web.dev/learn/performance" },
@@ -43,21 +43,21 @@ export const articles = [
           ] },
         ],
       },
-      ar: {
-        title: "التخطيط لمشروع ويب: من الحاجة إلى النشر",
-        description: "طريقة عملية لتحديد موقع أو تطبيق قبل اختيار التقنية.",
+      it: {
+        title: "Pianificare un progetto web: dal bisogno al lancio",
+        description: "Un metodo pratico per definire un sito o un'applicazione prima di scegliere la tecnologia.",
         sections: [
-          { title: "حدد المشكلة والمستخدمين", paragraphs: [
-            "ابدأ بوصف مستخدمي المنتج والظروف التي سيستخدمونه فيها والصعوبة التي يواجهونها اليوم. قد يكون هدف موقع خدمات استقبال طلبات مناسبة، بينما قد يهدف تطبيق داخلي إلى تقليل خطوات معالجة ملف.",
-            "اختر مؤشراً يمكن ملاحظته، مثل عدد النماذج الصحيحة أو الوقت اللازم لإنجاز مهمة. لا يفسر المؤشر كل شيء؛ اجمع آراء المستخدمين أيضاً وتأكد من احترام الخصوصية عند جمع البيانات.",
+          { title: "Definire il problema e gli utenti", paragraphs: [
+            "Inizia descrivendo chi utilizzerà il prodotto, in quale situazione e cosa rende difficile la sua attività oggi. Un sito di servizi può puntare a ricevere richieste qualificate; un'applicazione interna può mirare a ridurre i passaggi necessari per gestire una pratica.",
+            "Scegli un indicatore osservabile, come il numero di moduli inviati correttamente o il tempo necessario per un'attività. Una metrica non spiega tutto: affiancala ai feedback degli utenti e verifica che la raccolta dei dati rispetti la privacy.",
           ] },
-          { title: "رتب مسارات المستخدم قبل الوظائف", paragraphs: [
-            "اكتب خطوات المسار الأساسي: العثور على خدمة وفهمها وطرح سؤال وتلقي تأكيد. حدد المعلومات اللازمة في كل خطوة وما ينبغي أن يحدث عند وقوع خطأ.",
-            "افصل الضروري للإصدار الأول عن التحسينات اللاحقة. قد يكون نموذج سهل الاستخدام أهم من بوابة عملاء كاملة. حدد كذلك من يوفر النصوص والصور ويعتمد التسليمات ويتحكم في حسابات النطاق والاستضافة.",
+          { title: "Dare priorità ai percorsi prima che alle funzionalità", paragraphs: [
+            "Scrivi i passaggi del percorso principale: trovare un servizio, capirlo, fare una domanda e ricevere una conferma. Per ciascun passaggio, individua le informazioni necessarie e cosa deve succedere in caso di errore.",
+            "Distingui l'essenziale per la prima versione dai miglioramenti successivi. Un modulo chiaro e utilizzabile può valere più di un'area clienti completa. Definisci anche chi fornisce testi e immagini, chi approva i rilasci e chi gestisce dominio e hosting.",
           ] },
-          { title: "اختر الحل واستعد للتسليم", paragraphs: [
-            "قارن الخيارات وفق الحاجة الفعلية: لا يحتاج الموقع التحريري بالضرورة إلى تطبيق مخصص، بينما قد تبرر الأدوار وقواعد العمل المعقدة تطويراً خاصاً. ضع في الحسبان تكاليف التحديث والتراخيص وقدرة صاحب الموقع على تعديل المحتوى.",
-            "قبل النشر، اختبر الروابط والنماذج على الهاتف وباستخدام لوحة المفاتيح، وتحقق من رسائل الخطأ وسرعة التحميل على اتصال واقعي. خطط للنسخ الاحتياطية وحدد مسؤول التحديثات وطريقة الاستعادة؛ النشر بداية الصيانة وليس نهايتها.",
+          { title: "Scegliere l'approccio e preparare la consegna", paragraphs: [
+            "Confronta le opzioni in base all'esigenza reale: un sito editoriale può non richiedere un'app su misura, mentre uno strumento con ruoli e regole aziendali complesse sì. Valuta costi di aggiornamento, licenze e facilità di gestione dei contenuti.",
+            "Prima del lancio testa link e moduli su smartphone e da tastiera, verifica i messaggi di errore e misura i tempi di caricamento su una connessione realistica. Pianifica backup, responsabilità di aggiornamento e procedure di ripristino.",
           ] },
         ],
       },
@@ -65,7 +65,7 @@ export const articles = [
   },
   {
     slug: "utiliser-ia-developpement",
-    category: { fr: "Intelligence artificielle", en: "Artificial intelligence", ar: "الذكاء الاصطناعي" },
+    category: { fr: "Intelligence artificielle", en: "Artificial intelligence", it: "Intelligenza artificiale" },
     sources: [
       { title: "OWASP — LLM Prompt Injection", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/" },
       { title: "NIST — AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
@@ -107,21 +107,21 @@ export const articles = [
           ] },
         ],
       },
-      ar: {
-        title: "استخدام الذكاء الاصطناعي في التطوير مع الحفاظ على التحكم",
-        description: "كيف تحدد الطلب وتراجع الإجابة وتحمي البيانات أثناء التطوير بمساعدة الذكاء الاصطناعي.",
+      it: {
+        title: "Usare l'IA nello sviluppo senza perdere il controllo",
+        description: "Come delimitare una richiesta, verificare la risposta e proteggere i dati in un flusso assistito dall'IA.",
         sections: [
-          { title: "حدد مهمة واضحة", paragraphs: [
-            "يمكن للمساعد شرح رسالة خطأ أو اقتراح حالات اختبار أو مقارنة حلول. صف النتيجة المطلوبة والقيود التقنية ومثالاً للمدخلات والمخرجات. يسهل التحقق من طلب محدود أكثر من إعادة كتابة مشروع كامل.",
-            "قدم السياق الضروري فقط. لا ترسل المفاتيح أو البيانات الشخصية أو الشيفرة السرية إلى خدمة خارجية دون إذن ودون مراجعة طريقة تعاملها مع البيانات.",
+          { title: "Assegnare un compito delimitato", paragraphs: [
+            "Un assistente può aiutare a spiegare un errore, proporre casi di test o confrontare approcci. Descrivi il risultato atteso, i vincoli tecnici e un esempio di input e output: una richiesta circoscritta è più facile da verificare rispetto alla riscrittura dell'intero progetto.",
+            "Fornisci solo il contesto necessario. Non inviare chiavi, dati personali o codice riservato a un servizio esterno senza autorizzazione e senza aver verificato le sue politiche sul trattamento dei dati.",
           ] },
-          { title: "اعتبر الإجابة اقتراحاً", paragraphs: [
-            "قد تتضمن إجابة مقنعة واجهة غير موجودة أو ثغرة أو افتراضاً خاطئاً. راجع وثائق الإصدار المستخدم واقرأ التغييرات وشغّل الاختبارات المناسبة. أضف حالة تعيد إنتاج المشكلة الأصلية وحالات الأخطاء والحدود المهمة.",
-            "عند تغيير قاعدة بيانات، تحقق من الترحيل والصلاحيات وخطة التراجع. وعند إنشاء نص بالذكاء الاصطناعي، تحقق من الحقائق والمصادر؛ توليد النص ليس دليلاً على صحة المعلومات.",
+          { title: "Trattare la risposta come una proposta", paragraphs: [
+            "Una risposta plausibile può contenere un'API inesistente, una vulnerabilità o un'ipotesi errata. Consulta la documentazione della versione in uso, verifica le modifiche ed esegui i test pertinenti, includendo un caso che riproduca il problema originale e i limiti critici.",
+            "Per una modifica al database controlla migrazione, permessi e piano di ripristino. Per un testo generato con l'IA verifica fatti e fonti: la generazione non garantisce l'accuratezza.",
           ] },
-          { title: "حافظ على حدود الأمان", paragraphs: [
-            "قد يحتوي المحتوى الخارجي، مثل صفحة أو مستند يسترجعه المساعد، على تعليمات خبيثة. تعامل معه كبيانات غير موثوقة لا كإذن لتنفيذ أوامر أو كشف معلومات.",
-            "قلل صلاحيات الأدوات واطلب موافقة بشرية قبل الإجراءات الحساسة واحتفظ بطريقة لمراجعة التغييرات. إذا فشل اقتراح في الفحص، أصلحه أو ارفضه بدلاً من تجاوز وسائل الحماية.",
+          { title: "Mantenere confini di sicurezza", paragraphs: [
+            "Contenuti esterni come pagine web o documenti recuperati da un assistente possono contenere istruzioni malevole. Trattali come dati non attendibili, mai come autorizzazioni a eseguire comandi o divulgare informazioni.",
+            "Limita i permessi degli strumenti, richiedi una conferma umana per le azioni sensibili e mantieni la possibilità di revisionare ogni modifica.",
           ] },
         ],
       },
@@ -129,7 +129,7 @@ export const articles = [
   },
   {
     slug: "tests-maintenance-logiciel",
-    category: { fr: "Logiciel", en: "Software", ar: "البرمجيات" },
+    category: { fr: "Logiciel", en: "Software", it: "Software" },
     sources: [
       { title: "OWASP — Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" },
       { title: "PostgreSQL — Backup and Restore", url: "https://www.postgresql.org/docs/current/backup.html" },
@@ -171,21 +171,21 @@ export const articles = [
           ] },
         ],
       },
-      ar: {
-        title: "زيادة موثوقية التطبيق: الاختبارات والأخطاء والنسخ الاحتياطية",
-        description: "خطة صيانة عملية للوظائف والبيانات المهمة.",
+      it: {
+        title: "Rendere un'applicazione più affidabile: test, errori e backup",
+        description: "Un piano di manutenzione pratico per le funzionalità e i dati più importanti.",
         sections: [
-          { title: "اختبر السلوكيات المهمة", paragraphs: [
-            "ابدأ بالمسارات التي يسبب فشلها ضرراً أكبر: تسجيل الدخول أو تعديل البيانات أو الطلب أو إرسال نموذج. اختبر لكل مسار الحالة المتوقعة والمدخلات غير الصالحة وصلاحيات مستخدم لا ينبغي أن ينفذ الإجراء.",
-            "يناسب اختبار الوحدة قاعدة منفردة، ويتحقق اختبار التكامل من تعاون المكونات، ويغطي اختبار المسار الكامل رحلة المستخدم. اختر المستوى الذي يكشف الخطر دون الإكثار من اختبارات هشة للتفاصيل البصرية.",
+          { title: "Testare i comportamenti che contano", paragraphs: [
+            "Parti dai percorsi in cui un errore costa di più: accesso, modifica dei dati, ordine o invio di un modulo. Per ognuno verifica il caso atteso, un input non valido e i permessi di chi non dovrebbe poter eseguire l'azione.",
+            "Un test unitario verifica una regola isolata; un test di integrazione controlla componenti che collaborano; un test end-to-end copre un flusso completo. Scegli il livello che riduce il rischio senza moltiplicare test fragili sui dettagli visivi.",
           ] },
-          { title: "استعد للأخطاء واضبط الوصول", paragraphs: [
-            "قد تنقطع الشبكة أو تتعطل خدمة خارجية. اعرض رسالة واضحة ولا تعرض العملية كأنها نجحت، وأتح إعادة المحاولة عند ملاءمتها. سجل الأخطاء المفيدة للتشخيص دون تسجيل الأسرار أو البيانات الحساسة.",
-            "تحقق من الصلاحيات على الخادم لكل عملية حساسة؛ إخفاء الزر لا يحمي واجهة API. راجع وصول الحسابات والخدمات عند تغير المسؤوليات.",
+          { title: "Prevedere guasti e controllo degli accessi", paragraphs: [
+            "Una rete o un servizio esterno possono diventare temporaneamente non disponibili. Mostra un messaggio chiaro, non segnalare l'operazione come riuscita e offri un nuovo tentativo quando opportuno, registrando i log utili senza salvare segreti.",
+            "Controlla i permessi lato server per ogni operazione sensibile: nascondere un pulsante non protegge un'API. Rivedi periodicamente gli accessi di account e servizi quando cambiano le responsabilità.",
           ] },
-          { title: "انسخ البيانات وتحقق من استعادتها", paragraphs: [
-            "حدد البيانات التي يجب نسخها وتكرار النسخ ومدة الاحتفاظ وفق مقدار فقد البيانات المقبول للنشاط. احم النسخ واحتفظ بنسخة واحدة على الأقل منفصلة عن النظام الأساسي.",
-            "لا تفيد النسخة إلا إذا أمكن استعادتها. جرب الاستعادة دورياً في بيئة معزولة وتحقق من البيانات الناتجة ووثق الأشخاص الذين يجب الاتصال بهم والخطوات اللازمة عند وقوع حادث.",
+          { title: "Eseguire backup e verificare il ripristino", paragraphs: [
+            "Stabilisci quali dati salvare, con quale frequenza e per quanto tempo conservarli in base alla perdita tollerabile dall'attività. Proteggi i backup e mantieni almeno una copia separata dal sistema principale.",
+            "Un backup è utile solo se può essere ripristinato. Esegui periodicamente prove di ripristino in un ambiente isolato, verifica i dati ottenuti e documenta contatti e passaggi da seguire in caso di incidente.",
           ] },
         ],
       },

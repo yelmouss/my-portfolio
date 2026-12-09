@@ -107,55 +107,55 @@ export const editorialCopy = {
       ],
     },
   },
-  ar: {
+  it: {
     home: {
-      title: "برمجيات تدعم طريقة عمل نشاطك",
+      title: "Progettare software che supporta davvero la tua attività",
       sections: [
         {
-          title: "ابدأ بالعمل الفعلي لا بقائمة الوظائف",
+          title: "Partire dal lavoro reale, non da un elenco di funzionalità",
           paragraphs: [
-            "يبدأ مشروع البرمجيات من موقف ملموس: معلومة يصعب العثور عليها، أو مهمة تتكرر يدويًا، أو رحلة عميل تتوقف، أو أداة لم تعد تواكب تطور النشاط. قبل الحديث عن الشاشات أو التقنيات، من المفيد وصف ما يحدث اليوم، والأشخاص المعنيين، والنتيجة التي نريد تحسينها. تساعد هذه الخطوة على تجنب بناء حل معقد لمشكلة غير واضحة، كما تميز الاحتياجات الأساسية عن الأفكار المفيدة التي يمكن تأجيلها إلى إصدار لاحق.",
-            "يراعي التصميم الرحلة كاملة، بما في ذلك الحالات الأقل شيوعًا: نقص البيانات، أو خطأ في الإدخال، أو انقطاع الشبكة، أو الحاجة إلى المساعدة، أو تغير صلاحية المستخدم. تساعد الواجهة الواضحة والرسائل المناسبة الأشخاص على فهم ما يحدث والخطوة التالية. الوضوح ليس مسألة شكل فقط؛ فهو يقلل التردد وطلبات الدعم. لذلك ينبغي أن تنطلق القرارات من المستخدمين وسياقهم، لا من إضافة خيارات لمجرد أنها رائجة.",
+            "Un progetto software nasce da una situazione concreta: informazioni difficili da trovare, un'attività ripetuta manualmente, un percorso cliente che si interrompe o uno strumento esistente che non segue più l'evoluzione dell'azienda. Prima di parlare di schermate o tecnologie, conviene descrivere cosa accade oggi, chi è coinvolto e quale risultato si vuole migliorare. Questo primo passo evita di costruire una soluzione complessa per un problema poco chiaro e aiuta a distinguere i bisogni essenziali dalle idee utili che possono attendere una versione successiva.",
+            "La progettazione considera l'intero percorso, compresi i casi meno frequenti: dati mancanti, errori di inserimento, assenza di rete, richieste di supporto o cambi di ruolo. Testi chiari, navigazione intuitiva e riscontri puntuali del sistema aiutano le persone a capire cosa sta succedendo e come proseguire. Un'interfaccia chiara non riguarda solo l'estetica: riduce le esitazioni e le richieste di assistenza. Le decisioni vengono prese in funzione degli utenti e del contesto, anziché aggiungere opzioni solo per seguire una moda.",
           ],
         },
         {
-          title: "اختر أساسًا مناسبًا واترك مجالًا للتطور",
+          title: "Scegliere una base adatta e farla evolvere",
           paragraphs: [
-            "يعتمد الاختيار التقني على المنتج والبيانات وقيود الفريق. فالموقع التحريري والأداة الداخلية والبوابة التي تستخدمها مؤسسات متعددة لا تحتاج إلى الشيء نفسه. ينبغي مراعاة سهولة الوصول والأجهزة وحماية الحسابات وتواتر التحديث وطريقة إدارة المحتوى. يمكن أن تلائم تقنيات مثل React وNext.js وNode.js وMongoDB سياقات معينة، لكنها ليست هدفًا بحد ذاتها. الأولوية لبنية مفهومة وموثقة تتناسب مع نطاق المشروع.",
-            "يمكن أن يركز الإصدار الأول المفيد على عدد محدود من مسارات الاستخدام المكتملة بدلًا من الوعد بكل الوظائف الممكنة. بعد ذلك يمكن ملاحظة الاستخدام وتصحيح الصعوبات وترتيب التحسينات حسب آراء المستخدمين. توضح هذه المنهجية ما يدخل في النطاق وما يبقى لاحقًا وما يعتمد على محتوى أو خدمات خارجية وكيف ستُختبر التغييرات. والأداء جزء من العمل: نتجنب البرامج النصية والتأثيرات غير الضرورية ونحافظ على سهولة الاستخدام عبر أجهزة واتصالات مختلفة.",
+            "La scelta tecnica dipende dal prodotto, dai dati e dai vincoli del team. Un sito editoriale, uno strumento interno e un portale destinato a più organizzazioni hanno esigenze diverse. Occorre considerare l'accessibilità, i dispositivi utilizzati, la protezione degli account, la frequenza degli aggiornamenti e la gestione dei contenuti. Tecnologie come React, Next.js, Node.js o MongoDB rispondono bene a determinati contesti, ma non sono un fine in sé: la priorità resta un'architettura comprensibile, documentata e proporzionata all'obiettivo.",
+            "Una prima versione utile può concentrarsi su pochi percorsi completi invece di promettere ogni funzionalità possibile. Si può poi osservare l'utilizzo reale, correggere le difficoltà e dare priorità ai miglioramenti in base ai feedback. Questo approccio rende visibili le scelte: ciò che viene consegnato, ciò che resta da fare, gli elementi legati a servizi esterni e il modo in cui verranno testati i cambiamenti. Anche le prestazioni fanno parte di questo lavoro, evitando script e animazioni superflue.",
           ],
         },
         {
-          title: "استعد للنشر وما بعده",
+          title: "Preparare il lancio e ciò che viene dopo",
           paragraphs: [
-            "قبل النشر، ينبغي فحص النماذج والروابط ورسائل الخطأ والمسارات الأساسية باستخدام لوحة المفاتيح وعلى الهاتف. تساعد الصور والعناوين والأوصاف واختيار اللغة الأشخاص ومحركات البحث على فهم الصفحة. يعتمد الظهور المستدام في نتائج البحث على معلومات دقيقة وبنية متناسقة وإجابات مفيدة عن أسئلة الزوار؛ أما إضافة كلمات بلا قيمة فلا تحسن التجربة. تعرض صفحات الموقع الخدمات وطريقة التعاون والمعلومات التي تساعد على تحديد مدى ملاءمة الحل المخصص.",
-            "النشر ليس نهاية العمل. تتغير الاعتماديات وتتطور الاحتياجات ويجب حماية البيانات. لذلك من المهم تحديد من يعدل المحتوى وكيف تدار الصلاحيات وأين توجد معلومات النشر وكيف تستعاد البيانات عند حدوث مشكلة. يحدد نطاق كل مشروع وفق أهدافه وقيوده، وتناقش المدة وطريقة العمل قبل الالتزام. للبدء، اشرح السياق والمستخدمين والمشكلة الأهم عبر صفحة التواصل؛ تساعد هذه المعلومات على تحديد الخطوات التالية دون افتراض الحل مسبقًا.",
+            "Prima della messa online, moduli, link, stati di errore e percorsi principali vanno verificati da tastiera e su dispositivi mobili. Immagini, titoli, descrizioni e impostazioni linguistiche aiutano sia le persone sia i motori di ricerca a comprendere le pagine. Una visibilità duratura si basa su informazioni accurate, struttura coerente e risposte utili alle domande dei visitatori; aggiungere parole prive di valore non migliora l'esperienza. Il sito presenta i servizi, le fasi di collaborazione e gli elementi utili per valutare una soluzione su misura.",
+            "Il lancio non chiude il lavoro. Le dipendenze si aggiornano, le esigenze cambiano e i dati devono restare protetti. È quindi importante prevedere chi può aggiornare i contenuti, come gestire gli accessi, dove si trovano le istruzioni di rilascio e come ripristinare i dati in caso di imprevisti. Ogni progetto viene definito in base ai suoi obiettivi e vincoli: ambito, tempi e modalità vengono concordati prima di iniziare. Per partire, descrivi contesto, utenti e problema prioritario nella pagina contatti.",
           ],
         },
       ],
     },
     about: {
-      title: "تطوير برمجيات يتمحور حول الناس",
+      title: "Un approccio allo sviluppo centrato sulle persone",
       sections: [
         {
-          title: "افهم الحاجة قبل البناء",
+          title: "Comprendere prima di costruire",
           paragraphs: [
-            "يتمثل عملي في تحويل الاحتياجات إلى برمجيات قابلة للاستخدام، لا في تحويل قائمة وظائف إلى شاشات فحسب. لفهم المشروع، أبحث عن الأشخاص الذين سيستخدمون المنتج والمهام التي ينبغي تسهيلها والأدوات الموجودة والقيود التي لا يمكن تجاهلها. تساعد هذه النقاشات على توضيح المشكلة وكشف الاعتماديات وتحديد الأسئلة التي يجب حسمها قبل التطوير. وإذا بقيت بعض المعلومات غير مؤكدة، فمن الأفضل توضيح ذلك بدل إخفائه وراء تقدير مفرط في التفاؤل.",
-            "تساعد مرحلة الفهم على تحديد نطاق مشترك: مسارات الاستخدام ذات الأولوية، والمعلومات المطلوبة، وأدوار المستخدمين، والتكاملات، والمعايير التي توضح نجاح النتيجة. ليس الهدف توقع كل التفاصيل من البداية، بل توفير أساس لاتخاذ القرارات وتعديل الأولويات عند ظهور معلومات جديدة. ويظل التعاون مهمًا طوال التنفيذ، لأن تجربة نسخة عملية تكشف أحيانًا احتياجات لم تكن واضحة في الوصف الأولي.",
+            "Il mio lavoro consiste nel trasformare esigenze concrete in software utilizzabili, non nel tradurre semplicemente una lista di richieste in schermate. Per comprendere un progetto, approfondisco chi utilizzerà il prodotto, quali attività devono diventare più semplici, quali strumenti sono già presenti e quali vincoli non possono essere ignorati. Questi confronti chiariscono il problema, fanno emergere le dipendenze e individuano le decisioni da prendere prima dello sviluppo. Quando un aspetto è incerto, è meglio evidenziarlo subito anziché nasconderlo dietro una stima troppo ottimistica.",
+            "Questa fase aiuta a definire un ambito chiaro: percorsi prioritari, informazioni necessarie, ruoli utente, integrazioni e criteri per verificare il risultato. Non serve prevedere ogni dettaglio all'inizio, ma creare una base solida per decidere e adattare le priorità man mano che emergono nuove informazioni. La collaborazione resta centrale durante tutta la realizzazione, perché i feedback su una versione concreta rivelano spesso bisogni che le descrizioni iniziali non mostravano.",
           ],
         },
         {
-          title: "اربط التصميم بالجودة والصيانة",
+          title: "Collegare design, qualità e manutenzione",
           paragraphs: [
-            "ترتبط تجربة المستخدم بالاختيارات التقنية. ينبغي أن تكون الوظيفة مفهومة وأن تحترم الصلاحيات وتعالج الأخطاء وتحمي البيانات التي تستخدمها. أهتم ببنية الصفحات وسهولة القراءة والاستخدام بلوحة المفاتيح وسلوك الواجهة على الهاتف والأداء. تفيد الحركات والمكونات المعقدة عندما توضح المنتج، لكن يجب ألا تحجب المحتوى أو تبطئ المهام الأساسية. ويُختار إطار العمل وفق السياق وإمكانية صيانة النتيجة، لا لمجرد اتباع اتجاه شائع.",
-            "تتحسن الموثوقية باختبار المسارات المهمة ومراجعة الحالات غير المتوقعة والحفاظ على تغييرات واضحة يسهل صيانتها. وتشكل التحديثات والنسخ الاحتياطية وإدارة الوصول جزءًا من حياة المنتج بعد إطلاقه. يستفيد المشروع من توثيق القرارات والاعتماديات ومسؤوليات التشغيل، مما يساعد الفريق على فهم ما بُني وتطويره دون البدء من الصفر كلما ظهرت حاجة جديدة.",
+            "Esperienza utente e scelte tecniche sono strettamente legate. Una funzione deve essere chiara, ma deve anche rispettare i permessi, gestire gli errori e proteggere i dati trattati. Curo la struttura delle pagine, la leggibilità, la navigazione da tastiera, l'usabilità su mobile e le prestazioni. Animazioni e componenti avanzati sono utili quando chiariscono lo stato del prodotto, non quando ostacolano i contenuti o rallentano le azioni essenziali. Le tecnologie vengono scelte in base al contesto e alla manutenibilità nel tempo.",
+            "L'affidabilità si costruisce testando i percorsi principali, verificando gli stati imprevisti e mantenendo il codice chiaro per chi dovrà aggiornarlo. Aggiornamenti, backup e gestione degli accessi fanno parte della vita del software dopo il rilascio. Documentare decisioni, dipendenze e responsabilità operative aiuta il team a comprendere ciò che è stato realizzato e a farlo crescere senza dover ripartire da zero a ogni nuova esigenza.",
           ],
         },
         {
-          title: "اعمل ضمن إطار واضح",
+          title: "Lavorare con un metodo chiaro",
           paragraphs: [
-            "أعمل من الرباط مع مشاريع داخل المغرب وعن بُعد، ويمكن أن تكون النقاشات بالفرنسية أو الإنجليزية أو العربية حسب المشاركين. تختلف طريقة العمل بحسب المشروع؛ فالأهداف والمحتوى المتاح وقيود التكامل والأشخاص الذين يعتمدون القرارات تؤثر في المدة والتسليمات. ومن المفيد تحديد من يوفر النصوص والصور، ومن يملك صلاحية الوصول إلى الخدمات القائمة، ومن سيدير البرنامج بعد إطلاقه.",
-            "أحرص على التواصل المباشر بشأن الخيارات والمخاطر والحدود. إذا أمكن حل الطلب بطريقة أبسط من التطوير المخصص، فمن المناسب دراسة ذلك. وإذا تطلب التكامل أو قواعد العمل تنفيذًا خاصًا، فينبغي فهمه قبل اختيار البنية التقنية. تساعد الشفافية على وضع نطاق واقعي وتوجيه الجهد إلى الأولويات. لمناقشة فكرة، شارك السياق والأشخاص المعنيين وما تريد تحسينه، ثم يمكننا تحديد مدى توافق المشروع مع خبرتي.",
+            "Lavoro da Rabat con progetti in Marocco e a distanza. Gli scambi possono svolgersi in francese, inglese o arabo a seconda delle persone coinvolte. Le modalità operative dipendono dal progetto: obiettivi, contenuti disponibili, vincoli di integrazione e referenti decisionali influenzano tempi e deliverable. È utile chiarire fin dall'inizio chi fornisce testi e immagini, chi gestisce gli accessi ai servizi esistenti e chi amministrerà il software dopo il lancio.",
+            "Preferisco una comunicazione diretta su possibilità, rischi e limiti. Se un'esigenza può essere risolta in modo più semplice rispetto a uno sviluppo su misura, vale la pena valutarlo. Se un'integrazione o una regola aziendale richiede un trattamento specifico, va compresa prima di definire l'architettura. Questa trasparenza permette di fissare un ambito realistico e concentrare le risorse sulle priorità. Per parlarne, condividi contesto, persone coinvolte e obiettivi.",
           ],
         },
       ],

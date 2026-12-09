@@ -257,130 +257,130 @@ export const legalContent = {
       ]
     }
   },
-  "ar": {
+  "it": {
     "footer": {
-      "legal": "الإشعار القانوني",
-      "privacy": "سياسة الخصوصية",
-      "siteMap": "خريطة الموقع",
-      "rights": "جميع الحقوق محفوظة.",
-      "cookies": "إدارة ملفات تعريف الارتباط",
-      "nav": "روابط قانونية"
+      "legal": "Note legali",
+      "privacy": "Informativa sulla privacy",
+      "siteMap": "Mappa del sito",
+      "rights": "Tutti i diritti riservati.",
+      "cookies": "Gestisci i cookie",
+      "nav": "Link legali"
     },
-    "updated": "آخر تحديث: 2 نونبر 2026",
+    "updated": "Ultimo aggiornamento: 2 novembre 2026",
     "legal": {
-      "title": "الإشعار القانوني",
-      "description": "الإشعار القانوني لموقع Yelmouss: الناشر والاستضافة والملكية الفكرية والمسؤولية.",
+      "title": "Note legali",
+      "description": "Note legali del sito Yelmouss: editore, hosting, proprietà intellettuale e responsabilità.",
       "sections": [
         {
-          "h": "ناشر الموقع",
+          "h": "Editore del sito",
           "p": [
-            "يُدير هذا الموقع Yassine EL MOUSS، مقاول ذاتي (auto-entrepreneur) يمارس نشاطه بالرباط ومراكش، المغرب.",
-            "مدير النشر: Yassine EL MOUSS.",
-            "للتواصل: yelmouss.devt@gmail.com. الهاتف: +212 6 12 86 56 81."
+            "Il presente sito è pubblicato da Yassine EL MOUSS, imprenditore individuale (auto-entrepreneur) operante a Rabat e Marrakech, Marocco.",
+            "Direttore della pubblicazione: Yassine EL MOUSS.",
+            "Contatto: yelmouss.devt@gmail.com. Telefono: +212 6 12 86 56 81."
           ]
         },
         {
-          "h": "التعريف بالنشاط",
+          "h": "Identificazione dell'attività",
           "list": [
             "ICE: 003237077000092",
-            "المعرّف الجبائي (IF): 53585229",
-            "الضريبة المهنية (TP): 25713825"
+            "Codice fiscale (IF): 53585229",
+            "Tassa professionale (TP): 25713825"
           ]
         },
         {
-          "h": "الاستضافة",
+          "h": "Hosting",
           "p": [
-            "يُستضاف الموقع لدى Vercel Inc.، 440 N Barranca Ave #4133, Covina, CA 91723، الولايات المتحدة (https://vercel.com)."
+            "Il sito è ospitato da Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Stati Uniti (https://vercel.com)."
           ]
         },
         {
-          "h": "الملكية الفكرية",
+          "h": "Proprietà intellettuale",
           "p": [
-            "جميع محتويات الموقع (النصوص والصور والشعارات والتميمة والشفرة والتصميم) ملك للناشر ما لم يُذكر خلاف ذلك. يُمنع أي نسخ أو عرض أو تعديل، كليًا أو جزئيًا، دون إذن كتابي مسبق.",
-            "العلامات التجارية والشعارات الخاصة بأطراف ثالثة (العملاء، التقنيات) ملك لأصحابها."
+            "Tutti i contenuti del sito (testi, immagini, loghi, mascotte, codice, layout) sono di proprietà dell'editore, salvo diversa indicazione. Qualsiasi riproduzione, rappresentazione o adattamento, totale o parziale, senza previa autorizzazione scritta è vietata.",
+            "I marchi e i loghi di terze parti mostrati (clienti, tecnologie) appartengono ai rispettivi proprietari."
           ]
         },
         {
-          "h": "المسؤولية",
+          "h": "Responsabilità",
           "p": [
-            "يحرص الناشر على تقديم معلومات دقيقة ومحدّثة دون ضمان شمولها. ولا يتحمل مسؤولية الأضرار الناتجة عن استعمال الموقع أو عن عدم توفره مؤقتًا.",
-            "قد يتضمن الموقع روابط لمواقع أطراف ثالثة لا يتحكم الناشر في محتواها ولا يتحمل مسؤوليته."
+            "L'editore si impegna a fornire informazioni accurate e aggiornate ma non ne garantisce la completezza. Non può essere ritenuto responsabile per danni derivanti dall'uso del sito o dalla sua temporanea indisponibilità.",
+            "Il sito può contenere link a siti di terze parti sui quali l'editore non ha alcun controllo e per i cui contenuti non è responsabile."
           ]
         },
         {
-          "h": "الإعلانات",
+          "h": "Pubblicità",
           "p": [
-            "قد يعرض الموقع إعلانات عبر Google AdSense، وذلك بموافقتك فقط. راجع سياسة الخصوصية للمزيد من التفاصيل."
+            "Il sito può mostrare annunci pubblicitari gestiti da Google AdSense, esclusivamente con il tuo consenso. Consulta l'informativa sulla privacy per ulteriori dettagli."
           ]
         },
         {
-          "h": "القانون المطبق",
+          "h": "Legge applicabile",
           "p": [
-            "يخضع هذا الموقع وإشعاره القانوني للقانون المغربي، وتختص المحاكم المغربية المختصة بالنظر في أي نزاع."
+            "Questo sito e le relative note legali sono regolati dalla legge marocchina. Qualsiasi controversia rientra nella competenza dei tribunali competenti del Regno del Marocco."
           ]
         }
       ]
     },
     "privacy": {
-      "title": "سياسة الخصوصية",
-      "description": "كيف يجمع Yelmouss بياناتك الشخصية ويستخدمها، بما في ذلك ملفات Google Analytics وGoogle AdSense.",
+      "title": "Informativa sulla privacy",
+      "description": "Come Yelmouss raccoglie e utilizza i tuoi dati personali, inclusi i cookie di Google Analytics e Google AdSense.",
       "sections": [
         {
-          "h": "المسؤول عن المعالجة",
+          "h": "Titolare del trattamento",
           "p": [
-            "Yassine EL MOUSS، الرباط ومراكش، المغرب، yelmouss.devt@gmail.com."
+            "Yassine EL MOUSS, Rabat e Marrakech, Marocco, yelmouss.devt@gmail.com."
           ]
         },
         {
-          "h": "البيانات التي نجمعها",
+          "h": "Dati raccolti",
           "list": [
-            "نموذج الاتصال: الاسم والبريد الإلكتروني ومحتوى الرسالة التي ترسلها طوعًا. تُستخدم فقط للرد عليك.",
-            "قياس الجمهور (Google Analytics / Google Tag Manager): الصفحات المزارة والجهاز والمتصفح والبلد التقريبي ومعرّفات ملفات الارتباط. بموافقتك فقط.",
-            "الإعلانات (Google AdSense): معرّفات ملفات الارتباط وبيانات التصفح المستخدمة لعرض الإعلانات وقياسها. بموافقتك فقط.",
-            "الملفات الضرورية: اللغة والمظهر وحفظ اختياراتك بخصوص ملفات الارتباط."
+            "Modulo di contatto: nome, indirizzo e-mail e messaggio inviato volontariamente. Utilizzati esclusivamente per risponderti.",
+            "Misurazione dell'audience (Google Analytics / Google Tag Manager): pagine visitate, dispositivo, browser, Paese approssimativo, identificatori di cookie. Solo con il tuo consenso.",
+            "Pubblicità (Google AdSense): identificatori di cookie e dati di navigazione usati per mostrare e misurare gli annunci. Solo con il tuo consenso.",
+            "Cookie necessari: lingua, tema e memorizzazione delle tue preferenze sui cookie."
           ]
         },
         {
-          "h": "الأساس القانوني والغايات",
+          "h": "Base giuridica e finalità",
           "p": [
-            "تستند المعالجة إلى موافقتك (ملفات القياس والإعلانات) وإلى مصلحتنا المشروعة في الرد على طلباتك (نموذج الاتصال). لا يبيع الناشر بياناتك أبدًا."
+            "Il trattamento si basa sul tuo consenso (cookie analitici e pubblicitari) e sul legittimo interesse di rispondere alle tue richieste (modulo di contatto). I dati trattati non vengono mai venduti dall'editore."
           ]
         },
         {
-          "h": "ملفات تعريف الارتباط وإدارة الموافقة",
+          "h": "Cookie e gestione del consenso",
           "p": [
-            "عند أول زيارة، تتيح لك لافتة قبول أو رفض ملفات القياس والإعلانات. يمكنك تغيير اختيارك في أي وقت عبر رابط «إدارة ملفات تعريف الارتباط» أسفل الصفحة. لا تُوضع الملفات غير الضرورية إلا بعد موافقتك وتُحذف عند رفضها."
+            "Alla tua prima visita, un banner ti consente di accettare o rifiutare i cookie analitici e pubblicitari. Puoi modificare la tua scelta in qualsiasi momento tramite il link «Gestisci i cookie» a piè di pagina. I cookie non necessari vengono installati solo dopo il tuo consenso e vengono eliminati se li rifiuti."
           ]
         },
         {
-          "h": "Google AdSense والشركاء",
+          "h": "Google AdSense e partner",
           "p": [
-            "تستخدم Google، بصفتها طرفًا ثالثًا، ملفات تعريف الارتباط لعرض الإعلانات، وقد تستخدمها لعرض إعلانات مخصصة بناءً على زياراتك لهذا الموقع ومواقع أخرى.",
-            "يمكنك إيقاف تخصيص الإعلانات من إعدادات Google: https://adssettings.google.com. مزيد من المعلومات: https://policies.google.com/technologies/partner-sites."
+            "Google, in qualità di fornitore terzo, utilizza i cookie per pubblicare annunci e può utilizzarli per mostrare annunci personalizzati in base alle tue visite su questo e altri siti.",
+            "Puoi disattivare la personalizzazione degli annunci nelle impostazioni di Google: https://adssettings.google.com. Maggiori informazioni: https://policies.google.com/technologies/partner-sites."
           ]
         },
         {
-          "h": "المستلمون والتحويلات",
+          "h": "Destinatari e trasferimenti",
           "p": [
-            "قد تُعالَج بياناتك من طرف Google (القياس والإعلانات) وVercel (الاستضافة) ومزوّد إرسال البريد الإلكتروني الخاص بنموذج الاتصال. بعض هؤلاء المزودين يوجدون خارج المغرب، خاصة في الولايات المتحدة."
+            "I tuoi dati possono essere trattati da Google (analisi, pubblicità), Vercel (hosting) e dal nostro fornitore di invio e-mail per il modulo di contatto. Alcuni di questi fornitori si trovano al di fuori del Marocco, in particolare negli Stati Uniti."
           ]
         },
         {
-          "h": "مدة الاحتفاظ",
+          "h": "Periodo di conservazione",
           "p": [
-            "تُحفظ رسائل نموذج الاتصال المدة اللازمة لمعالجة طلبك، وبحد أقصى 3 سنوات. وتكون لملفات الارتباط مدة صلاحية محدودة يحددها مصدروها (13 شهرًا كحد أقصى عادةً)."
+            "I messaggi del modulo di contatto vengono conservati per il tempo necessario a gestire la tua richiesta e poi per un massimo di 3 anni. I cookie hanno una durata limitata definita dai rispettivi emittenti (generalmente 13 mesi al massimo)."
           ]
         },
         {
-          "h": "حقوقك",
+          "h": "I tuoi diritti",
           "p": [
-            "وفقًا للقانون المغربي رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، يحق لك الولوج والتصحيح والاعتراض. لممارستها، راسلنا على yelmouss.devt@gmail.com. ويمكنك أيضًا اللجوء إلى اللجنة الوطنية CNDP (https://www.cndp.ma)."
+            "Ai sensi della legge marocchina n. 09-08 sulla tutela delle persone fisiche rispetto al trattamento dei dati personali, hai diritto di accesso, rettifica e opposizione. Per esercitarli, scrivi a yelmouss.devt@gmail.com. Puoi anche rivolgerti alla CNDP (https://www.cndp.ma)."
           ]
         },
         {
-          "h": "التعديلات",
+          "h": "Modifiche",
           "p": [
-            "قد تُحدَّث هذه السياسة، ويظهر تاريخ آخر تحديث أعلى الصفحة."
+            "Questa informativa può essere aggiornata; la data dell'ultimo aggiornamento è indicata in alto nella pagina."
           ]
         }
       ]

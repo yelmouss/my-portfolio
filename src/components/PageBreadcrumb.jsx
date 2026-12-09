@@ -5,8 +5,7 @@ import Typography from "@mui/material/Typography";
 
 import { Link } from "@/i18n/navigation";
 
-export default function PageBreadcrumb({ items, ariaLabel, locale = "fr", sx }) {
-  const isRtl = locale === "ar";
+export default function PageBreadcrumb({ items, ariaLabel, sx }) {
 
   return (
     <Box
@@ -52,7 +51,6 @@ export default function PageBreadcrumb({ items, ariaLabel, locale = "fr", sx }) 
                   sx={{
                     fontSize: 16,
                     color: "text.disabled",
-                    transform: isRtl ? "scaleX(-1)" : "none",
                   }}
                 />
               )}

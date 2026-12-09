@@ -1,6 +1,6 @@
 import { siteName, siteUrl } from "@/lib/seo";
 
-const inLanguage = { fr: "fr-MA", en: "en", ar: "ar-MA" };
+const inLanguage = { fr: "fr-MA", en: "en", it: "it-IT" };
 
 export function buildHomeJsonLd({ locale, messages, description }) {
   const { profile, home } = messages;
@@ -37,7 +37,7 @@ export function buildHomeJsonLd({ locale, messages, description }) {
     telephone: profile.phone,
     address: { "@type": "PostalAddress", addressLocality: "Rabat", addressCountry: "MA" },
     areaServed: [{ "@type": "Country", name: "Morocco" }, "Worldwide"],
-    availableLanguage: ["fr", "en", "ar"],
+    availableLanguage: ["fr", "en", "it"],
     sameAs,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -59,7 +59,7 @@ export function buildHomeJsonLd({ locale, messages, description }) {
     "@id": websiteId,
     url: siteUrl,
     name: siteName,
-    inLanguage: ["fr-MA", "en", "ar-MA"],
+    inLanguage: ["fr-MA", "en", "it-IT"],
     publisher: { "@id": businessId },
   };
 

@@ -39,7 +39,7 @@ const ResourceSchema = new mongoose.Schema(
 const GeneratedLandingPageSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
-    locale: { type: String, enum: ["fr"], default: "fr", required: true },
+    locale: { type: String, enum: ["fr", "en", "it"], default: "fr", required: true },
     keyword: { type: String, required: true, trim: true, maxlength: 120 },
     location: { type: String, required: true, trim: true, maxlength: 100 },
     title: { type: String, required: true, trim: true, maxlength: 180 },
@@ -60,8 +60,8 @@ const GeneratedLandingPageSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-GeneratedLandingPageSchema.index({ slug: 1 }, { unique: true });
-GeneratedLandingPageSchema.index({ status: 1, publishedAt: -1 });
+GeneratedLandingPageSchema.index({ slug: 1, locale: 1 }, { unique: true });
+GeneratedLandingPageSchema.index({ locale: 1, status: 1, publishedAt: -1 });
 
 export default mongoose.models.GeneratedLandingPage ||
   mongoose.model("GeneratedLandingPage", GeneratedLandingPageSchema);

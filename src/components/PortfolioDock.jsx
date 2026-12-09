@@ -1,6 +1,6 @@
 "use client";
 
-import { FR, GB, SA } from "country-flag-icons/react/3x2";
+import { FR, GB, IT } from "country-flag-icons/react/3x2";
 import {
   BookOpen,
   House,
@@ -19,14 +19,14 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { trackContactClick } from "@/lib/analytics";
 
-const flags = { fr: FR, en: GB, ar: SA };
+const flags = { fr: FR, en: GB, it: IT };
 
 export default function PortfolioDock({ locale, messages }) {
   const { mode, setMode } = useColorMode();
   const pathname = usePathname();
   const ThemeIcon = mode === "dark" ? Sun : Moon;
   const currentPath = pathname?.replace(/\/$/, "") || `/${locale}`;
-  const blogPath = currentPath.replace(/^\/(fr|en|ar)(?=\/|$)/, "");
+  const blogPath = currentPath.replace(/^\/(fr|en|it)(?=\/|$)/, "");
   const languagePath = blogPath === "/blog" || blogPath.startsWith("/blog/") ? blogPath : "";
   const phone = messages.profile.phone;
   const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
@@ -61,7 +61,7 @@ export default function PortfolioDock({ locale, messages }) {
       active: isCurrent(`/${locale}/about`),
     },
     {
-      title: { fr: "Blog", en: "Blog", ar: "المدونة" }[locale],
+      title: { fr: "Blog", en: "Blog", it: "Blog" }[locale],
       icon: <BookOpen aria-hidden="true" size={20} />,
       href: `/${locale}/blog`,
       active: isCurrent(`/${locale}/blog`),

@@ -46,18 +46,18 @@ const copy = {
     moroccoJump: "Morocco news",
     yelmoussJump: "Yelmouss articles",
   },
-  ar: {
-    title: "المدونة: البرمجيات والتطوير والتقنية",
-    description: "موارد عملية لتصميم البرمجيات وصيانتها وتطويرها، مع متابعة مستمرة لأخبار التكنولوجيا والمغرب.",
-    eyebrow: "موارد",
-    ownNews: "أخبار Yelmouss",
-    readArticle: "اقرأ المقال",
-    breadcrumbLabel: "مسار التنقل",
-    homeLabel: "الرئيسية",
-    blogLabel: "المدونة",
-    techJump: "أخبار التكنولوجيا",
-    moroccoJump: "أخبار المغرب",
-    yelmoussJump: "مقالات Yelmouss",
+  it: {
+    title: "Blog: software, sviluppo e tecnologia",
+    description: "Risorse pratiche per progettare, mantenere e far evolvere il software, insieme a notizie tech e dal Marocco sempre aggiornate.",
+    eyebrow: "Risorse",
+    ownNews: "Notizie Yelmouss",
+    readArticle: "Leggi l'articolo",
+    breadcrumbLabel: "Percorso di navigazione",
+    homeLabel: "Home",
+    blogLabel: "Blog",
+    techJump: "Notizie tech",
+    moroccoJump: "Notizie dal Marocco",
+    yelmoussJump: "Articoli Yelmouss",
   },
 };
 
@@ -80,9 +80,9 @@ export default async function BlogPage({ params }) {
   const publishedArticles = await getPublishedArticles(locale);
   const staticArticles = articles.map((article) => ({
     slug: article.slug,
-    category: article.category[locale],
-    title: article.content[locale].title,
-    description: article.content[locale].description,
+    category: article.category[locale] || article.category.fr,
+    title: (article.content[locale] || article.content.fr).title,
+    description: (article.content[locale] || article.content.fr).description,
     coverImage: "",
   }));
   const staticSlugs = new Set(staticArticles.map((article) => article.slug));
@@ -140,10 +140,10 @@ export default async function BlogPage({ params }) {
           <Typography variant="h6" color="text.secondary" sx={{ lineHeight: 1.7, mb: 3 }}>
             {text.description}
           </Typography>
-          <Stack direction="row" flexWrap="wrap" gap={1}>
-            <Chip component="a" href="#technology-news" clickable label={text.techJump} variant="outlined" />
-            <Chip component="a" href="#morocco-news" clickable label={text.moroccoJump} variant="outlined" />
-            <Chip component="a" href="#yelmouss-news-heading" clickable label={text.yelmoussJump} variant="outlined" />
+          <Stack direction={{ xs: "column", sm: "row" }} flexWrap="wrap" gap={1}>
+            <Chip component="a" href="#technology-news" clickable label={text.techJump} variant="outlined" sx={{ width: { xs: "100%", sm: "auto" }, justifyContent: "center", height: 40 }} />
+            <Chip component="a" href="#morocco-news" clickable label={text.moroccoJump} variant="outlined" sx={{ width: { xs: "100%", sm: "auto" }, justifyContent: "center", height: 40 }} />
+            <Chip component="a" href="#yelmouss-news-heading" clickable label={text.yelmoussJump} variant="outlined" sx={{ width: { xs: "100%", sm: "auto" }, justifyContent: "center", height: 40 }} />
           </Stack>
         </Box>
 

@@ -1,7 +1,11 @@
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getAdminSession } from "@/lib/require-admin";
-import { revalidateLandingPageRoutes, validateLandingPageInput } from "@/lib/generated-landing-pages";
+import {
+  ensureLandingPageIndexes,
+  revalidateLandingPageRoutes,
+  validateLandingPageInput,
+} from "@/lib/generated-landing-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +25,7 @@ export async function GET() {
     .sort({ updatedAt: -1 })
     .lean();
   return json({
-    pages: pages.map((page) => ({ ...page, _id: String(page._id) })),
+    pages: pages.map((page) => ({ ...page, locale: page.locale || "fr", _id: String(page._id) })),
   });
 }
 
@@ -39,15 +43,16 @@ export async function POST(request) {
   if (input.error) return json({ error: input.error }, 400);
 
   await connectToDatabase();
+  await ensureLandingPageIndexes();
   try {
     const page = await GeneratedLandingPage.create({
       ...input.page,
       publishedAt: input.page.status === "published" ? new Date() : null,
     });
-    revalidateLandingPageRoutes(page.slug);
+    revalidateLandingPageRoutes(page.slug, [page.locale]);
     return json({ page: { ...page.toObject(), _id: String(page._id) } }, 201);
   } catch (error) {
-    if (error.code === 11000) return json({ error: "Une page utilise déjà ce slug." }, 409);
+    if (error.code === 11000) return json({ error: "Une page utilise déjà ce slug pour cette langue." }, 409);
     console.error("Unable to create landing page.", error);
     return json({ error: "Impossible d’enregistrer la page." }, 500);
   }

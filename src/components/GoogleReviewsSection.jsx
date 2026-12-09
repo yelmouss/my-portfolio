@@ -26,13 +26,13 @@ const copy = {
     link: "See all Google reviews",
     rating: (value, count) => `${value} / 5 · ${count} Google reviews`,
   },
-  ar: {
-    eyebrow: "آراء العملاء",
-    title: "آراء Google",
-    loading: "جارٍ تحميل آراء Google…",
-    error: "الآراء غير متاحة حالياً.",
-    link: "عرض جميع التقييمات على Google",
-    rating: (value, count) => `${value} / 5 · ${count} تقييم على Google`,
+  it: {
+    eyebrow: "Feedback dei clienti",
+    title: "Recensioni Google",
+    loading: "Caricamento delle recensioni Google…",
+    error: "Le recensioni non sono disponibili al momento.",
+    link: "Vedi tutte le recensioni su Google",
+    rating: (value, count) => `${value} / 5 · ${count} recensioni Google`,
   },
 };
 

@@ -100,19 +100,36 @@ export default async function sitemap() {
       },
     },
   }));
-  const landingPageEntries = publishedLandingPages.map((page) => ({
-    url: `${siteUrl}/fr/article/${page.slug}`,
-    lastModified: page.updatedAt,
-    changeFrequency: "monthly",
-    priority: 0.7,
-    images: page.photos.map((photo) => `${siteUrl}${photo.src}`),
-    alternates: {
-      languages: {
-        fr: `${siteUrl}/fr/article/${page.slug}`,
-        "x-default": `${siteUrl}/fr/article/${page.slug}`,
+  const landingPageLocales = new Map();
+  for (const page of publishedLandingPages) {
+    const pageLocale = page.locale || "fr";
+    const locales = landingPageLocales.get(page.slug) || new Set();
+    locales.add(pageLocale);
+    landingPageLocales.set(page.slug, locales);
+  }
+  const landingPageEntries = publishedLandingPages.map((page) => {
+    const pageLocale = page.locale || "fr";
+    const locales = [...(landingPageLocales.get(page.slug) || [pageLocale])];
+    return {
+      url: `${siteUrl}/${pageLocale}/article/${page.slug}`,
+      lastModified: page.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: page.photos.map((photo) => `${siteUrl}${photo.src}`),
+      alternates: {
+        languages: Object.fromEntries([
+          ...locales.map((language) => [
+            language,
+            `${siteUrl}/${language}/article/${page.slug}`,
+          ]),
+          [
+            "x-default",
+            `${siteUrl}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : pageLocale}/article/${page.slug}`,
+          ],
+        ]),
       },
-    },
-  }));
+    };
+  });
 
   return [...staticEntries, ...postEntries, ...nationalEntries, ...localEntries, ...landingPageEntries];
 }

@@ -1,0 +1,600 @@
+{
+    "metadata": {
+      "title": "Yelmouss — Sviluppo software",
+      "description": "Software personalizzati per web, dispositivi mobili e desktop, oltre a piattaforme web su misura."
+    },
+    "home": {
+      "eyebrow": "Sviluppo software",
+      "title": "Progetto e sviluppo software per il web, dispositivi mobili, desktop e piattaforme web.",
+      "description": "Sviluppo software in Marocco: applicazioni personalizzate per web, dispositivi mobili e desktop, e piattaforme web.",
+      "cta": "Parliamo del tuo progetto",
+      "workCta": "Scopri i miei lavori",
+      "languageLabel": "Lingua",
+      "themeToggle": "Cambia tema",
+      "servicesEyebrow": "Competenze",
+      "servicesTitle": "Software progettato per adattarsi al tuo modo di lavorare.",
+      "services": {
+        "webApps": {
+          "title": "Applicazioni web",
+          "description": "Applicazioni aziendali potenti e scalabili, progettate per semplificare le attività quotidiane. Trasformo i flussi di lavoro in funzionalità chiare, come gestione, monitoraggio e automazione, attraverso un'interfaccia intuitiva e facile da usare."
+        },
+        "webPlatforms": {
+          "title": "Piattaforme web",
+          "description": "Piattaforme e portali che riuniscono servizi, contenuti e utenti in un unico spazio. Adatto le funzionalità ai tuoi obiettivi per facilitare le interazioni, organizzare le informazioni e accompagnare la crescita della tua attività."
+        },
+        "mobile": {
+          "title": "Applicazioni mobile",
+          "description": "Applicazioni mobile pensate per le reali esigenze dei tuoi clienti e dei tuoi team. Offrono percorsi chiari, una navigazione fluida e funzionalità utili per accedere ai tuoi servizi ovunque, con un'esperienza coerente."
+        },
+        "desktop": {
+          "title": "Applicazioni desktop",
+          "description": "Software desktop che si adatta ai tuoi strumenti e ai tuoi processi di lavoro. Semplifica le attività quotidiane, organizza le informazioni e può integrarsi nel tuo ambiente di lavoro, grazie a un'interfaccia affidabile e funzionale."
+        }
+      },
+      "selectedWorkEyebrow": "Lavori selezionati",
+      "selectedWorkTitle": "Progetti utili, non solo belli.",
+      "allWork": "Tutti i progetti",
+      "projectLink": "Visualizza il progetto",
+      "servicePageLinks": {
+        "webApps": "Applicazioni web",
+        "webPlatforms": "Piattaforme web",
+        "mobile": "Applicazioni mobile",
+        "desktop": "Applicazioni desktop"
+      },
+      "projects": {
+        "atlas": {
+          "title": "Atlas Studio",
+          "description": "Identità visiva e sito vetrina per un team creativo."
+        },
+        "nova": {
+          "title": "Nova Commerce",
+          "description": "Un'esperienza e-commerce che rende gli acquisti più semplici."
+        }
+      },
+      "closingTitle": "Hai un progetto software?",
+      "introductionEyebrow": "Software progettato per la tua attività",
+      "introductionTitle": "Software su misura, dal web al desktop",
+      "introductionParagraphs": [
+        "Un software efficace risolve un problema concreto, si integra nei metodi di lavoro e rimane facile da usare ogni giorno.",
+        "Progetto e sviluppo software per web, dispositivi mobili e desktop, oltre a piattaforme web pensate per gli obiettivi di ogni progetto.",
+        "Che tu voglia lanciare un nuovo strumento o migliorare i sistemi esistenti, trasformo le tue esigenze in software affidabili e sostenibili."
+      ],
+      "methodEyebrow": "Un metodo strutturato",
+      "methodTitle": "Dall'idea a una soluzione concreta",
+      "method": [
+        {
+          "title": "Analisi",
+          "description": "Definiamo le esigenze, gli utenti, gli obiettivi e i vincoli."
+        },
+        {
+          "title": "Progettazione",
+          "description": "Definiamo la struttura, le funzionalità, l'esperienza utente e le scelte tecnologiche."
+        },
+        {
+          "title": "Sviluppo",
+          "description": "Realizzo una soluzione affidabile, intuitiva e adatta all'utilizzo previsto."
+        },
+        {
+          "title": "Miglioramento continuo",
+          "description": "Testo e miglioro la soluzione, creando una base pronta a evolversi."
+        }
+      ],
+      "locationEyebrow": "Yelmouss — Marocco",
+      "locationTitle": "Software su misura per le aziende in Marocco",
+      "locationDescription": "Aiuto aziende, liberi professionisti e imprenditori a creare e sviluppare software che supporti la loro attività. I progetti possono essere gestiti da remoto, in base alla loro portata e alle modalità di collaborazione concordate.",
+      "locationExtra": "Lavoro da Rabat con clienti in Marocco e all'estero. Possiamo comunicare in francese, inglese o arabo tramite videochiamata, telefono, WhatsApp o e-mail, per collaborare efficacemente a qualsiasi distanza.",
+      "locationCta": "Parliamo del tuo progetto",
+      "servicesDetailEyebrow": "I miei servizi",
+      "servicesDetailTitle": "Progettazione e sviluppo software",
+      "servicesDetailIntro": "Progetto e sviluppo software personalizzato per web, dispositivi mobili e desktop, oltre a piattaforme web adatte agli utenti e alle esigenze della tua attività.",
+      "servicesDetail": [
+        {
+          "title": "Applicazioni web su misura",
+          "paragraphs": [
+            "Realizzo applicazioni web in base alle funzionalità richieste, agli utenti e ai processi della tua attività.",
+            "Progetto ogni prodotto affinché sia affidabile, intuitivo e in grado di crescere insieme alla tua attività."
+          ]
+        },
+        {
+          "title": "Piattaforme web su misura",
+          "paragraphs": [
+            "Sviluppo piattaforme e portali web con funzionalità aziendali e integrazioni adatte alle esigenze del progetto.",
+            "La struttura e l'interfaccia sono progettate per offrire un'esperienza fluida su smartphone, tablet e computer."
+          ]
+        },
+        {
+          "title": "Applicazioni mobile",
+          "paragraphs": [
+            "Progetto applicazioni mobile incentrate sulle attività e sulle esigenze quotidiane degli utenti.",
+            "Definiamo funzionalità, percorsi di utilizzo e soluzioni tecnologiche in base ai dispositivi di destinazione e alla portata del progetto."
+          ]
+        },
+        {
+          "title": "Applicazioni desktop",
+          "paragraphs": [
+            "Sviluppo software desktop adatto al tuo team, ai tuoi strumenti e ai processi aziendali.",
+            "Definiamo i requisiti di installazione, i sistemi operativi e le integrazioni prima di scegliere l'approccio di sviluppo."
+          ]
+        }
+      ],
+      "faqEyebrow": "Domande frequenti",
+      "faqTitle": "Le vostre domande sulle applicazioni web, mobile e desktop",
+      "faq": [
+        {
+          "question": "Quali servizi offre Yelmouss?",
+          "answer": "Sviluppo applicazioni e piattaforme web, applicazioni mobile e software desktop in base alle esigenze di ogni progetto."
+        },
+        {
+          "question": "Sviluppate applicazioni mobile?",
+          "answer": "Sì. Definiamo le funzionalità e i percorsi di utilizzo in base alle esigenze degli utenti e ai dispositivi di destinazione."
+        },
+        {
+          "question": "Sviluppate applicazioni personalizzate?",
+          "answer": "Progettiamo le applicazioni in base alle funzionalità richieste, agli utenti e ai vincoli specifici del progetto."
+        },
+        {
+          "question": "Come posso avviare un progetto con Yelmouss?",
+          "answer": "Invia le tue esigenze, i tuoi obiettivi e le funzionalità desiderate tramite la pagina dei contatti, così da definire la portata del progetto e i passaggi successivi."
+        },
+        {
+          "question": "In quali aree operate?",
+          "answer": "Yelmouss opera da Rabat e collabora da remoto con clienti in tutto il Marocco e a livello internazionale."
+        },
+        {
+          "question": "Sviluppate applicazioni desktop?",
+          "answer": "Sì. Progetto software adatto ai processi del tuo team, ai suoi strumenti e ai sistemi operativi utilizzati."
+        },
+        {
+          "question": "Quali tecnologie utilizzate?",
+          "answer": "Utilizzo principalmente Next.js, React, Node.js, Express, MongoDB, MySQL, PHP, Laravel, Tailwind CSS e Material UI. La scelta dipende dalle esigenze e dai vincoli di ogni progetto."
+        },
+        {
+          "question": "Realizzate siti web multilingue?",
+          "answer": "Sì. Sviluppo siti web in francese, inglese e italiano, con URL dedicati per ogni lingua e tag hreflang."
+        },
+        {
+          "question": "In quali lingue possiamo comunicare?",
+          "answer": "Possiamo comunicare in francese, inglese o arabo, in base alle tue preferenze."
+        }
+      ],
+      "techNewsEyebrow": "In evidenza",
+      "techNewsTitle": "Notizie sulla tecnologia",
+      "techNewsDescription": "Una raccolta delle ultime notizie tecnologiche, con immagini tratte dagli articoli originali.",
+      "techNewsEmpty": "Le immagini delle notizie tecnologiche non sono attualmente disponibili.",
+      "techNewsMore": "Tutte le notizie tecnologiche",
+      "closingEyebrow": "Il tuo prossimo progetto inizia qui",
+      "closingDescription": "Che tu abbia bisogno di software per il web, dispositivi mobili o desktop, oppure di una piattaforma web, parliamo delle tue esigenze."
+    },
+    "profile": {
+      "name": "Yassine Elmouss",
+      "displayName": "Yelmouss",
+      "role": "Sviluppatore software Full Stack",
+      "location": "Rabat, Marocco",
+      "phone": "+212 612 865 681",
+      "email": "yelmouss.devt@gmail.com",
+      "availability": "Disponibile per progetti freelance",
+      "degree": "Diploma RNCP di livello 5",
+      "bio": "Dalla scrittura della mia prima riga di codice alle scuole medie fino alla realizzazione di software complessi, il mio percorso è stato guidato dalla curiosità e dall'innovazione. Mi piace trasformare le sfide in soluzioni eleganti e creare software utili e sostenibili."
+    },
+    "stack": {
+      "eyebrow": "Stack tecnologico",
+      "title": "Gli strumenti che utilizzo per creare software utile.",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "image": "/stack/JavaScript.svg",
+          "description": "Interfacce interattive e logica web moderna."
+        },
+        {
+          "name": "PHP",
+          "image": "/stack/php.png",
+          "description": "Sviluppo affidabile di server e applicazioni web."
+        },
+        {
+          "name": "HTML",
+          "image": "/stack/html5.webp",
+          "description": "Strutture semantiche attente all'accessibilità e alla chiarezza."
+        },
+        {
+          "name": "CSS",
+          "image": "/stack/css.webp",
+          "description": "Design responsive e interfacce curate."
+        }
+      ],
+      "frameworks": [
+        {
+          "name": "React",
+          "image": "/stack/react.jpg",
+          "description": "Componenti riutilizzabili per prodotti interattivi."
+        },
+        {
+          "name": "Next.js",
+          "image": "/stack/next.jpg",
+          "description": "Applicazioni Full Stack veloci e scalabili."
+        },
+        {
+          "name": "Tailwind CSS",
+          "image": "/stack/tailwind.webp",
+          "description": "Stili responsive e coerenti tramite classi utility."
+        },
+        {
+          "name": "Bootstrap",
+          "image": "/stack/bootstrap.jpg",
+          "description": "Interfacce responsive e prototipi rapidi."
+        },
+        {
+          "name": "Expo",
+          "image": "/stack/expo.webp",
+          "description": "Esperienze mobile multipiattaforma con React Native."
+        },
+        {
+          "name": "Laravel",
+          "image": "/stack/laravel.webp",
+          "description": "Backend PHP strutturati e applicazioni aziendali."
+        },
+        {
+          "name": "Express",
+          "image": "/stack/express.png",
+          "description": "API e servizi backend leggeri con Node.js."
+        }
+      ],
+      "databases": [
+        {
+          "name": "MySQL",
+          "image": "/stack/mysql.jpg",
+          "description": "Dati relazionali strutturati per applicazioni aziendali."
+        },
+        {
+          "name": "PostgreSQL",
+          "image": "/stack/postgre.png",
+          "description": "Modelli di dati relazionali e query potenti."
+        },
+        {
+          "name": "MongoDB",
+          "image": "/stack/mongodb.svg",
+          "description": "Database flessibili per prodotti scalabili."
+        },
+        {
+          "name": "Firebase",
+          "image": "/stack/firebase.png",
+          "description": "Autenticazione, dati e servizi applicativi gestiti."
+        }
+      ],
+      "tools": [
+        {
+          "name": "React Native",
+          "image": "/stack/react-native.png",
+          "description": "Applicazioni mobile native basate su una base React condivisa."
+        }
+      ]
+    },
+    "experience": {
+      "eyebrow": "Percorso professionale",
+      "title": "Un'esperienza che unisce tecnologia e operations.",
+      "ticketTitle": "Scopri il percorso",
+      "ticketHint": "Trascina il bordo laterale del biglietto per scoprire le esperienze e le lezioni che hanno plasmato questo percorso.",
+      "ticketStub": "Trascina",
+      "ticketAriaLabel": "Strappa il biglietto per visualizzare il percorso professionale",
+      "items": [
+        {
+          "role": "Project Manager",
+          "company": "Weshore",
+          "period": "2026",
+          "logo": "/companies/wehosre.svg",
+          "description": "Gestione dei progetti, coordinamento degli stakeholder e trasformazione degli obiettivi di prodotto in piani di esecuzione chiari."
+        },
+        {
+          "role": "Formatore software",
+          "company": "GoMyCode",
+          "period": "2023",
+          "logo": "/companies/gomycode.svg",
+          "description": "Insegnamento delle tecnologie di sviluppo web e affiancamento degli studenti nei progetti di ingegneria del software."
+        },
+        {
+          "role": "Responsabile della pianificazione del personale",
+          "company": "Sitel Group",
+          "period": "2022",
+          "logo": "/companies/sitel-group.svg",
+          "description": "Gestione dei turni dei team, previsioni e ottimizzazione dell'allocazione delle risorse per garantire l'efficienza operativa."
+        },
+        {
+          "role": "Sviluppatore web",
+          "company": "Intelcia",
+          "period": "2020",
+          "logo": "/companies/intelcia.svg",
+          "description": "Sviluppo e manutenzione di applicazioni web con React, Node.js e altre tecnologie moderne."
+        },
+        {
+          "role": "Pianificatore delle risorse",
+          "company": "Intelcia",
+          "period": "2019",
+          "logo": "/companies/intelcia.svg",
+          "description": "Analisi del fabbisogno di personale, creazione dei turni e ottimizzazione dell'allocazione delle risorse."
+        },
+        {
+          "role": "Specialista in analisi",
+          "company": "Intelcia",
+          "period": "2017",
+          "logo": "/companies/intelcia.svg",
+          "description": "Analisi dei dati operativi per individuare tendenze e fornire indicazioni utili a migliorare le prestazioni aziendali."
+        },
+        {
+          "role": "Analista in tempo reale",
+          "company": "Webhelp Maroc",
+          "period": "2015",
+          "logo": "/companies/webhelp.svg",
+          "description": "Monitoraggio degli indicatori in tempo reale, adeguamento dell'allocazione del personale e garanzia del rispetto dei livelli di servizio."
+        }
+      ]
+    },
+    "education": {
+      "eyebrow": "Percorso accademico",
+      "title": "Un percorso che unisce tecnologia e management.",
+      "items": [
+        {
+          "title": "Sviluppo MERN Stack",
+          "period": "2020 - 2022",
+          "description": "Formazione completa nelle moderne tecnologie di sviluppo web, tra cui React, Node.js, Next.js e gestione dei database."
+        },
+        {
+          "title": "Diploma di maturità in management",
+          "period": "2015 - 2018",
+          "description": "Studio dei principi di gestione aziendale, economia e comportamento organizzativo."
+        }
+      ]
+    },
+    "certifications": {
+      "eyebrow": "Certificazioni",
+      "title": "Formazione continua nel settore tecnologico.",
+      "items": [
+        {
+          "title": "Fundamentals of Programming",
+          "image": "/certificates/fundamentals-of-programming.webp"
+        },
+        {
+          "title": "DevOps Fundamentals",
+          "image": "/certificates/devops-fundamentals.webp"
+        },
+        {
+          "title": "The PHP 8 Learning Guide",
+          "image": "/certificates/php-8-learning-guide.webp"
+        },
+        {
+          "title": "Data Science and Machine Learning Developer",
+          "image": "/certificates/data-science-machine-learning.webp"
+        },
+        {
+          "title": "Complete Introduction to the Deep/Dark Web 2023",
+          "image": "/certificates/deep-dark-web-2023.webp"
+        },
+        {
+          "title": "Data Manipulation in Python",
+          "image": "/certificates/data-manipulation-python.webp"
+        },
+        {
+          "title": "Cyber Security & Ethical Hacking",
+          "image": "/certificates/cyber-security-ethical-hacking.webp"
+        },
+        {
+          "title": "React Native Bootcamp",
+          "image": "/certificates/react-native-bootcamp.webp"
+        },
+        {
+          "title": "Web Application Penetration Testing",
+          "image": "/certificates/web-application-penetration-testing.webp"
+        },
+        {
+          "title": "Time Management and Goal Planning",
+          "image": "/certificates/time-management-goal-planning.webp"
+        },
+        {
+          "title": "Compact Awareness Guide on Internet Security",
+          "image": "/certificates/internet-security-awareness.webp"
+        }
+      ]
+    },
+    "projects": [
+      {
+        "slug": "letstalkjob",
+        "title": "Let'sTalkJob",
+        "description": "Il primo podcast sul lavoro in Marocco con Mehdi Griny.",
+        "type": "Applicazione web",
+        "stack": [
+          "Next.js",
+          "React",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/letstalkjob.webp",
+        "demo": "https://letstalkjobs.vercel.app/",
+        "source": "https://github.com/yelmouss"
+      },
+      {
+        "slug": "hope-maroc",
+        "title": "HOPE Maroc",
+        "description": "Supporto a chi cerca lavoro e agli imprenditori attraverso formazione e mentoring.",
+        "type": "Sito web",
+        "stack": [
+          "Next.js",
+          "React",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/hope-maroc.webp",
+        "demo": "https://hope-three-xi.vercel.app/"
+      },
+      {
+        "slug": "portfolio-v2",
+        "title": "Portfolio v2",
+        "description": "Sito personale realizzato con Next.js e Material UI.",
+        "type": "Sito web",
+        "stack": [
+          "Next.js",
+          "React",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/portfolio-v2.webp",
+        "demo": "https://yelmouss.vercel.app",
+        "source": "https://github.com/yelmouss"
+      },
+      {
+        "slug": "paylik",
+        "title": "Paylik",
+        "description": "Una soluzione per semplificare i pagamenti tra datori di lavoro e dipendenti.",
+        "type": "Applicazione web",
+        "stack": [
+          "Next.js",
+          "React",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/paylik.webp",
+        "demo": "https://paylik.ma"
+      },
+      {
+        "slug": "petit-iguane",
+        "title": "Petit Iguane",
+        "description": "Sito web di un resort dedicato al surf e allo yoga in Marocco.",
+        "type": "Sito web",
+        "stack": [
+          "Next.js",
+          "Google Analytics",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/petit-iguane.webp",
+        "demo": "https://petitiguane.com",
+        "source": "https://github.com/yelmouss"
+      },
+      {
+        "slug": "edukalis",
+        "title": "Edukalis",
+        "description": "Piattaforma per la formazione, l'orientamento e lo sviluppo professionale.",
+        "type": "Sito web",
+        "stack": [
+          "Next.js",
+          "Google Analytics",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/edukalis.webp",
+        "demo": "https://edukalis.com",
+        "source": "https://github.com/yelmouss"
+      },
+      {
+        "slug": "touzar",
+        "title": "Touzar.ma",
+        "description": "Sito dedicato alla cucina marocchina tradizionale e contemporanea.",
+        "type": "Sito web",
+        "stack": [
+          "Next.js",
+          "Google Analytics",
+          "Material UI",
+          "Framer Motion"
+        ],
+        "image": "/projects/touzar.webp",
+        "demo": "https://touzar.ma"
+      },
+      {
+        "slug": "kanap",
+        "title": "Kanap",
+        "description": "Progetto didattico realizzato per OpenClassrooms.",
+        "type": "Applicazione web",
+        "stack": [
+          "JavaScript"
+        ],
+        "image": "/projects/kanap.webp",
+        "demo": "https://kanapro.vercel.app/html/"
+      },
+      {
+        "slug": "p7",
+        "title": "P7",
+        "description": "Progetto didattico realizzato per OpenClassrooms.",
+        "type": "Applicazione web",
+        "stack": [
+          "React"
+        ],
+        "image": "/projects/p7.webp",
+        "demo": "https://p7-yelmouss.vercel.app/"
+      },
+      {
+        "slug": "agence-la-panthere",
+        "title": "Agence La Panthère",
+        "description": "Progetto didattico di OpenClassrooms incentrato sull'integrazione web.",
+        "type": "Sito web",
+        "stack": [
+          "HTML",
+          "CSS"
+        ],
+        "image": "/projects/agence-la-panthere.webp",
+        "demo": "https://agencelapanthere.vercel.app/"
+      }
+    ],
+    "about": {
+      "eyebrow": "Chi sono",
+      "title": "Un percorso dedicato allo sviluppo di software e prodotti utili.",
+      "profileEyebrow": "Profilo",
+      "profileTitle": "Creo software con curiosità e uno scopo preciso.",
+      "profileDescription": "Trasformo esigenze concrete in software utile, accessibile e capace di evolversi con ogni progetto.",
+      "servicesTitle": "Scopri i servizi software",
+      "emailLabel": "E-mail",
+      "phoneLabel": "Telefono",
+      "stackEyebrow": "Stack tecnologico",
+      "stackTitle": "Le tecnologie che utilizzo ogni giorno.",
+      "certificationsTicketTitle": "Scopri le certificazioni",
+      "certificationsTicketHint": "Strappa il biglietto per aprire l'elenco delle certificazioni.",
+      "certificationsTicketStub": "Trascina",
+      "certificationsTicketAriaLabel": "Strappa il biglietto per visualizzare le certificazioni",
+      "profileTicketTitle": "Scopri il profilo",
+      "profileTicketHint": "Strappa il biglietto per aprire le informazioni del profilo e i contatti.",
+      "profileTicketStub": "Trascina",
+      "profileTicketAriaLabel": "Strappa il biglietto per visualizzare il profilo",
+      "stackTicketTitle": "Scopri gli strumenti",
+      "stackTicketHint": "Strappa il biglietto per scoprire le tecnologie utilizzate.",
+      "stackTicketStub": "Trascina",
+      "stackTicketAriaLabel": "Strappa il biglietto per visualizzare le tecnologie"
+    },
+    "work": {
+      "eyebrow": "Progetti",
+      "title": "Progetti pensati per fare la differenza.",
+      "description": "Una raccolta di applicazioni web, siti e progetti didattici.",
+      "filters": {
+        "all": "Tutti i progetti",
+        "web": "Applicazioni web",
+        "mobile": "Applicazioni mobile",
+        "desktop": "Applicazioni desktop"
+      }
+    },
+    "contact": {
+      "eyebrow": "Contatti",
+      "title": "Costruiamo qualcosa di utile.",
+      "description": "Raccontami il tuo contesto, i tuoi obiettivi e cosa desideri realizzare.",
+      "email": "Scrivimi",
+      "form": {
+        "name": "Il tuo nome",
+        "email": "La tua e-mail",
+        "subject": "Oggetto del progetto",
+        "message": "Parlami del tuo progetto",
+        "submit": "Invia il messaggio",
+        "sending": "Invio in corso...",
+        "success": "Il tuo messaggio è stato inviato.",
+        "error": "Si è verificato un errore. Riprova."
+      }
+    },
+    "nav": {
+      "home": "Home",
+      "about": "Chi sono",
+      "work": "Progetti",
+      "contact": "Contatti",
+      "call": "Chiama",
+      "theme": "Cambia tema",
+      "whatsapp": "Contattami su WhatsApp",
+      "whatsappMessage": "Ciao, vorrei parlare di un progetto software."
+    },
+    "languages": {
+      "fr": "Français",
+      "en": "English",
+      "it": "Italiano"
+    }
+  }

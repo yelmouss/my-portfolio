@@ -56,8 +56,8 @@ export default async function ServicePage({ params }) {
   const relatedHeading = {
     fr: "Pages utiles",
     en: "Related pages",
-    ar: "صفحات ذات صلة",
-  }[locale];
+    it: "Pagine correlate",
+  }[locale] || "Pages utiles";
   const relatedPages = (page.relatedSlugs || []).map((relatedSlug) => ({
     slug: relatedSlug,
     page: servicePages[relatedSlug][locale],

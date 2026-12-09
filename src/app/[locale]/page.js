@@ -20,16 +20,16 @@ const homeSeo = {
     description:
       "Custom software for web, mobile and desktop, alongside web platforms built around your business needs.",
   },
-  ar: {
-    title: "تطوير البرمجيات المخصصة | Yelmouss",
+  it: {
+    title: "Sviluppo software su misura | Yelmouss",
     description:
-      "برمجيات مخصصة للويب والهاتف وسطح المكتب، إلى جانب منصات ويب تلائم احتياجات نشاطك.",
+      "Software personalizzati per web, dispositivi mobili e desktop, oltre a piattaforme web su misura per la tua attività.",
   },
 };
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const seo = homeSeo[locale];
+  const seo = homeSeo[locale] || homeSeo.fr;
   return buildPageMetadata({ locale, title: seo.title, description: seo.description });
 }
 
@@ -38,7 +38,8 @@ export default async function Home({ params }) {
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  const jsonLd = buildHomeJsonLd({ locale, messages, description: homeSeo[locale].description });
+  const seo = homeSeo[locale] || homeSeo.fr;
+  const jsonLd = buildHomeJsonLd({ locale, messages, description: seo.description });
   const techNews = await getTechnologyNews(locale);
 
   return (
@@ -48,7 +49,7 @@ export default async function Home({ params }) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PortfolioHome locale={locale} messages={messages} techNews={techNews}>
-        <EditorialSections {...editorialCopy[locale].home} />
+        <EditorialSections {...(editorialCopy[locale] || editorialCopy.fr).home} />
       </PortfolioHome>
     </>
   );

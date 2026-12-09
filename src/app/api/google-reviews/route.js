@@ -1,7 +1,8 @@
 import { Featurable } from "featurable";
+import { routing } from "@/i18n/routing";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0" };
-const SUPPORTED_LOCALES = new Set(["fr", "en", "ar"]);
+const SUPPORTED_LOCALES = new Set(routing.locales);
 
 function isSameOriginRequest(request) {
   const origin = request.headers.get("origin");

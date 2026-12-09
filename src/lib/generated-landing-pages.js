@@ -59,39 +59,111 @@ const fallbackStackFiles = [
 ];
 
 const seoPhotoAltLabels = {
-  "avec directrice WFM.jpg": "Échange professionnel autour d’un projet numérique et WFM",
-  "Hackathon.jpg": "Participation à un hackathon et conception logicielle",
-  "team.jpg": "Atelier de travail et collaboration projet Yelmouss",
-  "Yassine ELMOUSS.jpg": "Yassine EL MOUSS, développeur logiciel indépendant",
+  fr: {
+    "avec directrice WFM.jpg": "Échange professionnel autour d’un projet numérique et WFM",
+    "Hackathon.jpg": "Participation à un hackathon et conception logicielle",
+    "team.jpg": "Atelier de travail et collaboration projet Yelmouss",
+    "Yassine ELMOUSS.jpg": "Yassine EL MOUSS, développeur logiciel indépendant",
+  },
+  en: {
+    "avec directrice WFM.jpg": "Professional discussion on a digital and WFM project",
+    "Hackathon.jpg": "Hackathon participation and software engineering",
+    "team.jpg": "Working session and project collaboration at Yelmouss",
+    "Yassine ELMOUSS.jpg": "Yassine EL MOUSS, independent software developer",
+  },
+  it: {
+    "avec directrice WFM.jpg": "Confronto professionale su un progetto digitale e WFM",
+    "Hackathon.jpg": "Partecipazione a un hackathon e progettazione software",
+    "team.jpg": "Sessione di lavoro e collaborazione su progetto Yelmouss",
+    "Yassine ELMOUSS.jpg": "Yassine EL MOUSS, sviluppatore software indipendente",
+  },
 };
 
 const stackAltLabels = {
-  "bootstrap.jpg": "Bootstrap — interface web responsive",
-  "css.webp": "CSS3 — design et mise en page moderne",
-  "expo.webp": "Expo — applications mobiles iOS et Android",
-  "express.png": "Express.js — API backend Node.js",
-  "firebase.png": "Firebase — authentification et base temps réel",
-  "html5.webp": "HTML5 — structure sémantique et accessibilité",
-  "IMG_0161.jpg": "Environnement de développement Yelmouss",
-  "JavaScript.png": "JavaScript — logique applicative et web",
-  "JavaScript.svg": "JavaScript — développement web moderne",
-  "laravel.webp": "Laravel — backend PHP structuré",
-  "LOGO.webp": "Yelmouss — développement logiciel sur mesure",
-  "mongodb.svg": "MongoDB — base de données documentaire",
-  "mysql.jpg": "MySQL — base de données relationnelle",
-  "next.jpg": "Next.js — applications web performantes et SEO",
-  "nextjs-original-wordmark.svg": "Next.js — framework React full-stack",
-  "PH.png": "Développement applicatif et intégration web",
-  "php.png": "PHP — services web et plateformes métier",
-  "postgre.png": "PostgreSQL — base de données robuste",
-  "react-native.png": "React Native — applications mobiles multiplateformes",
-  "react.jpg": "React — interfaces web réactives",
-  "react.svg": "React — architecture composants",
-  "Shopify_logo_2018.svg.webp": "Shopify — boutique e-commerce et intégrations",
-  "tailwind.webp": "Tailwind CSS — design system sur mesure",
-  "wfm-workforce-management.jpg": "WFM — outils de Workforce Management",
-  "WooCommerce_logo_(2015).svg.webp": "WooCommerce — vente en ligne sur mesure",
-  "WordPress-logotype.png": "WordPress — site éditorial et vitrine",
+  fr: {
+    "bootstrap.jpg": "Bootstrap — interface web responsive",
+    "css.webp": "CSS3 — design et mise en page moderne",
+    "expo.webp": "Expo — applications mobiles iOS et Android",
+    "express.png": "Express.js — API backend Node.js",
+    "firebase.png": "Firebase — authentification et base temps réel",
+    "html5.webp": "HTML5 — structure sémantique et accessibilité",
+    "IMG_0161.jpg": "Environnement de développement Yelmouss",
+    "JavaScript.png": "JavaScript — logique applicative et web",
+    "JavaScript.svg": "JavaScript — développement web moderne",
+    "laravel.webp": "Laravel — backend PHP structuré",
+    "LOGO.webp": "Yelmouss — développement logiciel sur mesure",
+    "mongodb.svg": "MongoDB — base de données documentaire",
+    "mysql.jpg": "MySQL — base de données relationnelle",
+    "next.jpg": "Next.js — applications web performantes et SEO",
+    "nextjs-original-wordmark.svg": "Next.js — framework React full-stack",
+    "PH.png": "Développement applicatif et intégration web",
+    "php.png": "PHP — services web et plateformes métier",
+    "postgre.png": "PostgreSQL — base de données robuste",
+    "react-native.png": "React Native — applications mobiles multiplateformes",
+    "react.jpg": "React — interfaces web réactives",
+    "react.svg": "React — architecture composants",
+    "Shopify_logo_2018.svg.webp": "Shopify — boutique e-commerce et intégrations",
+    "tailwind.webp": "Tailwind CSS — design system sur mesure",
+    "wfm-workforce-management.jpg": "WFM — outils de Workforce Management",
+    "WooCommerce_logo_(2015).svg.webp": "WooCommerce — vente en ligne sur mesure",
+    "WordPress-logotype.png": "WordPress — site éditorial et vitrine",
+  },
+  en: {
+    "bootstrap.jpg": "Bootstrap — responsive web interface",
+    "css.webp": "CSS3 — modern styling and layout",
+    "expo.webp": "Expo — iOS and Android mobile apps",
+    "express.png": "Express.js — Node.js backend API",
+    "firebase.png": "Firebase — authentication and real-time database",
+    "html5.webp": "HTML5 — semantic structure and accessibility",
+    "IMG_0161.jpg": "Yelmouss software development environment",
+    "JavaScript.png": "JavaScript — web and application logic",
+    "JavaScript.svg": "JavaScript — modern web development",
+    "laravel.webp": "Laravel — structured PHP backend",
+    "LOGO.webp": "Yelmouss — custom software development",
+    "mongodb.svg": "MongoDB — document database",
+    "mysql.jpg": "MySQL — relational database",
+    "next.jpg": "Next.js — high-performance SEO web applications",
+    "nextjs-original-wordmark.svg": "Next.js — full-stack React framework",
+    "PH.png": "Application development and web integration",
+    "php.png": "PHP — web services and business platforms",
+    "postgre.png": "PostgreSQL — robust relational database",
+    "react-native.png": "React Native — cross-platform mobile apps",
+    "react.jpg": "React — reactive web interfaces",
+    "react.svg": "React — component architecture",
+    "Shopify_logo_2018.svg.webp": "Shopify — e-commerce store and integrations",
+    "tailwind.webp": "Tailwind CSS — custom design system",
+    "wfm-workforce-management.jpg": "WFM — Workforce Management tools",
+    "WooCommerce_logo_(2015).svg.webp": "WooCommerce — custom online store",
+    "WordPress-logotype.png": "WordPress — editorial and showcase site",
+  },
+  it: {
+    "bootstrap.jpg": "Bootstrap — interfaccia web responsive",
+    "css.webp": "CSS3 — design e layout moderni",
+    "expo.webp": "Expo — applicazioni mobile iOS e Android",
+    "express.png": "Express.js — API backend Node.js",
+    "firebase.png": "Firebase — autenticazione e database in tempo reale",
+    "html5.webp": "HTML5 — struttura semantica e accessibilità",
+    "IMG_0161.jpg": "Ambiente di sviluppo software Yelmouss",
+    "JavaScript.png": "JavaScript — logica web e applicativa",
+    "JavaScript.svg": "JavaScript — sviluppo web moderno",
+    "laravel.webp": "Laravel — backend PHP strutturato",
+    "LOGO.webp": "Yelmouss — sviluppo software su misura",
+    "mongodb.svg": "MongoDB — database documentale",
+    "mysql.jpg": "MySQL — database relazionale",
+    "next.jpg": "Next.js — applicazioni web veloci e SEO",
+    "nextjs-original-wordmark.svg": "Next.js — framework React full-stack",
+    "PH.png": "Sviluppo applicativo e integrazione web",
+    "php.png": "PHP — servizi web e piattaforme aziendali",
+    "postgre.png": "PostgreSQL — database relazionale robusto",
+    "react-native.png": "React Native — app mobile multipiattaforma",
+    "react.jpg": "React — interfacce web reattive",
+    "react.svg": "React — architettura a componenti",
+    "Shopify_logo_2018.svg.webp": "Shopify — negozio e-commerce e integrazioni",
+    "tailwind.webp": "Tailwind CSS — design system su misura",
+    "wfm-workforce-management.jpg": "WFM — strumenti di Workforce Management",
+    "WooCommerce_logo_(2015).svg.webp": "WooCommerce — vendita online su misura",
+    "WordPress-logotype.png": "WordPress — sito editoriale e vetrina",
+  },
 };
 
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"]);
@@ -110,6 +182,37 @@ const PHOTO_FOLDERS = [
     fallbackFiles: fallbackStackFiles,
   },
 ];
+
+let indexSyncPromise = null;
+
+export async function ensureLandingPageIndexes() {
+  if (!process.env.MONGODB_URI) return;
+  if (!indexSyncPromise) {
+    indexSyncPromise = (async () => {
+      await connectToDatabase();
+      const indexes = await GeneratedLandingPage.collection.indexes().catch(() => []);
+      const legacySlugIndex = indexes.find(
+        (index) =>
+          index.unique &&
+          index.key &&
+          Object.keys(index.key).length === 1 &&
+          index.key.slug === 1,
+      );
+      if (legacySlugIndex) {
+        await GeneratedLandingPage.collection.dropIndex(legacySlugIndex.name);
+      }
+      await GeneratedLandingPage.createIndexes();
+    })().catch((error) => {
+      indexSyncPromise = null;
+      throw error;
+    });
+  }
+  return indexSyncPromise;
+}
+
+function resolveLocale(locale) {
+  return routing.locales.includes(locale) ? locale : routing.defaultLocale;
+}
 
 function readImageEntriesRecursive(rootDir, currentDir = rootDir, prefix = "") {
   const entries = fs.readdirSync(currentDir, { withFileTypes: true });
@@ -143,29 +246,43 @@ function toPublicImageSrc(dirName, relativePath) {
   return `/${segments.map((segment) => encodeURIComponent(segment)).join("/")}`;
 }
 
-export function buildPhotoAlt(folder, relativePath, location = "") {
+export function buildPhotoAlt(folder, relativePath, location = "", locale = "fr") {
+  const safeLocale = resolveLocale(locale);
   const filename = path.posix.basename(relativePath);
   const baseName = path.posix
     .basename(filename, path.posix.extname(filename))
     .replace(/[-_]+/g, " ")
     .trim();
-  const customMap = folder === "seo Photos" ? seoPhotoAltLabels : stackAltLabels;
-  const baseLabel =
-    customMap[relativePath] ||
-    customMap[filename] ||
-    (folder === "seo Photos" ? `Photo projet — ${baseName}` : `Technologie ${baseName}`);
+  const customMap =
+    folder === "seo Photos"
+      ? seoPhotoAltLabels[safeLocale] || seoPhotoAltLabels.fr
+      : stackAltLabels[safeLocale] || stackAltLabels.fr;
+  const fallbackLabel =
+    safeLocale === "en"
+      ? folder === "seo Photos"
+        ? `Project photo — ${baseName}`
+        : `${baseName} technology`
+      : safeLocale === "it"
+        ? folder === "seo Photos"
+          ? `Foto progetto — ${baseName}`
+          : `Tecnologia ${baseName}`
+        : folder === "seo Photos"
+          ? `Photo projet — ${baseName}`
+          : `Technologie ${baseName}`;
+  const baseLabel = customMap[relativePath] || customMap[filename] || fallbackLabel;
   const full = location ? `${baseLabel} — ${location}` : baseLabel;
   return full.slice(0, 180).trim();
 }
 
-export function getAvailableLandingPagePhotos() {
+export function getAvailableLandingPagePhotos(locale = "fr") {
+  const safeLocale = resolveLocale(locale);
   return PHOTO_FOLDERS.flatMap((folderConfig) =>
     getFolderFilenames(folderConfig.dirName, folderConfig.fallbackFiles).map((relativePath) => ({
       src: toPublicImageSrc(folderConfig.dirName, relativePath),
       folder: folderConfig.id,
       folderLabel: folderConfig.label,
       filename: relativePath,
-      defaultAlt: buildPhotoAlt(folderConfig.id, relativePath),
+      defaultAlt: buildPhotoAlt(folderConfig.id, relativePath, "", safeLocale),
     })),
   );
 }
@@ -179,8 +296,14 @@ function shuffleItems(items) {
   return copy;
 }
 
-export function pickLandingPagePhotos({ location = "Maroc", count = 3, preferredSources = [] } = {}) {
-  const available = getAvailableLandingPagePhotos();
+export function pickLandingPagePhotos({
+  location = "Maroc",
+  count = 3,
+  preferredSources = [],
+  locale = "fr",
+} = {}) {
+  const safeLocale = resolveLocale(locale);
+  const available = getAvailableLandingPagePhotos(safeLocale);
   const allowedMap = new Map();
   for (const item of available) {
     allowedMap.set(item.src, item);
@@ -201,15 +324,16 @@ export function pickLandingPagePhotos({ location = "Maroc", count = 3, preferred
       if (!rawSrc) continue;
       const matched = allowedMap.get(rawSrc);
       if (matched) {
-        const customAlt = typeof candidate === "object" && typeof candidate?.alt === "string"
-          ? candidate.alt.trim()
-          : "";
+        const customAlt =
+          typeof candidate === "object" && typeof candidate?.alt === "string"
+            ? candidate.alt.trim()
+            : "";
         slots[index] = {
           src: matched.src,
           alt:
             customAlt.length >= 5
               ? customAlt.slice(0, 180)
-              : buildPhotoAlt(matched.folder, matched.filename, location),
+              : buildPhotoAlt(matched.folder, matched.filename, location, safeLocale),
         };
         usedSrcs.add(matched.src);
       }
@@ -243,7 +367,7 @@ export function pickLandingPagePhotos({ location = "Maroc", count = 3, preferred
     if (picked) {
       slots[index] = {
         src: picked.src,
-        alt: buildPhotoAlt(picked.folder, picked.filename, location),
+        alt: buildPhotoAlt(picked.folder, picked.filename, location, safeLocale),
       };
       usedSrcs.add(picked.src);
     }
@@ -252,8 +376,8 @@ export function pickLandingPagePhotos({ location = "Maroc", count = 3, preferred
   return slots.filter(Boolean);
 }
 
-export function getRandomStackPhotos(location = "Maroc", count = 3) {
-  return pickLandingPagePhotos({ location, count });
+export function getRandomStackPhotos(location = "Maroc", count = 3, locale = "fr") {
+  return pickLandingPagePhotos({ location, count, locale });
 }
 
 export const landingPagePhotos = legacyLandingPagePhotos;
@@ -284,6 +408,16 @@ function isText(value, minLength, maxLength) {
 export function validateLandingPageInput(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return { error: "Les données de la page sont invalides." };
+  }
+
+  const locale =
+    input.locale === undefined || input.locale === null || input.locale === ""
+      ? routing.defaultLocale
+      : typeof input.locale === "string"
+        ? input.locale.trim().toLowerCase()
+        : "";
+  if (!routing.locales.includes(locale)) {
+    return { error: "La langue de la page doit être fr, en ou it." };
   }
 
   const fields = [
@@ -394,7 +528,7 @@ export function validateLandingPageInput(input) {
   return {
     page: {
       slug: input.slug.trim().toLowerCase(),
-      locale: "fr",
+      locale,
       keyword: input.keyword.trim(),
       location: input.location.trim(),
       title: input.title.trim(),
@@ -412,51 +546,71 @@ export function validateLandingPageInput(input) {
 }
 
 function serializePage(page) {
-  return { ...page, _id: String(page._id) };
+  return { ...page, locale: page.locale || "fr", _id: String(page._id) };
 }
 
-export function revalidateLandingPageRoutes(slug) {
+export function revalidateLandingPageRoutes(slug, targetLocales = routing.locales) {
   for (const locale of routing.locales) {
     revalidatePath(`/${locale}/plan-du-site`);
   }
   revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
   if (slug) {
-    revalidatePath(`/fr/article/${slug}`);
-    revalidatePath(`/fr/lp/${slug}`);
+    const localesToRevalidate = Array.isArray(targetLocales) && targetLocales.length > 0
+      ? [...new Set(targetLocales)]
+      : routing.locales;
+    for (const locale of localesToRevalidate) {
+      revalidatePath(`/${locale}/article/${slug}`);
+      revalidatePath(`/${locale}/lp/${slug}`);
+    }
   }
 }
 
-export async function getPublishedLandingPages() {
+export async function getPublishedLandingPages(locale = null) {
   if (!process.env.MONGODB_URI) return [];
   await connectToDatabase();
-  const pages = await GeneratedLandingPage.find({ locale: "fr", status: "published" })
+  const filter = locale && routing.locales.includes(locale)
+    ? { locale, status: "published" }
+    : { locale: { $in: routing.locales }, status: "published" };
+  const pages = await GeneratedLandingPage.find(filter)
     .sort({ publishedAt: -1, updatedAt: -1 })
     .lean();
   return pages.map(serializePage);
 }
 
-export async function getPublishedLandingPage(slug) {
-  if (!process.env.MONGODB_URI) return null;
+export async function getPublishedLandingPage(slug, locale = "fr") {
+  if (!process.env.MONGODB_URI || !routing.locales.includes(locale)) return null;
   await connectToDatabase();
   const page = await GeneratedLandingPage.findOne({
     slug,
-    locale: "fr",
+    locale,
     status: "published",
   }).lean();
   return page ? serializePage(page) : null;
 }
 
-export async function getRelatedLandingPages(currentSlug, limit = 4) {
+export async function getPublishedLandingPageLocales(slug) {
   if (!process.env.MONGODB_URI) return [];
   await connectToDatabase();
+  const locales = await GeneratedLandingPage.distinct("locale", {
+    slug,
+    status: "published",
+    locale: { $in: routing.locales },
+  });
+  return routing.locales.filter((locale) => locales.includes(locale));
+}
+
+export async function getRelatedLandingPages(currentSlug, locale = "fr", limit = 4) {
+  if (!process.env.MONGODB_URI || !routing.locales.includes(locale)) return [];
+  await connectToDatabase();
   const pages = await GeneratedLandingPage.find({
-    locale: "fr",
+    locale,
     status: "published",
     slug: { $ne: currentSlug },
   })
     .sort({ publishedAt: -1, updatedAt: -1 })
     .limit(limit)
-    .select("slug title keyword location")
+    .select("slug locale title keyword location")
     .lean();
   return pages.map(serializePage);
 }

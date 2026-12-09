@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import {
@@ -25,11 +25,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const notoArabic = Noto_Sans_Arabic({
-  variable: "--font-noto-arabic",
-  subsets: ["arabic"],
 });
 
 export async function generateMetadata({ params }) {
@@ -70,8 +65,8 @@ export default async function RootLayout({ children, params }) {
   return (
     <html
       lang={locale}
-      dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoArabic.variable} min-h-full antialiased`}
+      dir="ltr"
+      className={`${geistSans.variable} ${geistMono.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
@@ -86,7 +81,7 @@ export default async function RootLayout({ children, params }) {
             <NextIntlClientProvider messages={messages}>
               {children}
               <SiteFooter
-                labels={legalContent[locale].footer}
+                labels={(legalContent[locale] || legalContent.fr).footer}
               />
             </NextIntlClientProvider>
           </SmoothScrollProvider>

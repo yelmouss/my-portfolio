@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const page = legalContent[locale].legal;
+  const page = (legalContent[locale] || legalContent.fr).legal;
   return buildPageMetadata({
     locale,
     path: "/legal",
@@ -20,7 +20,7 @@ export default async function Page({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const messages = await getMessages();
-  const content = legalContent[locale];
+  const content = legalContent[locale] || legalContent.fr;
 
   return (
     <LegalPage locale={locale} messages={messages} page={content.legal} updated={content.updated} />

@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 
+import { routing } from "@/i18n/routing";
 import { buildOwnerEmail, buildVisitorEmail } from "@/lib/contact-emails";
 import { contactEmail } from "@/lib/contact";
 
@@ -22,7 +23,7 @@ export async function POST(request) {
     const email = getField(body, "email");
     const subject = getField(body, "subject");
     const message = getField(body, "message");
-    const locale = ["fr", "en", "ar"].includes(body?.locale) ? body.locale : "fr";
+    const locale = routing.locales.includes(body?.locale) ? body.locale : routing.defaultLocale;
 
     if (!name || !email || !subject || !message) {
       return Response.json({ error: "All fields are required." }, { status: 400 });

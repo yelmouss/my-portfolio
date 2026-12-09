@@ -27,9 +27,13 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Divider from "@mui/material/Divider";
+import FormControl from "@mui/material/FormControl";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
+import InputLabel from "@mui/material/InputLabel";
 import LinearProgress from "@mui/material/LinearProgress";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -39,6 +43,8 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TableSortLabel from "@mui/material/TableSortLabel";
 import TextField from "@mui/material/TextField";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 
 import { landingPageModels } from "@/lib/openrouter-models";
@@ -57,8 +63,17 @@ function formatPhotoSourceLabel(src) {
   }
 }
 
+const lpLocales = [
+  { id: "fr", label: "Français", shortLabel: "FR", keywordHint: "Ex. : Développeur Next.js", locationHint: "Ex. : Casablanca" },
+  { id: "en", label: "English", shortLabel: "EN", keywordHint: "e.g. Custom Software Developer", locationHint: "e.g. Casablanca / Remote" },
+  { id: "it", label: "Italiano", shortLabel: "IT", keywordHint: "Es. : Sviluppatore Next.js", locationHint: "Es. : Milano / Remoto" },
+];
+
+const lpLocaleLabelMap = Object.fromEntries(lpLocales.map((item) => [item.id, item.label]));
+
 const pageSortColumns = [
   { id: "title", label: "Titre" },
+  { id: "locale", label: "Langue" },
   { id: "keyword", label: "Mot-clé" },
   { id: "location", label: "Localité" },
   { id: "status", label: "Statut" },
@@ -82,11 +97,13 @@ function formatSuggestedAlt(photoItem, location) {
 
 export default function LandingPageManager() {
   const [pages, setPages] = useState([]);
+  const [locale, setLocale] = useState("fr");
   const [keyword, setKeyword] = useState("");
   const [location, setLocation] = useState("");
   const [customPrompt, setCustomPrompt] = useState("");
   const [listQuery, setListQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [localeFilter, setLocaleFilter] = useState("all");
   const [sortBy, setSortBy] = useState("updatedAt");
   const [sortDir, setSortDir] = useState("desc");
   const [page, setPage] = useState(null);
@@ -107,18 +124,24 @@ export default function LandingPageManager() {
   const editorRef = useRef(null);
   const abortControllerRef = useRef(null);
 
-  const loadAvailablePhotos = async () => {
+  const loadAvailablePhotos = async (targetLocale = locale) => {
     setPhotosLoading(true);
     setPhotosError("");
     try {
-      const response = await fetch("/api/admin/landing-pages/photos", { cache: "no-store" });
+      const response = await fetch(
+        `/api/admin/landing-pages/photos?locale=${encodeURIComponent(targetLocale || "fr")}`,
+        { cache: "no-store" },
+      );
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(result.error || "Impossible de charger la liste des photos.");
       }
-      setAvailablePhotos(Array.isArray(result.photos) ? result.photos : []);
+      const nextPhotos = Array.isArray(result.photos) ? result.photos : [];
+      setAvailablePhotos(nextPhotos);
+      return nextPhotos;
     } catch (loadError) {
       setPhotosError(loadError.message);
+      return [];
     } finally {
       setPhotosLoading(false);
     }
@@ -149,7 +172,15 @@ export default function LandingPageManager() {
       .catch((loadError) => {
         if (active) setError(loadError.message);
       });
-    fetch("/api/admin/landing-pages/photos", { cache: "no-store" })
+    return () => {
+      active = false;
+      abortControllerRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/admin/landing-pages/photos?locale=${encodeURIComponent(locale)}`, { cache: "no-store" })
       .then(async (response) => {
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "Impossible de charger la liste des photos.");
@@ -160,15 +191,14 @@ export default function LandingPageManager() {
       });
     return () => {
       active = false;
-      abortControllerRef.current?.abort();
     };
-  }, []);
+  }, [locale]);
 
   const openPhotoPicker = (target) => {
     setPickerTarget(target);
     setPickerFolder("all");
     setPickerSearch("");
-    loadAvailablePhotos();
+    loadAvailablePhotos(target.mode === "editor" ? page?.locale || "fr" : locale);
   };
 
   const closePhotoPicker = () => {
@@ -198,10 +228,15 @@ export default function LandingPageManager() {
     closePhotoPicker();
   };
 
-  const shuffleEditorPhotos = () => {
-    if (!page || availablePhotos.length === 0) return;
-    const seoPool = [...availablePhotos.filter((item) => item.folder === "seo Photos")].sort(() => Math.random() - 0.5);
-    const stackPool = [...availablePhotos.filter((item) => item.folder === "stack")].sort(() => Math.random() - 0.5);
+  const shuffleEditorPhotos = async () => {
+    if (!page) return;
+    const editorLocale = page.locale || "fr";
+    const poolSource = editorLocale === locale && availablePhotos.length > 0
+      ? availablePhotos
+      : await loadAvailablePhotos(editorLocale);
+    if (poolSource.length === 0) return;
+    const seoPool = [...poolSource.filter((item) => item.folder === "seo Photos")].sort(() => Math.random() - 0.5);
+    const stackPool = [...poolSource.filter((item) => item.folder === "stack")].sort(() => Math.random() - 0.5);
     const combined = [];
     if (seoPool.length > 0) combined.push(seoPool.shift());
     for (const item of [...stackPool, ...seoPool].sort(() => Math.random() - 0.5)) {
@@ -209,7 +244,7 @@ export default function LandingPageManager() {
     }
     const picked = [];
     for (let index = 0; index < 3; index += 1) {
-      const candidate = combined[index] || availablePhotos[index % availablePhotos.length];
+      const candidate = combined[index] || poolSource[index % poolSource.length];
       picked.push({
         src: candidate.src,
         alt: formatSuggestedAlt(candidate, page.location),
@@ -234,9 +269,11 @@ export default function LandingPageManager() {
   const visiblePages = useMemo(() => {
     const query = listQuery.trim().toLowerCase();
     const filtered = pages.filter((item) => {
+      const itemLocale = item.locale || "fr";
       if (statusFilter !== "all" && item.status !== statusFilter) return false;
+      if (localeFilter !== "all" && itemLocale !== localeFilter) return false;
       if (!query) return true;
-      return [item.title, item.keyword, item.location, item.slug, item.heading]
+      return [item.title, itemLocale, item.keyword, item.location, item.slug, item.heading]
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
@@ -253,7 +290,7 @@ export default function LandingPageManager() {
         sensitivity: "base",
       }) * direction;
     });
-  }, [listQuery, pages, sortBy, sortDir, statusFilter]);
+  }, [listQuery, localeFilter, pages, sortBy, sortDir, statusFilter]);
 
   const handleSort = (columnId) => {
     if (sortBy === columnId) {
@@ -298,6 +335,7 @@ export default function LandingPageManager() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        locale,
         keyword,
         location,
         model,
@@ -595,20 +633,42 @@ export default function LandingPageManager() {
               }}
             />
           </Stack>
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
-            {[
-              { id: "all", label: `Toutes (${pages.length})` },
-              { id: "published", label: `Publiées (${pages.filter((item) => item.status === "published").length})` },
-              { id: "draft", label: `Brouillons (${pages.filter((item) => item.status !== "published").length})` },
-            ].map((option) => (
+          <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" spacing={1.5} sx={{ mb: 2 }}>
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+              {[
+                { id: "all", label: `Toutes (${pages.length})` },
+                { id: "published", label: `Publiées (${pages.filter((item) => item.status === "published").length})` },
+                { id: "draft", label: `Brouillons (${pages.filter((item) => item.status !== "published").length})` },
+              ].map((option) => (
+                <Chip
+                  key={option.id}
+                  label={option.label}
+                  color={statusFilter === option.id ? "primary" : "default"}
+                  variant={statusFilter === option.id ? "filled" : "outlined"}
+                  onClick={() => setStatusFilter(option.id)}
+                />
+              ))}
+            </Stack>
+            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               <Chip
-                key={option.id}
-                label={option.label}
-                color={statusFilter === option.id ? "primary" : "default"}
-                variant={statusFilter === option.id ? "filled" : "outlined"}
-                onClick={() => setStatusFilter(option.id)}
+                label="Toutes langues"
+                color={localeFilter === "all" ? "primary" : "default"}
+                variant={localeFilter === "all" ? "filled" : "outlined"}
+                onClick={() => setLocaleFilter("all")}
               />
-            ))}
+              {lpLocales.map((option) => {
+                const count = pages.filter((item) => (item.locale || "fr") === option.id).length;
+                return (
+                  <Chip
+                    key={option.id}
+                    label={`${option.shortLabel} (${count})`}
+                    color={localeFilter === option.id ? "primary" : "default"}
+                    variant={localeFilter === option.id ? "filled" : "outlined"}
+                    onClick={() => setLocaleFilter(option.id)}
+                  />
+                );
+              })}
+            </Stack>
           </Stack>
           {pages.length === 0 ? (
             <Typography variant="body2" color="text.secondary">Aucune LP enregistrée.</Typography>
@@ -637,6 +697,7 @@ export default function LandingPageManager() {
                   {visiblePages.map((item) => {
                     const selected = page?._id === item._id;
                     const published = item.status === "published";
+                    const itemLocale = item.locale || "fr";
                     return (
                       <TableRow
                         key={item._id}
@@ -644,7 +705,7 @@ export default function LandingPageManager() {
                         selected={selected}
                         tabIndex={0}
                         onClick={() => {
-                          setPage(item);
+                          setPage({ ...item, locale: itemLocale });
                           setError("");
                           setNotice("");
                           setModelsUsed([]);
@@ -655,7 +716,7 @@ export default function LandingPageManager() {
                         onKeyDown={(event) => {
                           if (event.key !== "Enter" && event.key !== " ") return;
                           event.preventDefault();
-                          setPage(item);
+                          setPage({ ...item, locale: itemLocale });
                           setError("");
                           setNotice("");
                           setModelsUsed([]);
@@ -670,8 +731,15 @@ export default function LandingPageManager() {
                             {item.title}
                           </Typography>
                           <Typography variant="caption" color="text.secondary" noWrap sx={{ display: "block" }}>
-                            /fr/article/{item.slug}
+                            /{itemLocale}/article/{item.slug}
                           </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            size="small"
+                            label={itemLocale.toUpperCase()}
+                            variant="outlined"
+                          />
                         </TableCell>
                         <TableCell sx={{ maxWidth: 180 }}>
                           <Typography variant="body2" noWrap title={item.keyword}>{item.keyword}</Typography>
@@ -690,7 +758,7 @@ export default function LandingPageManager() {
                           {published && (
                             <IconButton
                               component="a"
-                              href={`/fr/article/${item.slug}`}
+                              href={`/${itemLocale}/article/${item.slug}`}
                               target="_blank"
                               rel="noreferrer"
                               aria-label={`Voir ${item.title}`}
@@ -744,9 +812,32 @@ export default function LandingPageManager() {
               </Typography>
               <Box component="form" onSubmit={generatePage}>
                 <Stack spacing={2}>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ display: "block", mb: 0.75 }}>
+                      Langue de la page
+                    </Typography>
+                    <ToggleButtonGroup
+                      exclusive
+                      fullWidth
+                      size="small"
+                      color="primary"
+                      value={locale}
+                      onChange={(_event, nextLocale) => {
+                        if (nextLocale) setLocale(nextLocale);
+                      }}
+                      aria-label="Langue de génération de la LP"
+                    >
+                      {lpLocales.map((option) => (
+                        <ToggleButton key={option.id} value={option.id}>
+                          {option.label} ({option.shortLabel})
+                        </ToggleButton>
+                      ))}
+                    </ToggleButtonGroup>
+                  </Box>
                   <TextField
                     fullWidth
                     label="Mot-clé ou service"
+                    placeholder={(lpLocales.find((item) => item.id === locale) || lpLocales[0]).keywordHint}
                     value={keyword}
                     onChange={(event) => setKeyword(event.target.value)}
                     required
@@ -755,6 +846,7 @@ export default function LandingPageManager() {
                   <TextField
                     fullWidth
                     label="Localité"
+                    placeholder={(lpLocales.find((item) => item.id === locale) || lpLocales[0]).locationHint}
                     value={location}
                     onChange={(event) => setLocation(event.target.value)}
                     required
@@ -889,15 +981,36 @@ export default function LandingPageManager() {
                     <Box sx={{ minWidth: 0 }}>
                       <Typography variant="h6" fontWeight={800}>Contenu et référencement</Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>
-                        URL : /fr/article/{page.slug}
+                        URL : /{page.locale || "fr"}/article/{page.slug}
                       </Typography>
                     </Box>
-                    <Chip
-                      label={pageStatus === "published" ? "Publiée" : "Brouillon"}
-                      color={pageStatus === "published" ? "success" : "default"}
-                      sx={{ flexShrink: 0 }}
-                    />
+                    <Stack direction="row" spacing={1} alignItems="center" sx={{ flexShrink: 0 }}>
+                      <Chip
+                        size="small"
+                        label={lpLocaleLabelMap[page.locale || "fr"] || "Français"}
+                        variant="outlined"
+                      />
+                      <Chip
+                        label={pageStatus === "published" ? "Publiée" : "Brouillon"}
+                        color={pageStatus === "published" ? "success" : "default"}
+                      />
+                    </Stack>
                   </Stack>
+                  <FormControl fullWidth size="small">
+                    <InputLabel id="lp-editor-locale-label">Langue de la page</InputLabel>
+                    <Select
+                      labelId="lp-editor-locale-label"
+                      label="Langue de la page"
+                      value={page.locale || "fr"}
+                      onChange={(event) => updatePage({ locale: event.target.value })}
+                    >
+                      {lpLocales.map((option) => (
+                        <MenuItem key={option.id} value={option.id}>
+                          {option.label} ({option.shortLabel})
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
                   <TextField fullWidth label="Titre SEO" value={page.title} onChange={(event) => updatePage({ title: event.target.value })} required inputProps={{ maxLength: 180 }} />
                   <TextField fullWidth label="Description SEO" value={page.description} onChange={(event) => updatePage({ description: event.target.value })} required multiline minRows={2} inputProps={{ maxLength: 320 }} />
                   <TextField fullWidth label="Titre principal (H1)" value={page.heading} onChange={(event) => updatePage({ heading: event.target.value })} required inputProps={{ maxLength: 180 }} />
@@ -1172,7 +1285,7 @@ export default function LandingPageManager() {
                       variant="outlined"
                       startIcon={<RefreshRounded />}
                       disabled={photosLoading}
-                      onClick={loadAvailablePhotos}
+                      onClick={() => loadAvailablePhotos(page.locale || "fr")}
                     >
                       Actualiser
                     </Button>
@@ -1286,7 +1399,7 @@ export default function LandingPageManager() {
               {pageStatus === "published" && (
                 <Button
                   component="a"
-                  href={`/fr/article/${page.slug}`}
+                  href={`/${page.locale || "fr"}/article/${page.slug}`}
                   target="_blank"
                   rel="noreferrer"
                   startIcon={<OpenInNewRounded />}
@@ -1317,7 +1430,7 @@ export default function LandingPageManager() {
               size="small"
               startIcon={<RefreshRounded />}
               disabled={photosLoading}
-              onClick={loadAvailablePhotos}
+              onClick={() => loadAvailablePhotos(pickerTarget?.mode === "editor" ? page?.locale || "fr" : locale)}
             >
               Actualiser
             </Button>

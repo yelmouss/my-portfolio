@@ -50,20 +50,20 @@ const copy = {
     empty: "No news is available right now.",
     rateLimitedNote: "Some previews display the Yelmouss mascot due to a temporary API rate limit.",
   },
-  ar: {
-    allTab: "كل الأخبار",
-    technology: "أخبار التكنولوجيا",
-    morocco: "أخبار المغرب",
-    loadedCount: (count) => `${count} مقالات معروضة`,
-    loadMore: "عرض المزيد",
-    loadingMore: "جارٍ التحميل...",
-    endOfFeed: "تم تحميل جميع الأخبار المتاحة في هذا القسم.",
-    loadError: "تعذر تحميل المزيد من الأخبار حاليًا.",
-    retry: "إعادة المحاولة",
-    readArticle: "اقرأ المقال",
-    unavailable: "خلاصة الأخبار غير متاحة مؤقتًا.",
-    empty: "لا توجد أخبار متاحة حاليًا.",
-    rateLimitedNote: "تظهر بعض المعاينات بشعار Yelmouss بسبب حد مؤقت في واجهة الأخبار.",
+  it: {
+    allTab: "Tutte le notizie",
+    technology: "Notizie tech",
+    morocco: "Notizie dal Marocco",
+    loadedCount: (count) => `${count} articol${count === 1 ? "o" : "i"} mostrat${count === 1 ? "o" : "i"}`,
+    loadMore: "Mostra altri",
+    loadingMore: "Caricamento...",
+    endOfFeed: "Hai raggiunto la fine delle notizie disponibili per questo feed.",
+    loadError: "Impossibile caricare altri articoli al momento.",
+    retry: "Riprova",
+    readArticle: "Leggi l'articolo",
+    unavailable: "Il feed delle notizie è temporaneamente non disponibile.",
+    empty: "Nessuna notizia disponibile al momento.",
+    rateLimitedNote: "Alcune anteprime mostrano la mascotte Yelmouss a causa di un limite temporaneo dell'API.",
   },
 };
 
@@ -452,7 +452,7 @@ export default function NewsExplorer({ locale, initialFeeds }) {
           WebkitBackdropFilter: "blur(14px)",
         }}
       >
-        <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
+        <Stack direction={{ xs: "column", sm: "row" }} flexWrap="wrap" alignItems={{ xs: "stretch", sm: "center" }} gap={1}>
           {tabs.map(({ key, label, count, icon: TabIcon }) => {
             const active = activeView === key;
             return (
@@ -464,10 +464,12 @@ export default function NewsExplorer({ locale, initialFeeds }) {
                 onClick={() => setActiveView(key)}
                 sx={{
                   gap: 1,
-                  minHeight: 40,
+                  width: { xs: "100%", sm: "auto" },
+                  minHeight: 44,
                   borderRadius: 999,
                   px: 2,
                   fontWeight: 700,
+                  justifyContent: "center",
                 }}
               >
                 <TabIcon fontSize="small" aria-hidden="true" />

@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 const copy = {
   fr: { back: "Tous les articles", sources: "Pour aller plus loin" },
   en: { back: "All articles", sources: "Further reading" },
-  ar: { back: "كل المقالات", sources: "للمزيد من القراءة" },
+  it: { back: "Tutti gli articoli", sources: "Per approfondire" },
 };
 
 export function generateStaticParams() {
@@ -60,7 +60,7 @@ export default async function ArticlePage({ params }) {
   const content = publishedArticle
     ? publishedArticle
     : legacyArticle.content[locale];
-  const text = copy[locale];
+  const text = copy[locale] || copy.fr;
   const blocks = publishedArticle
     ? publishedArticle.blocks
     : content.sections.flatMap((section) => [

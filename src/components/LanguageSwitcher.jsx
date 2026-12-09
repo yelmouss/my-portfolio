@@ -1,11 +1,11 @@
-import { FR, GB, SA } from "country-flag-icons/react/3x2";
+import { FR, GB, IT } from "country-flag-icons/react/3x2";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
-const flags = { fr: FR, en: GB, ar: SA };
+const flags = { fr: FR, en: GB, it: IT };
 
 export default function LanguageSwitcher({ label, languages }) {
   return (

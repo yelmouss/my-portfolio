@@ -15,7 +15,7 @@ const ArticleBlockSchema = new mongoose.Schema(
 const ArticleSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, trim: true, lowercase: true, maxlength: 120 },
-    locale: { type: String, required: true, enum: ["fr", "en", "ar"] },
+    locale: { type: String, required: true, enum: ["fr", "en", "it"] },
     title: { type: String, required: true, trim: true, maxlength: 180 },
     description: { type: String, required: true, trim: true, maxlength: 320 },
     category: { type: String, required: true, trim: true, maxlength: 80 },

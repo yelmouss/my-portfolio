@@ -1,6 +1,8 @@
 import GeneratedLandingPage from "@/models/GeneratedLandingPage";
+import { routing } from "@/i18n/routing";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
+  ensureLandingPageIndexes,
   landingPageCopySimilarity,
   pickLandingPagePhotos,
   validateLandingPageInput,
@@ -34,6 +36,7 @@ function slugify(value) {
 }
 
 async function runGeneration({
+  locale,
   keyword,
   location,
   requestedModel,
@@ -48,15 +51,20 @@ async function runGeneration({
   });
 
   await connectToDatabase();
+  await ensureLandingPageIndexes();
   const existingPages = await GeneratedLandingPage.find({})
-    .select("slug keyword location title heading intro sections faqs status")
+    .select("slug locale keyword location title heading intro sections faqs status")
     .lean();
-  const existingStaticPages = [
-    ...nationalKeywordPages.map(({ slug }) => getNationalPage(slug)),
-    ...localCities.map(({ slug }) => getCityPage(slug)),
-  ];
+  const sameLocalePages = existingPages.filter((page) => (page.locale || "fr") === locale);
+  const existingStaticPages =
+    locale === "fr"
+      ? [
+          ...nationalKeywordPages.map(({ slug }) => getNationalPage(slug)),
+          ...localCities.map(({ slug }) => getCityPage(slug)),
+        ]
+      : [];
   const existingTopics = [
-    ...existingPages
+    ...sameLocalePages
       .filter((page) => page.status === "published")
       .map(({ keyword: pageKeyword, location: pageLocation, title }) => ({
         keyword: pageKeyword,
@@ -72,6 +80,7 @@ async function runGeneration({
   onProgress?.({ percent: 5, message: "Pages existantes chargées." });
 
   const { copy, usedModels, failedModels } = await generateLandingPageCopy({
+    locale,
     keyword,
     location,
     existingTopics,
@@ -97,14 +106,16 @@ async function runGeneration({
   onProgress?.({ percent: 90, message: "Vérification de l’originalité du texte…" });
   const pageCopy = {
     ...copy,
+    locale,
     keyword,
     location,
-    photos: pickLandingPagePhotos({ location, count: 3, preferredSources: preferredPhotos }),
+    photos: pickLandingPagePhotos({ location, count: 3, preferredSources: preferredPhotos, locale }),
     status: "draft",
   };
+  const draftSlug = locale === "en" ? "draft" : locale === "it" ? "bozza" : "brouillon";
   const validated = validateLandingPageInput({
     ...pageCopy,
-    slug: "brouillon",
+    slug: draftSlug,
   });
   if (validated.error) {
     return {
@@ -114,7 +125,7 @@ async function runGeneration({
     };
   }
 
-  const similarPage = [...existingPages, ...existingStaticPages].find(
+  const similarPage = [...sameLocalePages, ...existingStaticPages].find(
     (page) => landingPageCopySimilarity(pageCopy, page) >= 0.52,
   );
   if (similarPage) {
@@ -125,10 +136,12 @@ async function runGeneration({
     };
   }
 
+  const fallbackBaseSlug =
+    locale === "en" ? "landing-page" : locale === "it" ? "pagina-locale" : "page-locale";
   const baseSlug =
     `${slugify(keyword)}-${slugify(location)}`.slice(0, 160).replace(/-+$/, "") ||
-    "page-locale";
-  const existingSlugs = new Set(existingPages.map((page) => page.slug));
+    fallbackBaseSlug;
+  const existingSlugs = new Set(sameLocalePages.map((page) => page.slug));
   let slug = baseSlug;
   let suffix = 2;
   while (existingSlugs.has(slug)) {
@@ -216,6 +229,15 @@ export async function POST(request) {
   } catch {
     return json({ error: "Le corps de la requête doit être un JSON valide." }, 400);
   }
+  const locale =
+    input?.locale === undefined || input?.locale === null || input?.locale === ""
+      ? routing.defaultLocale
+      : typeof input.locale === "string"
+        ? input.locale.trim().toLowerCase()
+        : "";
+  if (!routing.locales.includes(locale)) {
+    return json({ error: "Langue invalide : choisissez fr, en ou it." }, 400);
+  }
   const keyword = typeof input?.keyword === "string" ? input.keyword.trim() : "";
   const location = typeof input?.location === "string" ? input.location.trim() : "";
   const requestedModel = typeof input?.model === "string" ? input.model.trim() : "";
@@ -236,6 +258,7 @@ export async function POST(request) {
   if (requestedModel) {
     try {
       const outcome = await runGeneration({
+        locale,
         keyword,
         location,
         requestedModel,
@@ -265,6 +288,7 @@ export async function POST(request) {
   return progressResponse(async (send) => {
     try {
       const outcome = await runGeneration({
+        locale,
         keyword,
         location,
         requestedModel: "",

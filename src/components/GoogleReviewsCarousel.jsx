@@ -15,7 +15,7 @@ const MAX_REVIEWS = 15;
 const labels = {
   fr: { prev: "Avis précédents", next: "Avis suivants" },
   en: { prev: "Previous reviews", next: "Next reviews" },
-  ar: { prev: "الآراء السابقة", next: "الآراء التالية" },
+  it: { prev: "Recensioni precedenti", next: "Recensioni successive" },
 };
 
 export default function GoogleReviewsCarousel({ locale, reviews }) {

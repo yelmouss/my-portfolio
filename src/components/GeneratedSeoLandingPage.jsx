@@ -10,10 +10,101 @@ import Typography from "@mui/material/Typography";
 import ContactActions from "@/components/ContactActions";
 import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import { selectFallbackDocResources, selectInternalPillarLinks } from "@/lib/landing-page-links";
+import { localCities } from "@/lib/local-seo-pages";
 import { siteName, siteUrl } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/structured-data";
 
 const MARKDOWN_LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const IN_LANGUAGE = { fr: "fr-MA", en: "en", it: "it-IT" };
+const DATE_LOCALE = { fr: "fr-FR", en: "en-US", it: "it-IT" };
+const MOROCCAN_CITY_NAMES = new Set(
+  localCities.map((city) =>
+    city.name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase(),
+  ),
+);
+
+const UI_COPY = {
+  fr: {
+    breadcrumbAria: "Fil d’Ariane",
+    home: "Accueil",
+    siteMap: "Plan du site",
+    updatedPrefix: (dateLabel, location) => `Mis à jour le ${dateLabel} · ${location} et à distance`,
+    callPrefix: "Appeler",
+    whatsappLabel: "Écrire sur WhatsApp",
+    whatsappMessage: (keyword, location) =>
+      `Bonjour, je souhaite discuter d’un projet ${keyword} à ${location}.`,
+    highlightsTitle: (location) => `En bref : points clés (${location})`,
+    photosAria: "Photos, projets et technologies",
+    faqTitle: "Questions fréquentes",
+    resourcesTitle: "Documentation et ressources techniques de référence",
+    internalTitle: "Services et pages complémentaires",
+    allLocalPages: "Toutes les pages locales et services (Plan du site)",
+    ctaTitle: "Parlons de votre projet",
+    ctaBody:
+      "Présentez votre besoin et les fonctions prioritaires. Nous pourrons convenir d’un premier échange pour clarifier le périmètre et les prochaines étapes.",
+    ctaButton: "Formulaire de contact",
+  },
+  en: {
+    breadcrumbAria: "Breadcrumb",
+    home: "Home",
+    siteMap: "Site map",
+    updatedPrefix: (dateLabel, location) => `Updated ${dateLabel} · ${location} & remote`,
+    callPrefix: "Call",
+    whatsappLabel: "Chat on WhatsApp",
+    whatsappMessage: (keyword, location) =>
+      `Hello, I would like to discuss a ${keyword} project in ${location}.`,
+    highlightsTitle: (location) => `At a glance: key takeaways (${location})`,
+    photosAria: "Photos, projects and technologies",
+    faqTitle: "Frequently asked questions",
+    resourcesTitle: "Technical documentation and reference resources",
+    internalTitle: "Related services and pages",
+    allLocalPages: "All local and service pages (Site map)",
+    ctaTitle: "Let's discuss your project",
+    ctaBody:
+      "Share your goals and priority features. We can schedule an initial conversation to clarify the scope and next steps.",
+    ctaButton: "Contact form",
+  },
+  it: {
+    breadcrumbAria: "Percorso di navigazione",
+    home: "Home",
+    siteMap: "Mappa del sito",
+    updatedPrefix: (dateLabel, location) => `Aggiornato il ${dateLabel} · ${location} e da remoto`,
+    callPrefix: "Chiama",
+    whatsappLabel: "Scrivimi su WhatsApp",
+    whatsappMessage: (keyword, location) =>
+      `Ciao, vorrei parlare di un progetto ${keyword} a ${location}.`,
+    highlightsTitle: (location) => `In breve: punti chiave (${location})`,
+    photosAria: "Foto, progetti e tecnologie",
+    faqTitle: "Domande frequenti",
+    resourcesTitle: "Documentazione e risorse tecniche di riferimento",
+    internalTitle: "Servizi e pagine correlate",
+    allLocalPages: "Tutte le pagine locali e i servizi (Mappa del sito)",
+    ctaTitle: "Parliamo del tuo progetto",
+    ctaBody:
+      "Raccontami le tue esigenze e le funzionalità prioritarie. Possiamo fissare un primo confronto per definire ambito e prossimi passi.",
+    ctaButton: "Modulo di contatto",
+  },
+};
+
+function isMoroccanLocation(location) {
+  const normalized = String(location || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+  if (!normalized) return false;
+  if (
+    normalized.includes("maroc") ||
+    normalized.includes("morocco") ||
+    normalized.includes("marocco")
+  ) {
+    return true;
+  }
+  return MOROCCAN_CITY_NAMES.has(normalized);
+}
 
 function renderRichText(text) {
   if (typeof text !== "string" || !text.includes("](")) return text;
@@ -68,30 +159,49 @@ function renderRichText(text) {
   return nodes.length > 0 ? nodes : text;
 }
 
-function formatDateFr(value) {
+function formatDate(value, locale) {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale] || "fr-FR", {
     day: "numeric",
     month: "long",
     year: "numeric",
   }).format(date);
 }
 
-export default function GeneratedSeoLandingPage({ page, phone, relatedPages = [] }) {
-  const pageUrl = `${siteUrl}/fr/article/${page.slug}`;
+export default function GeneratedSeoLandingPage({
+  page,
+  locale: propLocale,
+  phone,
+  relatedPages = [],
+}) {
+  const locale = UI_COPY[propLocale || page.locale] ? propLocale || page.locale : "fr";
+  const copy = UI_COPY[locale];
+  const inLanguage = IN_LANGUAGE[locale] || "fr-MA";
+  const pageUrl = `${siteUrl}/${locale}/article/${page.slug}`;
   const personId = `${siteUrl}/#person`;
   const businessId = `${siteUrl}/#business`;
   const websiteId = `${siteUrl}/#website`;
   const resources =
     Array.isArray(page.resources) && page.resources.length > 0
       ? page.resources
-      : selectFallbackDocResources(page.keyword, 4);
+      : selectFallbackDocResources(page.keyword, 4, locale);
   const highlights = Array.isArray(page.highlights) ? page.highlights : [];
-  const internalLinks = selectInternalPillarLinks(page.keyword, 4);
-  const updatedLabel = formatDateFr(page.updatedAt || page.publishedAt);
+  const internalLinks = selectInternalPillarLinks(page.keyword, 4, locale);
+  const updatedLabel = formatDate(page.updatedAt || page.publishedAt, locale);
   const firstPhoto = page.photos?.[0];
+  const moroccanTarget = isMoroccanLocation(page.location);
+  const areaServed = moroccanTarget
+    ? [
+        { "@type": "City", name: page.location, containedInPlace: { "@type": "Country", name: "Morocco" } },
+        { "@type": "Country", name: "Morocco" },
+      ]
+    : [
+        { "@type": "Place", name: page.location },
+        { "@type": "Country", name: "Morocco" },
+        "Worldwide",
+      ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -101,7 +211,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
         "@id": websiteId,
         url: siteUrl,
         name: siteName,
-        inLanguage: "fr-MA",
+        inLanguage,
         publisher: { "@id": businessId },
       },
       {
@@ -122,17 +232,14 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
         founder: { "@id": personId },
         telephone: phone,
         address: { "@type": "PostalAddress", addressLocality: "Rabat", addressCountry: "MA" },
-        areaServed: [
-          { "@type": "City", name: page.location, containedInPlace: { "@type": "Country", name: "Maroc" } },
-          { "@type": "Country", name: "Maroc" },
-        ],
+        areaServed,
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Accueil", item: `${siteUrl}/fr` },
-          { "@type": "ListItem", position: 2, name: "Plan du site", item: `${siteUrl}/fr/plan-du-site` },
+          { "@type": "ListItem", position: 1, name: copy.home, item: `${siteUrl}/${locale}` },
+          { "@type": "ListItem", position: 2, name: copy.siteMap, item: `${siteUrl}/${locale}/plan-du-site` },
           { "@type": "ListItem", position: 3, name: page.heading, item: pageUrl },
         ],
       },
@@ -142,7 +249,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
         url: pageUrl,
         name: page.title,
         description: page.description,
-        inLanguage: "fr-MA",
+        inLanguage,
         isPartOf: { "@id": websiteId },
         about: { "@id": `${pageUrl}#service` },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
@@ -154,7 +261,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
           cssSelector: ["h1", "[data-geo-summary='true']"],
         },
         significantLink: [
-          `${siteUrl}/fr/contact`,
+          `${siteUrl}/${locale}/contact`,
           ...resources.map((resource) => resource.url),
         ],
       },
@@ -165,20 +272,17 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
         serviceType: page.keyword,
         description: page.description,
         provider: { "@id": businessId },
-        areaServed: [
-          { "@type": "City", name: page.location, containedInPlace: { "@type": "Country", name: "Maroc" } },
-          { "@type": "Country", name: "Maroc" },
-        ],
+        areaServed,
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: `${siteUrl}/fr/contact`,
-          availableLanguage: ["fr", "en", "ar"],
+          serviceUrl: `${siteUrl}/${locale}/contact`,
+          availableLanguage: ["fr", "en", "it"],
         },
       },
       {
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
-        inLanguage: "fr-MA",
+        inLanguage,
         mainEntity: page.faqs.map(({ question, answer }) => ({
           "@type": "Question",
           name: question,
@@ -192,14 +296,14 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <Container component="main" maxWidth="md" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 10, md: 14 } }}>
-        <Box component="nav" aria-label="Fil d’Ariane" sx={{ mb: 3 }}>
+        <Box component="nav" aria-label={copy.breadcrumbAria} sx={{ mb: 3 }}>
           <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} sx={{ typography: "body2", color: "text.secondary" }}>
-            <Link href="/fr" className="text-inherit hover:underline">
-              Accueil
+            <Link href={`/${locale}`} className="text-inherit hover:underline">
+              {copy.home}
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/fr/plan-du-site" className="text-inherit hover:underline">
-              Plan du site
+            <Link href={`/${locale}/plan-du-site`} className="text-inherit hover:underline">
+              {copy.siteMap}
             </Link>
             <span aria-hidden="true">/</span>
             <Typography component="span" variant="body2" color="text.primary">
@@ -210,7 +314,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
 
         <Box component="header" sx={{ mb: { xs: 6, md: 8 } }}>
           <Typography variant="overline" color="primary">
-            {page.keyword} · {page.location}, Maroc
+            {page.keyword} · {page.location}
           </Typography>
           <Typography component="h1" variant="h1" sx={{ fontSize: { xs: "2.4rem", md: "4rem" }, lineHeight: 1.1, my: 2 }}>
             {page.heading}
@@ -220,14 +324,14 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
           </Typography>
           {updatedLabel && (
             <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 3 }}>
-              Mis à jour le {updatedLabel} · Intervention à {page.location} et partout au Maroc
+              {copy.updatedPrefix(updatedLabel, page.location)}
             </Typography>
           )}
           <ContactActions
             phone={phone}
-            callLabel={`Appeler ${phone}`}
-            whatsappLabel="Écrire sur WhatsApp"
-            whatsappMessage={`Bonjour, je souhaite discuter d’un projet ${page.keyword} à ${page.location}.`}
+            callLabel={`${copy.callPrefix} ${phone}`}
+            whatsappLabel={copy.whatsappLabel}
+            whatsappMessage={copy.whatsappMessage(page.keyword, page.location)}
           />
         </Box>
 
@@ -246,7 +350,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
             }}
           >
             <Typography id="lp-highlights-title" component="h2" variant="h6" sx={{ mb: 1.5, fontWeight: 800 }}>
-              En bref : points clés ({page.location})
+              {copy.highlightsTitle(page.location)}
             </Typography>
             <Box component="ul" sx={{ m: 0, pl: 2.5, display: "grid", gap: 1 }}>
               {highlights.map((item) => (
@@ -260,7 +364,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
 
         <Box
           component="section"
-          aria-label="Photos, projets et technologies"
+          aria-label={copy.photosAria}
           sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2, mb: { xs: 8, md: 10 } }}
         >
           {page.photos.map((photo, index) => (
@@ -294,7 +398,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
 
         <Box component="section" aria-labelledby="generated-faq-title" sx={{ mt: { xs: 7, md: 9 } }}>
           <Typography id="generated-faq-title" component="h2" variant="h4" sx={{ mb: 3, fontWeight: 800 }}>
-            Questions fréquentes
+            {copy.faqTitle}
           </Typography>
           <Stack spacing={3}>
             {page.faqs.map(({ question, answer }) => (
@@ -313,7 +417,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
             sx={{ mt: { xs: 7, md: 9 }, pt: 4, borderTop: 1, borderColor: "divider" }}
           >
             <Typography id="lp-resources-title" component="h2" variant="h5" sx={{ mb: 2, fontWeight: 800 }}>
-              Documentation et ressources techniques de référence
+              {copy.resourcesTitle}
             </Typography>
             <Box component="ul" sx={{ m: 0, pl: 2.5, display: "grid", gap: 1.5 }}>
               {resources.map((resource) => (
@@ -338,7 +442,7 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
           sx={{ mt: 6, pt: 4, borderTop: 1, borderColor: "divider" }}
         >
           <Typography id="lp-internal-links-title" component="h2" variant="h5" sx={{ mb: 2, fontWeight: 800 }}>
-            Services et pages complémentaires
+            {copy.internalTitle}
           </Typography>
           <Box component="ul" sx={{ m: 0, pl: 2.5, display: "grid", gap: 1 }}>
             {internalLinks.map((item) => (
@@ -348,40 +452,43 @@ export default function GeneratedSeoLandingPage({ page, phone, relatedPages = []
                 </Link>
               </Box>
             ))}
-            {relatedPages.map((related) => (
-              <Box component="li" key={related.slug}>
-                <Link href={`/fr/article/${related.slug}`} className="text-[var(--primary)] hover:underline">
-                  {related.title}
-                </Link>
-              </Box>
-            ))}
+            {relatedPages.map((related) => {
+              const relatedLocale = related.locale || locale;
+              return (
+                <Box component="li" key={`${relatedLocale}-${related.slug}`}>
+                  <Link href={`/${relatedLocale}/article/${related.slug}`} className="text-[var(--primary)] hover:underline">
+                    {related.title}
+                  </Link>
+                </Box>
+              );
+            })}
             <Box component="li">
-              <Link href="/fr/plan-du-site" className="text-[var(--primary)] hover:underline">
-                Toutes les pages locales et services (Plan du site)
+              <Link href={`/${locale}/plan-du-site`} className="text-[var(--primary)] hover:underline">
+                {copy.allLocalPages}
               </Link>
             </Box>
           </Box>
         </Box>
 
         <Box sx={{ mt: { xs: 8, md: 10 } }}>
-          <GoogleReviewsSection locale="fr" />
+          <GoogleReviewsSection locale={locale} />
         </Box>
 
         <Box component="section" sx={{ mt: 6, p: { xs: 3, md: 5 }, borderRadius: 3, bgcolor: "action.hover" }}>
           <Typography component="h2" variant="h4" sx={{ mb: 2, fontWeight: 800 }}>
-            Parlons de votre projet
+            {copy.ctaTitle}
           </Typography>
           <Typography color="text.secondary" sx={{ lineHeight: 1.8, mb: 3 }}>
-            Présentez votre besoin et les fonctions prioritaires. Nous pourrons convenir d’un premier échange pour clarifier le périmètre et les prochaines étapes.
+            {copy.ctaBody}
           </Typography>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
             <ContactActions
               phone={phone}
-              callLabel={`Appeler ${phone}`}
-              whatsappLabel="Écrire sur WhatsApp"
-              whatsappMessage={`Bonjour, je souhaite discuter d’un projet ${page.keyword} à ${page.location}.`}
+              callLabel={`${copy.callPrefix} ${phone}`}
+              whatsappLabel={copy.whatsappLabel}
+              whatsappMessage={copy.whatsappMessage(page.keyword, page.location)}
             />
-            <Button href="/fr/contact" variant="contained">Formulaire de contact</Button>
+            <Button component={Link} href={`/${locale}/contact`} variant="contained">{copy.ctaButton}</Button>
           </Stack>
         </Box>
       </Container>

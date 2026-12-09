@@ -78,7 +78,7 @@ export default async function AboutPage({ params }) {
         certifications={certifications}
         stack={stack}
         technologies={technologies}
-        editorial={editorialCopy[locale].about}
+        editorial={(editorialCopy[locale] || editorialCopy.fr).about}
       />
     </>
   );

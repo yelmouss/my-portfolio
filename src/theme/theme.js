@@ -22,7 +22,7 @@ export const getTheme = (mode) =>
       borderRadius: 14,
     },
     typography: {
-      fontFamily: "var(--font-geist-sans), var(--font-noto-arabic), sans-serif",
+      fontFamily: "var(--font-geist-sans), sans-serif",
       h1: { fontWeight: 700, letterSpacing: "-0.04em" },
       h2: { fontWeight: 700, letterSpacing: "-0.03em" },
       h3: { fontWeight: 600 },

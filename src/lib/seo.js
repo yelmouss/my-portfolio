@@ -9,7 +9,7 @@ export const siteUrl =
     : configuredSiteUrl || productionSiteUrl;
 export const siteName = "Yelmouss";
 
-const ogLocales = { fr: "fr_MA", en: "en_US", ar: "ar_MA" };
+const ogLocales = { fr: "fr_MA", en: "en_US", it: "it_IT" };
 
 export function localizedPath(locale, path = "") {
   return `/${locale}${path}`;

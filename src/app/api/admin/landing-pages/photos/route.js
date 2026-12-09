@@ -1,3 +1,4 @@
+import { routing } from "@/i18n/routing";
 import { getAvailableLandingPagePhotos } from "@/lib/generated-landing-pages";
 import { getAdminSession } from "@/lib/require-admin";
 
@@ -10,9 +11,11 @@ function json(data, status = 200) {
   });
 }
 
-export async function GET() {
+export async function GET(request) {
   if (!(await getAdminSession())) return json({ error: "Unauthorized." }, 401);
 
-  const photos = getAvailableLandingPagePhotos();
+  const requestedLocale = request.nextUrl?.searchParams?.get("locale") || routing.defaultLocale;
+  const locale = routing.locales.includes(requestedLocale) ? requestedLocale : routing.defaultLocale;
+  const photos = getAvailableLandingPagePhotos(locale);
   return json({ photos });
 }
