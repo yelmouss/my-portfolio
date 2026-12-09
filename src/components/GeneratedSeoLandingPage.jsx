@@ -488,7 +488,7 @@ export default function GeneratedSeoLandingPage({
               whatsappLabel={copy.whatsappLabel}
               whatsappMessage={copy.whatsappMessage(page.keyword, page.location)}
             />
-            <Button component={Link} href={`/${locale}/contact`} variant="contained">{copy.ctaButton}</Button>
+            <Button href={`/${locale}/contact`} variant="contained">{copy.ctaButton}</Button>
           </Stack>
         </Box>
       </Container>
