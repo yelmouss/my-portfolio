@@ -375,7 +375,7 @@ const INTERNAL_PILLAR_DATA = [
   },
   {
     path: "/about",
-    topics: ["a propos", "about", "chi sono", "parcours", "developpeur", "developer", "sviluppatore"],
+    topics: ["a propos", "about", "chi sono", "parcours", "developpeur", "developer", "sviluppatore", "workforce", "wfm", "planner", "manager", "analyst", "formateur", "instructor", "project", "chef de projet"],
     label: {
       fr: "À propos de Yassine EL MOUSS",
       en: "About Yassine EL MOUSS",
@@ -454,14 +454,24 @@ export function selectFallbackDocResources(keyword, count = 4, locale = "fr") {
   }));
 }
 
-export function selectInternalPillarLinks(keyword, count = 4, locale = "fr") {
+export function selectInternalPillarLinks(keyword, count = 4, locale = "fr", pageType = "service") {
   const normalized = normalizeText(keyword);
   const links = getInternalPillarLinks(locale);
   const scored = links.map((item, index) => {
-    const score = item.topics.reduce(
+    let score = item.topics.reduce(
       (sum, topic) => (normalized.includes(topic) ? sum + 2 : sum),
       0,
     );
+    const isAbout = item.href.endsWith("/about");
+    const isBlog = item.href.endsWith("/blog");
+    const isSitemap = item.href.endsWith("/plan-du-site");
+    if (pageType === "role") {
+      if (isAbout) score += 8;
+      if (isBlog || isSitemap) score += 4;
+    } else if (pageType === "article") {
+      if (isBlog) score += 8;
+      if (isAbout || isSitemap) score += 4;
+    }
     return { item, score, index };
   });
 

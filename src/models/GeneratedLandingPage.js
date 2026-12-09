@@ -40,8 +40,9 @@ const GeneratedLandingPageSchema = new mongoose.Schema(
   {
     slug: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
     locale: { type: String, enum: ["fr", "en", "it"], default: "fr", required: true },
+    pageType: { type: String, enum: ["service", "role", "article"], default: "service", required: true },
     keyword: { type: String, required: true, trim: true, maxlength: 120 },
-    location: { type: String, required: true, trim: true, maxlength: 100 },
+    location: { type: String, default: "", trim: true, maxlength: 100 },
     title: { type: String, required: true, trim: true, maxlength: 180 },
     description: { type: String, required: true, trim: true, maxlength: 320 },
     heading: { type: String, required: true, trim: true, maxlength: 180 },
@@ -62,6 +63,7 @@ const GeneratedLandingPageSchema = new mongoose.Schema(
 
 GeneratedLandingPageSchema.index({ slug: 1, locale: 1 }, { unique: true });
 GeneratedLandingPageSchema.index({ locale: 1, status: 1, publishedAt: -1 });
+GeneratedLandingPageSchema.index({ pageType: 1, locale: 1, status: 1, publishedAt: -1 });
 
 export default mongoose.models.GeneratedLandingPage ||
   mongoose.model("GeneratedLandingPage", GeneratedLandingPageSchema);

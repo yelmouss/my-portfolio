@@ -64,15 +64,66 @@ function formatPhotoSourceLabel(src) {
 }
 
 const lpLocales = [
-  { id: "fr", label: "Français", shortLabel: "FR", keywordHint: "Ex. : Développeur Next.js", locationHint: "Ex. : Casablanca" },
-  { id: "en", label: "English", shortLabel: "EN", keywordHint: "e.g. Custom Software Developer", locationHint: "e.g. Casablanca / Remote" },
-  { id: "it", label: "Italiano", shortLabel: "IT", keywordHint: "Es. : Sviluppatore Next.js", locationHint: "Es. : Milano / Remoto" },
+  { id: "fr", label: "Français", shortLabel: "FR" },
+  { id: "en", label: "English", shortLabel: "EN" },
+  { id: "it", label: "Italiano", shortLabel: "IT" },
 ];
 
 const lpLocaleLabelMap = Object.fromEntries(lpLocales.map((item) => [item.id, item.label]));
 
+const lpPageTypes = [
+  {
+    id: "service",
+    label: "Service",
+    editorLabel: "Service proposé",
+    helper: "Présente un service ou une prestation que vous proposez.",
+    keywordLabel: "Mot-clé ou service",
+    locationLabel: "Localité",
+    locationRequired: true,
+    promptPlaceholder: "Ex. : insister sur Next.js et le e-commerce, ton plus direct, éviter les tarifs.",
+    hints: {
+      fr: { keyword: "Ex. : Développeur Next.js", location: "Ex. : Casablanca" },
+      en: { keyword: "e.g. Custom Software Developer", location: "e.g. Casablanca / Remote" },
+      it: { keyword: "Es. : Sviluppatore Next.js", location: "Es. : Milano / Remoto" },
+    },
+  },
+  {
+    id: "role",
+    label: "Métier",
+    editorLabel: "Métier / Fonction",
+    helper: "Présente une fonction ou un poste que vous pouvez exercer.",
+    keywordLabel: "Métier ou fonction",
+    locationLabel: "Localité ou marché",
+    locationRequired: true,
+    promptPlaceholder: "Ex. : mettre en avant la planification WFM, l'analyse intraday et le pilotage.",
+    hints: {
+      fr: { keyword: "Ex. : Workforce Planner", location: "Ex. : Maroc / À distance" },
+      en: { keyword: "e.g. Workforce Planner", location: "e.g. Remote / EMEA" },
+      it: { keyword: "Es. : Workforce Planner", location: "Es. : Milano / Da remoto" },
+    },
+  },
+  {
+    id: "article",
+    label: "Article",
+    editorLabel: "Article éditorial",
+    helper: "Rédige un article informatif ou un guide pratique.",
+    keywordLabel: "Sujet ou mot-clé de l’article",
+    locationLabel: "Contexte ou localité (facultatif)",
+    locationRequired: false,
+    promptPlaceholder: "Ex. : expliquer les méthodes de prévision et les erreurs fréquentes à éviter.",
+    hints: {
+      fr: { keyword: "Ex. : Optimiser la planification WFM", location: "Ex. : Maroc (facultatif)" },
+      en: { keyword: "e.g. WFM capacity planning guide", location: "e.g. Remote teams (optional)" },
+      it: { keyword: "Es. : Guida alla pianificazione WFM", location: "Es. : Italia (facoltativo)" },
+    },
+  },
+];
+
+const lpPageTypeLabelMap = Object.fromEntries(lpPageTypes.map((item) => [item.id, item.label]));
+
 const pageSortColumns = [
   { id: "title", label: "Titre" },
+  { id: "pageType", label: "Type" },
   { id: "locale", label: "Langue" },
   { id: "keyword", label: "Mot-clé" },
   { id: "location", label: "Localité" },
@@ -98,12 +149,14 @@ function formatSuggestedAlt(photoItem, location) {
 export default function LandingPageManager() {
   const [pages, setPages] = useState([]);
   const [locale, setLocale] = useState("fr");
+  const [pageType, setPageType] = useState("service");
   const [keyword, setKeyword] = useState("");
   const [location, setLocation] = useState("");
   const [customPrompt, setCustomPrompt] = useState("");
   const [listQuery, setListQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [localeFilter, setLocaleFilter] = useState("all");
+  const [typeFilter, setTypeFilter] = useState("all");
   const [sortBy, setSortBy] = useState("updatedAt");
   const [sortDir, setSortDir] = useState("desc");
   const [page, setPage] = useState(null);
@@ -270,10 +323,21 @@ export default function LandingPageManager() {
     const query = listQuery.trim().toLowerCase();
     const filtered = pages.filter((item) => {
       const itemLocale = item.locale || "fr";
+      const itemType = item.pageType || "service";
       if (statusFilter !== "all" && item.status !== statusFilter) return false;
       if (localeFilter !== "all" && itemLocale !== localeFilter) return false;
+      if (typeFilter !== "all" && itemType !== typeFilter) return false;
       if (!query) return true;
-      return [item.title, itemLocale, item.keyword, item.location, item.slug, item.heading]
+      return [
+        item.title,
+        itemLocale,
+        itemType,
+        lpPageTypeLabelMap[itemType],
+        item.keyword,
+        item.location,
+        item.slug,
+        item.heading,
+      ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
@@ -286,11 +350,18 @@ export default function LandingPageManager() {
         const rightTime = new Date(right.updatedAt || 0).getTime();
         return (leftTime - rightTime) * direction;
       }
+      if (sortBy === "pageType") {
+        return String(left.pageType || "service").localeCompare(
+          String(right.pageType || "service"),
+          "fr",
+          { sensitivity: "base" },
+        ) * direction;
+      }
       return String(left[sortBy] || "").localeCompare(String(right[sortBy] || ""), "fr", {
         sensitivity: "base",
       }) * direction;
     });
-  }, [listQuery, localeFilter, pages, sortBy, sortDir, statusFilter]);
+  }, [listQuery, localeFilter, pages, sortBy, sortDir, statusFilter, typeFilter]);
 
   const handleSort = (columnId) => {
     if (sortBy === columnId) {
@@ -336,6 +407,7 @@ export default function LandingPageManager() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         locale,
+        pageType,
         keyword,
         location,
         model,
@@ -633,38 +705,60 @@ export default function LandingPageManager() {
               }}
             />
           </Stack>
-          <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" spacing={1.5} sx={{ mb: 2 }}>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-              {[
-                { id: "all", label: `Toutes (${pages.length})` },
-                { id: "published", label: `Publiées (${pages.filter((item) => item.status === "published").length})` },
-                { id: "draft", label: `Brouillons (${pages.filter((item) => item.status !== "published").length})` },
-              ].map((option) => (
+          <Stack spacing={1.25} sx={{ mb: 2 }}>
+            <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" spacing={1.5}>
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                {[
+                  { id: "all", label: `Toutes (${pages.length})` },
+                  { id: "published", label: `Publiées (${pages.filter((item) => item.status === "published").length})` },
+                  { id: "draft", label: `Brouillons (${pages.filter((item) => item.status !== "published").length})` },
+                ].map((option) => (
+                  <Chip
+                    key={option.id}
+                    label={option.label}
+                    color={statusFilter === option.id ? "primary" : "default"}
+                    variant={statusFilter === option.id ? "filled" : "outlined"}
+                    onClick={() => setStatusFilter(option.id)}
+                  />
+                ))}
+              </Stack>
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                 <Chip
-                  key={option.id}
-                  label={option.label}
-                  color={statusFilter === option.id ? "primary" : "default"}
-                  variant={statusFilter === option.id ? "filled" : "outlined"}
-                  onClick={() => setStatusFilter(option.id)}
+                  label="Toutes langues"
+                  color={localeFilter === "all" ? "primary" : "default"}
+                  variant={localeFilter === "all" ? "filled" : "outlined"}
+                  onClick={() => setLocaleFilter("all")}
                 />
-              ))}
+                {lpLocales.map((option) => {
+                  const count = pages.filter((item) => (item.locale || "fr") === option.id).length;
+                  return (
+                    <Chip
+                      key={option.id}
+                      label={`${option.shortLabel} (${count})`}
+                      color={localeFilter === option.id ? "primary" : "default"}
+                      variant={localeFilter === option.id ? "filled" : "outlined"}
+                      onClick={() => setLocaleFilter(option.id)}
+                    />
+                  );
+                })}
+              </Stack>
             </Stack>
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               <Chip
-                label="Toutes langues"
-                color={localeFilter === "all" ? "primary" : "default"}
-                variant={localeFilter === "all" ? "filled" : "outlined"}
-                onClick={() => setLocaleFilter("all")}
+                label="Tous types"
+                color={typeFilter === "all" ? "primary" : "default"}
+                variant={typeFilter === "all" ? "filled" : "outlined"}
+                onClick={() => setTypeFilter("all")}
               />
-              {lpLocales.map((option) => {
-                const count = pages.filter((item) => (item.locale || "fr") === option.id).length;
+              {lpPageTypes.map((option) => {
+                const count = pages.filter((item) => (item.pageType || "service") === option.id).length;
                 return (
                   <Chip
                     key={option.id}
-                    label={`${option.shortLabel} (${count})`}
-                    color={localeFilter === option.id ? "primary" : "default"}
-                    variant={localeFilter === option.id ? "filled" : "outlined"}
-                    onClick={() => setLocaleFilter(option.id)}
+                    label={`${option.label} (${count})`}
+                    color={typeFilter === option.id ? "primary" : "default"}
+                    variant={typeFilter === option.id ? "filled" : "outlined"}
+                    onClick={() => setTypeFilter(option.id)}
                   />
                 );
               })}
@@ -698,6 +792,7 @@ export default function LandingPageManager() {
                     const selected = page?._id === item._id;
                     const published = item.status === "published";
                     const itemLocale = item.locale || "fr";
+                    const itemType = item.pageType || "service";
                     return (
                       <TableRow
                         key={item._id}
@@ -705,7 +800,7 @@ export default function LandingPageManager() {
                         selected={selected}
                         tabIndex={0}
                         onClick={() => {
-                          setPage({ ...item, locale: itemLocale });
+                          setPage({ ...item, locale: itemLocale, pageType: itemType, location: item.location || "" });
                           setError("");
                           setNotice("");
                           setModelsUsed([]);
@@ -716,7 +811,7 @@ export default function LandingPageManager() {
                         onKeyDown={(event) => {
                           if (event.key !== "Enter" && event.key !== " ") return;
                           event.preventDefault();
-                          setPage({ ...item, locale: itemLocale });
+                          setPage({ ...item, locale: itemLocale, pageType: itemType, location: item.location || "" });
                           setError("");
                           setNotice("");
                           setModelsUsed([]);
@@ -737,6 +832,14 @@ export default function LandingPageManager() {
                         <TableCell>
                           <Chip
                             size="small"
+                            label={lpPageTypeLabelMap[itemType] || "Service"}
+                            color={itemType === "role" ? "secondary" : itemType === "article" ? "info" : "default"}
+                            variant="outlined"
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            size="small"
                             label={itemLocale.toUpperCase()}
                             variant="outlined"
                           />
@@ -744,7 +847,7 @@ export default function LandingPageManager() {
                         <TableCell sx={{ maxWidth: 180 }}>
                           <Typography variant="body2" noWrap title={item.keyword}>{item.keyword}</Typography>
                         </TableCell>
-                        <TableCell>{item.location}</TableCell>
+                        <TableCell>{item.location || "—"}</TableCell>
                         <TableCell>
                           <Chip
                             size="small"
@@ -812,57 +915,90 @@ export default function LandingPageManager() {
               </Typography>
               <Box component="form" onSubmit={generatePage}>
                 <Stack spacing={2}>
-                  <Box>
-                    <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ display: "block", mb: 0.75 }}>
-                      Langue de la page
-                    </Typography>
-                    <ToggleButtonGroup
-                      exclusive
-                      fullWidth
-                      size="small"
-                      color="primary"
-                      value={locale}
-                      onChange={(_event, nextLocale) => {
-                        if (nextLocale) setLocale(nextLocale);
-                      }}
-                      aria-label="Langue de génération de la LP"
-                    >
-                      {lpLocales.map((option) => (
-                        <ToggleButton key={option.id} value={option.id}>
-                          {option.label} ({option.shortLabel})
-                        </ToggleButton>
-                      ))}
-                    </ToggleButtonGroup>
-                  </Box>
-                  <TextField
-                    fullWidth
-                    label="Mot-clé ou service"
-                    placeholder={(lpLocales.find((item) => item.id === locale) || lpLocales[0]).keywordHint}
-                    value={keyword}
-                    onChange={(event) => setKeyword(event.target.value)}
-                    required
-                    inputProps={{ maxLength: 120 }}
-                  />
-                  <TextField
-                    fullWidth
-                    label="Localité"
-                    placeholder={(lpLocales.find((item) => item.id === locale) || lpLocales[0]).locationHint}
-                    value={location}
-                    onChange={(event) => setLocation(event.target.value)}
-                    required
-                    inputProps={{ maxLength: 100 }}
-                  />
-                  <TextField
-                    fullWidth
-                    label="Instructions pour l’IA (facultatif)"
-                    placeholder="Ex. : insister sur Next.js et le e-commerce, ton plus direct, éviter les tarifs."
-                    value={customPrompt}
-                    onChange={(event) => setCustomPrompt(event.target.value)}
-                    multiline
-                    minRows={3}
-                    inputProps={{ maxLength: 1000 }}
-                    helperText={`${customPrompt.trim().length}/1000 · envoyées avec la demande de génération si vous les renseignez`}
-                  />
+                  {(() => {
+                    const activeType = lpPageTypes.find((item) => item.id === pageType) || lpPageTypes[0];
+                    const hints = activeType.hints[locale] || activeType.hints.fr;
+                    return (
+                      <>
+                        <Box>
+                          <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ display: "block", mb: 0.75 }}>
+                            Type de page
+                          </Typography>
+                          <ToggleButtonGroup
+                            exclusive
+                            fullWidth
+                            size="small"
+                            color="primary"
+                            value={pageType}
+                            onChange={(_event, nextType) => {
+                              if (nextType) setPageType(nextType);
+                            }}
+                            aria-label="Type de page à générer"
+                          >
+                            {lpPageTypes.map((option) => (
+                              <ToggleButton key={option.id} value={option.id}>
+                                {option.label}
+                              </ToggleButton>
+                            ))}
+                          </ToggleButtonGroup>
+                          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.75 }}>
+                            {activeType.helper}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ display: "block", mb: 0.75 }}>
+                            Langue de la page
+                          </Typography>
+                          <ToggleButtonGroup
+                            exclusive
+                            fullWidth
+                            size="small"
+                            color="primary"
+                            value={locale}
+                            onChange={(_event, nextLocale) => {
+                              if (nextLocale) setLocale(nextLocale);
+                            }}
+                            aria-label="Langue de génération de la LP"
+                          >
+                            {lpLocales.map((option) => (
+                              <ToggleButton key={option.id} value={option.id}>
+                                {option.label} ({option.shortLabel})
+                              </ToggleButton>
+                            ))}
+                          </ToggleButtonGroup>
+                        </Box>
+                        <TextField
+                          fullWidth
+                          label={activeType.keywordLabel}
+                          placeholder={hints.keyword}
+                          value={keyword}
+                          onChange={(event) => setKeyword(event.target.value)}
+                          required
+                          inputProps={{ maxLength: 120 }}
+                        />
+                        <TextField
+                          fullWidth
+                          label={activeType.locationLabel}
+                          placeholder={hints.location}
+                          value={location}
+                          onChange={(event) => setLocation(event.target.value)}
+                          required={activeType.locationRequired}
+                          inputProps={{ maxLength: 100 }}
+                        />
+                        <TextField
+                          fullWidth
+                          label="Instructions pour l’IA (facultatif)"
+                          placeholder={activeType.promptPlaceholder}
+                          value={customPrompt}
+                          onChange={(event) => setCustomPrompt(event.target.value)}
+                          multiline
+                          minRows={3}
+                          inputProps={{ maxLength: 1000 }}
+                          helperText={`${customPrompt.trim().length}/1000 · envoyées avec la demande de génération si vous les renseignez`}
+                        />
+                      </>
+                    );
+                  })()}
                   <Box>
                     <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
                       <Typography variant="caption" color="text.secondary" fontWeight={600}>
@@ -963,7 +1099,7 @@ export default function LandingPageManager() {
           <Card variant="outlined">
             <CardContent sx={{ p: { xs: 2.5, md: 5 } }}>
               <Typography color="text.secondary">
-                Renseignez un mot-clé et une localité pour générer une LP, ou sélectionnez une page enregistrée.
+                Choisissez le type (Service, Métier ou Article) et la langue pour générer une page, ou sélectionnez une page enregistrée.
               </Typography>
             </CardContent>
           </Card>
@@ -984,7 +1120,13 @@ export default function LandingPageManager() {
                         URL : /{page.locale || "fr"}/article/{page.slug}
                       </Typography>
                     </Box>
-                    <Stack direction="row" spacing={1} alignItems="center" sx={{ flexShrink: 0 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ flexShrink: 0 }}>
+                      <Chip
+                        size="small"
+                        label={lpPageTypeLabelMap[page.pageType || "service"] || "Service"}
+                        color={(page.pageType || "service") === "role" ? "secondary" : (page.pageType || "service") === "article" ? "info" : "default"}
+                        variant="outlined"
+                      />
                       <Chip
                         size="small"
                         label={lpLocaleLabelMap[page.locale || "fr"] || "Français"}
@@ -996,21 +1138,58 @@ export default function LandingPageManager() {
                       />
                     </Stack>
                   </Stack>
-                  <FormControl fullWidth size="small">
-                    <InputLabel id="lp-editor-locale-label">Langue de la page</InputLabel>
-                    <Select
-                      labelId="lp-editor-locale-label"
-                      label="Langue de la page"
-                      value={page.locale || "fr"}
-                      onChange={(event) => updatePage({ locale: event.target.value })}
-                    >
-                      {lpLocales.map((option) => (
-                        <MenuItem key={option.id} value={option.id}>
-                          {option.label} ({option.shortLabel})
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
+                  <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                    <FormControl fullWidth size="small">
+                      <InputLabel id="lp-editor-type-label">Type de page</InputLabel>
+                      <Select
+                        labelId="lp-editor-type-label"
+                        label="Type de page"
+                        value={page.pageType || "service"}
+                        onChange={(event) => updatePage({ pageType: event.target.value })}
+                      >
+                        {lpPageTypes.map((option) => (
+                          <MenuItem key={option.id} value={option.id}>
+                            {option.editorLabel}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                    <FormControl fullWidth size="small">
+                      <InputLabel id="lp-editor-locale-label">Langue de la page</InputLabel>
+                      <Select
+                        labelId="lp-editor-locale-label"
+                        label="Langue de la page"
+                        value={page.locale || "fr"}
+                        onChange={(event) => updatePage({ locale: event.target.value })}
+                      >
+                        {lpLocales.map((option) => (
+                          <MenuItem key={option.id} value={option.id}>
+                            {option.label} ({option.shortLabel})
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Stack>
+                  <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      label="Mot-clé / sujet"
+                      value={page.keyword || ""}
+                      onChange={(event) => updatePage({ keyword: event.target.value })}
+                      required
+                      inputProps={{ maxLength: 120 }}
+                    />
+                    <TextField
+                      fullWidth
+                      size="small"
+                      label={(page.pageType || "service") === "article" ? "Localité / contexte (facultatif)" : "Localité"}
+                      value={page.location || ""}
+                      onChange={(event) => updatePage({ location: event.target.value })}
+                      required={(page.pageType || "service") !== "article"}
+                      inputProps={{ maxLength: 100 }}
+                    />
+                  </Stack>
                   <TextField fullWidth label="Titre SEO" value={page.title} onChange={(event) => updatePage({ title: event.target.value })} required inputProps={{ maxLength: 180 }} />
                   <TextField fullWidth label="Description SEO" value={page.description} onChange={(event) => updatePage({ description: event.target.value })} required multiline minRows={2} inputProps={{ maxLength: 320 }} />
                   <TextField fullWidth label="Titre principal (H1)" value={page.heading} onChange={(event) => updatePage({ heading: event.target.value })} required inputProps={{ maxLength: 180 }} />

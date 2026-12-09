@@ -25,7 +25,13 @@ export async function GET() {
     .sort({ updatedAt: -1 })
     .lean();
   return json({
-    pages: pages.map((page) => ({ ...page, locale: page.locale || "fr", _id: String(page._id) })),
+    pages: pages.map((page) => ({
+      ...page,
+      locale: page.locale || "fr",
+      pageType: page.pageType || "service",
+      location: page.location || "",
+      _id: String(page._id),
+    })),
   });
 }
 

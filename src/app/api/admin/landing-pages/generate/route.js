@@ -2,6 +2,7 @@ import GeneratedLandingPage from "@/models/GeneratedLandingPage";
 import { routing } from "@/i18n/routing";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
+  LANDING_PAGE_TYPES,
   ensureLandingPageIndexes,
   landingPageCopySimilarity,
   pickLandingPagePhotos,
@@ -37,6 +38,7 @@ function slugify(value) {
 
 async function runGeneration({
   locale,
+  pageType,
   keyword,
   location,
   requestedModel,
@@ -53,7 +55,7 @@ async function runGeneration({
   await connectToDatabase();
   await ensureLandingPageIndexes();
   const existingPages = await GeneratedLandingPage.find({})
-    .select("slug locale keyword location title heading intro sections faqs status")
+    .select("slug locale pageType keyword location title heading intro sections faqs status")
     .lean();
   const sameLocalePages = existingPages.filter((page) => (page.locale || "fr") === locale);
   const existingStaticPages =
@@ -66,12 +68,14 @@ async function runGeneration({
   const existingTopics = [
     ...sameLocalePages
       .filter((page) => page.status === "published")
-      .map(({ keyword: pageKeyword, location: pageLocation, title }) => ({
+      .map(({ pageType: existingType, keyword: pageKeyword, location: pageLocation, title }) => ({
+        pageType: existingType || "service",
         keyword: pageKeyword,
-        location: pageLocation,
+        location: pageLocation || "",
         title,
       })),
     ...existingStaticPages.map((page) => ({
+      pageType: "service",
       keyword: page.keyword,
       location: page.place,
       title: page.title,
@@ -81,6 +85,7 @@ async function runGeneration({
 
   const { copy, usedModels, failedModels } = await generateLandingPageCopy({
     locale,
+    pageType,
     keyword,
     location,
     existingTopics,
@@ -107,6 +112,7 @@ async function runGeneration({
   const pageCopy = {
     ...copy,
     locale,
+    pageType,
     keyword,
     location,
     photos: pickLandingPagePhotos({ location, count: 3, preferredSources: preferredPhotos, locale }),
@@ -138,9 +144,9 @@ async function runGeneration({
 
   const fallbackBaseSlug =
     locale === "en" ? "landing-page" : locale === "it" ? "pagina-locale" : "page-locale";
+  const slugParts = [slugify(keyword), location ? slugify(location) : ""].filter(Boolean);
   const baseSlug =
-    `${slugify(keyword)}-${slugify(location)}`.slice(0, 160).replace(/-+$/, "") ||
-    fallbackBaseSlug;
+    slugParts.join("-").slice(0, 160).replace(/-+$/, "") || fallbackBaseSlug;
   const existingSlugs = new Set(sameLocalePages.map((page) => page.slug));
   let slug = baseSlug;
   let suffix = 2;
@@ -238,13 +244,29 @@ export async function POST(request) {
   if (!routing.locales.includes(locale)) {
     return json({ error: "Langue invalide : choisissez fr, en ou it." }, 400);
   }
+  const pageType =
+    input?.pageType === undefined || input?.pageType === null || input?.pageType === ""
+      ? "service"
+      : typeof input.pageType === "string"
+        ? input.pageType.trim().toLowerCase()
+        : "";
+  if (!LANDING_PAGE_TYPES.includes(pageType)) {
+    return json({ error: "Type de page invalide : choisissez service, role ou article." }, 400);
+  }
   const keyword = typeof input?.keyword === "string" ? input.keyword.trim() : "";
   const location = typeof input?.location === "string" ? input.location.trim() : "";
   const requestedModel = typeof input?.model === "string" ? input.model.trim() : "";
   const customPrompt = typeof input?.customPrompt === "string" ? input.customPrompt.trim() : "";
   const preferredPhotos = Array.isArray(input?.photos) ? input.photos.slice(0, 3) : [];
-  if (keyword.length < 2 || keyword.length > 120 || location.length < 2 || location.length > 100) {
-    return json({ error: "Renseignez un mot-clé et une localité valides." }, 400);
+  if (keyword.length < 2 || keyword.length > 120) {
+    return json({ error: "Renseignez un sujet ou mot-clé valide (2 à 120 caractères)." }, 400);
+  }
+  if (pageType === "article") {
+    if (location.length > 100) {
+      return json({ error: "La localité ne doit pas dépasser 100 caractères." }, 400);
+    }
+  } else if (location.length < 2 || location.length > 100) {
+    return json({ error: "Renseignez une localité valide (2 à 100 caractères)." }, 400);
   }
   if (requestedModel.length > 160) {
     return json({ error: "Nom de modèle invalide." }, 400);
@@ -259,6 +281,7 @@ export async function POST(request) {
     try {
       const outcome = await runGeneration({
         locale,
+        pageType,
         keyword,
         location,
         requestedModel,
@@ -289,6 +312,7 @@ export async function POST(request) {
     try {
       const outcome = await runGeneration({
         locale,
+        pageType,
         keyword,
         location,
         requestedModel: "",

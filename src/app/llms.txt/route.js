@@ -14,7 +14,10 @@ export async function GET() {
   const landingPageLines = publishedLandingPages
     .map((page) => {
       const pageLocale = page.locale || "fr";
-      return `- [${page.title} (${pageLocale.toUpperCase()})](${siteUrl}/${pageLocale}/article/${page.slug}): ${page.keyword} — ${page.location}`;
+      const typeLabel =
+        page.pageType === "role" ? "Role" : page.pageType === "article" ? "Article" : "Service";
+      const locationPart = page.location ? ` — ${page.location}` : "";
+      return `- [${page.title} (${pageLocale.toUpperCase()} · ${typeLabel})](${siteUrl}/${pageLocale}/article/${page.slug}): ${page.keyword}${locationPart}`;
     })
     .join("\n");
 

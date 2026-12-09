@@ -18,32 +18,49 @@ async function findPage(locale, slug) {
 }
 
 function buildLocalizedKeywords(locale, page) {
-  if (locale === "en") {
-    return [
-      page.keyword,
-      `${page.keyword} ${page.location}`,
-      `${page.keyword} in ${page.location}`,
-      `software developer ${page.location}`,
-      "Yelmouss",
-    ];
+  const pageType = page.pageType || "service";
+  const location = page.location?.trim() || "";
+  const list = [page.keyword];
+
+  if (location) {
+    list.push(`${page.keyword} ${location}`);
+    if (locale === "en") {
+      list.push(`${page.keyword} in ${location}`);
+    } else if (locale === "it") {
+      list.push(`${page.keyword} a ${location}`);
+    } else {
+      list.push(`${page.keyword} à ${location}`);
+    }
   }
-  if (locale === "it") {
-    return [
-      page.keyword,
-      `${page.keyword} ${page.location}`,
-      `${page.keyword} a ${page.location}`,
-      `sviluppatore ${page.location}`,
-      "Yelmouss",
-    ];
+
+  if (pageType === "role") {
+    if (locale === "en") {
+      list.push(`freelance ${page.keyword}`, `${page.keyword} consultant`);
+    } else if (locale === "it") {
+      list.push(`${page.keyword} freelance`, `consulente ${page.keyword}`);
+    } else {
+      list.push(`${page.keyword} freelance`, `consultant ${page.keyword}`);
+    }
+  } else if (pageType === "article") {
+    if (locale === "en") {
+      list.push(`${page.keyword} guide`);
+    } else if (locale === "it") {
+      list.push(`guida ${page.keyword}`);
+    } else {
+      list.push(`guide ${page.keyword}`);
+    }
+  } else if (location) {
+    if (locale === "en") {
+      list.push(`software developer ${location}`);
+    } else if (locale === "it") {
+      list.push(`sviluppatore ${location}`);
+    } else {
+      list.push(`${page.keyword} Maroc`, `développeur ${location}`);
+    }
   }
-  return [
-    page.keyword,
-    `${page.keyword} ${page.location}`,
-    `${page.keyword} à ${page.location}`,
-    `${page.keyword} Maroc`,
-    `développeur ${page.location}`,
-    "Yelmouss",
-  ];
+
+  list.push("Yelmouss");
+  return [...new Set(list)];
 }
 
 export async function generateMetadata({ params }) {

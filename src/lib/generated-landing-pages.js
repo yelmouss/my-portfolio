@@ -382,6 +382,8 @@ export function getRandomStackPhotos(location = "Maroc", count = 3, locale = "fr
 
 export const landingPagePhotos = legacyLandingPagePhotos;
 
+export const LANDING_PAGE_TYPES = ["service", "role", "article"];
+
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const legacyPhotoSources = new Set(legacyLandingPagePhotos.map(({ src }) => src));
 
@@ -420,10 +422,28 @@ export function validateLandingPageInput(input) {
     return { error: "La langue de la page doit être fr, en ou it." };
   }
 
+  const pageType =
+    input.pageType === undefined || input.pageType === null || input.pageType === ""
+      ? "service"
+      : typeof input.pageType === "string"
+        ? input.pageType.trim().toLowerCase()
+        : "";
+  if (!LANDING_PAGE_TYPES.includes(pageType)) {
+    return { error: "Le type de page doit être service, role ou article." };
+  }
+
+  const locationValue = typeof input.location === "string" ? input.location.trim() : "";
+  if (pageType === "article") {
+    if (typeof (input.location ?? "") !== "string" || locationValue.length > 100) {
+      return { error: "Le champ « location » dépasse la longueur autorisée." };
+    }
+  } else if (!isText(locationValue, 2, 100)) {
+    return { error: "Le champ « location » est obligatoire ou dépasse la longueur autorisée." };
+  }
+
   const fields = [
     ["slug", 1, 160],
     ["keyword", 2, 120],
-    ["location", 2, 100],
     ["title", 10, 180],
     ["description", 40, 320],
     ["heading", 8, 180],
@@ -529,8 +549,9 @@ export function validateLandingPageInput(input) {
     page: {
       slug: input.slug.trim().toLowerCase(),
       locale,
+      pageType,
       keyword: input.keyword.trim(),
-      location: input.location.trim(),
+      location: locationValue,
       title: input.title.trim(),
       description: input.description.trim(),
       heading: input.heading.trim(),
@@ -546,7 +567,13 @@ export function validateLandingPageInput(input) {
 }
 
 function serializePage(page) {
-  return { ...page, locale: page.locale || "fr", _id: String(page._id) };
+  return {
+    ...page,
+    locale: page.locale || "fr",
+    pageType: page.pageType || "service",
+    location: page.location || "",
+    _id: String(page._id),
+  };
 }
 
 export function revalidateLandingPageRoutes(slug, targetLocales = routing.locales) {
@@ -610,7 +637,7 @@ export async function getRelatedLandingPages(currentSlug, locale = "fr", limit =
   })
     .sort({ publishedAt: -1, updatedAt: -1 })
     .limit(limit)
-    .select("slug locale title keyword location")
+    .select("slug locale pageType title keyword location")
     .lean();
   return pages.map(serializePage);
 }
